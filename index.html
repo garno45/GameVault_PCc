@@ -170,7 +170,6 @@
       padding: 16px 0;
     }
 
-    /* Web / Desktop 4-column card grid */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -255,7 +254,6 @@
       color: #cbd5e1;
     }
 
-    /* Game Detail + Game Overview Section */
     .detail-view {
       display: none;
       margin-bottom: 24px;
@@ -517,6 +515,15 @@
 
     .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
     .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
+
+    @media (max-width: 1024px) {
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .games-grid, .form-grid, .shots-grid, .req-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -546,7 +553,6 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Direct Link / AnyDesk Delivery Info Box -->
     <section id="deliveryInfoSection" class="section-box" style="display:none; margin-top:0; margin-bottom:24px;">
       <div class="detail-top-bar" style="margin-bottom:10px;">
         <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery</h2>
@@ -557,7 +563,6 @@
 3. Order confirm hone ke baad delivery aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
     </section>
 
-    <!-- Selected Game Detail + Game Overview + Screenshots + System Requirements -->
     <section id="detailView" class="detail-view">
       <div class="detail-top-bar">
         <button id="backToStoreBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
@@ -601,13 +606,11 @@
       </div>
     </section>
 
-    <!-- Store Grid -->
     <div id="storeSection">
       <div id="gamesGrid" class="games-grid"></div>
       <p id="statusMsg" class="status-msg"></p>
     </div>
 
-    <!-- Admin Dashboard -->
     <section id="adminPanel" class="panel" style="display:none;">
       <h2>Admin Dashboard — Add &amp; Manage Games</h2>
       <form id="addGameForm">
@@ -622,7 +625,6 @@
           <input id="gameDelivery" class="input" type="text" value="Direct Link / AnyDesk" placeholder="Delivery method" required />
         </div>
 
-        <!-- PC Image Uploads -->
         <div class="form-grid">
           <div class="upload-box">
             <label class="upload-label" for="coverFileInput">Upload Cover Image from PC</label>
@@ -636,7 +638,6 @@
           </div>
         </div>
 
-        <!-- Optional URL Inputs -->
         <div class="form-grid">
           <input id="gameImageUrl" class="input" type="url" placeholder="Or paste Cover Image URL (optional)" />
           <input id="gameShots" class="input" type="text" placeholder="Or paste Screenshot URLs (comma separated, optional)" />
