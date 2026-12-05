@@ -626,29 +626,86 @@
       color: #ffffff;
     }
 
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    .review-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-top: 12px;
     }
 
-    .review-card {
+    .filter-tab {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .reviews-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .review-row-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .review-head {
+    .review-row-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .review-author-group {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .thumb-icon-pos {
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .thumb-icon-neg {
+      color: #f87171;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .review-time {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .review-comment-line {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      padding-left: 2px;
     }
 
     .panel {
@@ -913,7 +970,6 @@
     @media (max-width: 1024px) {
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-card { grid-template-columns: 1fr; }
-      .reviews-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -1057,7 +1113,7 @@
     <div id="storeSection">
       <div class="store-banner">
         <div class="trust-strip">
-          <span class="trust-pill">100% Positive Seller Feedback</span>
+          <span class="trust-pill" id="bannerTrustBadge">100% Positive Reviews</span>
           <span>Typical delivery: <strong>~20 mins</strong> (48h/72h Pending Testing window; slight wait possible on 10+ daily orders)</span>
         </div>
         <div class="muted" id="storeViewLabel">Showing All Storefront Listings</div>
@@ -1068,25 +1124,31 @@
 
       <section id="trustReviewsSection" class="section-box">
         <div class="detail-top-bar" style="margin-bottom:6px;">
-          <h2 style="margin-bottom:0;">Verified Seller Trust Shield &amp; Buyer Reviews</h2>
-          <span class="trust-pill" id="reviewSummaryBadge">100% Positive Reviews</span>
+          <h2 style="margin-bottom:0;">Reviews</h2>
+          <span class="trust-pill" id="reviewSummaryBadge">100% • 11 reviews</span>
         </div>
-        <p class="muted">Verified feedback highlights from GameVault_PCc buyers alongside post-delivery reviews submitted after completed orders.</p>
+        <p class="muted">Verified buyer feedback across GameVault_PCc orders and live post-completion reviews.</p>
 
-        <div id="reviewsGrid" class="reviews-grid"></div>
+        <div class="review-filters" id="reviewFilterBar">
+          <button type="button" class="filter-tab active" data-filter="ALL" id="filterAllBtn">All (11)</button>
+          <button type="button" class="filter-tab" data-filter="Positive" id="filterPosBtn">Positive</button>
+          <button type="button" class="filter-tab" data-filter="Negative" id="filterNegBtn">Negative</button>
+        </div>
 
-        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+        <div id="reviewsStack" class="reviews-stack"></div>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
           <h3 style="font-size:0.98rem; margin-bottom:10px;">Leave a Buyer Review (Available After Completed Order)</h3>
-          <div id="reviewEligibilityBox" class="muted">Sign in with Google or place an order that has been marked Completed to unlock review submission.</div>
+          <div id="reviewEligibilityBox" class="muted">Sign in with the Google email used on your order once the seller marks it Completed to post a review.</div>
           <form id="submitReviewForm" style="display:none; margin-top:10px;">
             <div class="form-grid">
               <select id="reviewRating" class="select-box">
-                <option value="Positive">Positive — Fast Delivery &amp; As Described</option>
-                <option value="Negative">Negative — Issue Reported</option>
+                <option value="Positive">Positive</option>
+                <option value="Negative">Negative</option>
               </select>
-              <input id="reviewTag" class="input" type="text" placeholder="Highlight (e.g. Fast delivery, Good communication)" required />
+              <input id="reviewCategory" class="input" type="text" value="Accounts" placeholder="Category (e.g. Accounts)" required />
             </div>
-            <textarea id="reviewComment" class="textarea" placeholder="Share your experience with delivery and setup..." style="min-height:70px;" required></textarea>
+            <input id="reviewComment" class="input" type="text" placeholder="Your feedback (e.g. Good communication, Fast delivery)" style="margin-bottom:12px;" required />
             <button id="submitReviewBtn" class="btn" type="submit">Post Verified Review</button>
             <div id="reviewMsg"></div>
           </form>
@@ -1223,13 +1285,18 @@
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    const SEED_REVIEWS = [
-      { id: "seed_1", rating: "Positive", tag: "Good communication", comment: "Quick response and clear setup guidance.", buyerLabel: "Cur***", verified: true },
-      { id: "seed_2", rating: "Positive", tag: "Helpful and responsive", comment: "Walked me through everything smoothly.", buyerLabel: "Cle***", verified: true },
-      { id: "seed_3", rating: "Positive", tag: "Good price", comment: "Great value compared to other listings.", buyerLabel: "Per***", verified: true },
-      { id: "seed_4", rating: "Positive", tag: "Fast delivery", comment: "Delivered quickly and worked right away.", buyerLabel: "Saf***", verified: true },
-      { id: "seed_5", rating: "Positive", tag: "As described", comment: "Exact edition and mode as listed.", buyerLabel: "seb***", verified: true },
-      { id: "seed_6", rating: "Positive", tag: "GOAT", comment: "Reliable seller with smooth support.", buyerLabel: "Dre***", verified: true }
+    const INITIAL_11_REVIEWS = [
+      { id: "r_1", rating: "Positive", category: "Accounts", buyerLabel: "Cur***", timeLabel: "about 22 hours ago", comment: "Good communication" },
+      { id: "r_2", rating: "Positive", category: "Accounts", buyerLabel: "Cle***", timeLabel: "2 days ago", comment: "Helpful and responsive" },
+      { id: "r_3", rating: "Positive", category: "Accounts", buyerLabel: "voi***", timeLabel: "2 days ago", comment: "Good communication" },
+      { id: "r_4", rating: "Positive", category: "Accounts", buyerLabel: "Per***", timeLabel: "3 days ago", comment: "Good price" },
+      { id: "r_5", rating: "Positive", category: "Accounts", buyerLabel: "Dre***", timeLabel: "5 days ago", comment: "GOAT" },
+      { id: "r_6", rating: "Positive", category: "Accounts", buyerLabel: "Saf***", timeLabel: "6 days ago", comment: "Fast delivery" },
+      { id: "r_7", rating: "Positive", category: "Accounts", buyerLabel: "Pin***", timeLabel: "9 days ago", comment: "Good communication" },
+      { id: "r_8", rating: "Positive", category: "Accounts", buyerLabel: "Lea***", timeLabel: "10 days ago", comment: "GOAT" },
+      { id: "r_9", rating: "Positive", category: "Accounts", buyerLabel: "Cut***", timeLabel: "11 days ago", comment: "GOAT" },
+      { id: "r_10", rating: "Positive", category: "Accounts", buyerLabel: "seb***", timeLabel: "13 days ago", comment: "As described" },
+      { id: "r_11", rating: "Positive", category: "Accounts", buyerLabel: "Cur***", timeLabel: "15 days ago", comment: "As described" }
     ];
 
     let allGames = [];
@@ -1242,6 +1309,7 @@
     let isAdmin = false;
     let activeThreadId = null;
     let accountsOnlyMode = false;
+    let activeReviewFilter = "ALL";
 
     let unsubOrders = null;
     let unsubLogs = null;
@@ -1334,6 +1402,18 @@
       const hours = totalHours % 24;
       const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       return `${days}d ${hours}h ${mins}m remaining`;
+    }
+
+    function formatRelativeTime(createdAt) {
+      if (!createdAt || !createdAt.toDate) return "just now";
+      const sec = Math.max(1, Math.floor((Date.now() - createdAt.toDate().getTime()) / 1000));
+      if (sec < 60) return `${sec}s ago`;
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}m ago`;
+      const hrs = Math.floor(min / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `${days}d ago`;
     }
 
     function syncUserHeaderAndBuyerFields() {
@@ -1675,32 +1755,76 @@
       }
     }
 
+    function getAllReviewsNormalized() {
+      const liveMapped = dbReviews.map((r) => ({
+        id: r.id,
+        rating: r.rating === "Negative" ? "Negative" : "Positive",
+        category: r.category || "Accounts",
+        buyerLabel: r.buyerLabel || "Buyer***",
+        timeLabel: r.timeLabel || formatRelativeTime(r.createdAt),
+        comment: r.comment || ""
+      }));
+      return [...liveMapped, ...INITIAL_11_REVIEWS];
+    }
+
     function renderReviewsSection() {
-      const grid = document.getElementById("reviewsGrid");
+      const stack = document.getElementById("reviewsStack");
       const badge = document.getElementById("reviewSummaryBadge");
-      if (!grid || !badge) return;
+      const bannerBadge = document.getElementById("bannerTrustBadge");
+      const allBtn = document.getElementById("filterAllBtn");
+      if (!stack || !badge) return;
 
-      const combined = [...dbReviews, ...SEED_REVIEWS];
+      const combined = getAllReviewsNormalized();
+      const totalCount = combined.length;
       const positiveCount = combined.filter((r) => r.rating !== "Negative").length;
-      const pct = combined.length ? Math.round((positiveCount / combined.length) * 100) : 100;
-      badge.textContent = `${pct}% Positive (${combined.length} reviews)`;
+      const pct = totalCount ? Math.round((positiveCount / totalCount) * 100) : 100;
 
-      grid.innerHTML = combined
-        .slice(0, 10)
+      badge.textContent = `${pct}% • ${totalCount} reviews`;
+      if (bannerBadge) bannerBadge.textContent = `${pct}% Positive Seller Feedback (${totalCount} reviews)`;
+      if (allBtn) allBtn.textContent = `All (${totalCount})`;
+
+      const filtered = combined.filter((r) => {
+        if (activeReviewFilter === "ALL") return true;
+        return r.rating === activeReviewFilter;
+      });
+
+      if (!filtered.length) {
+        stack.innerHTML = `<div class="muted" style="padding:10px 2px;">No reviews under this filter.</div>`;
+        return;
+      }
+
+      stack.innerHTML = filtered
         .map((r) => {
           const isNeg = r.rating === "Negative";
+          const thumbHtml = isNeg
+            ? `<span class="thumb-icon-neg">&#128078;</span>`
+            : `<span class="thumb-icon-pos">&#128077;</span>`;
+
           return `
-            <article class="review-card">
-              <div class="review-head">
-                <strong style="color:${isNeg ? "#fca5a5" : "#6ee7b7"};">${escapeHtml(r.rating || "Positive")} • ${escapeHtml(r.tag || "Verified Buyer")}</strong>
-                <span class="muted">${escapeHtml(r.buyerLabel || "Buyer")}</span>
+            <article class="review-row-card">
+              <div class="review-row-top">
+                <div class="review-author-group">
+                  ${thumbHtml}
+                  <span>${escapeHtml(r.category || "Accounts")} | ${escapeHtml(r.buyerLabel || "Buyer***")}</span>
+                </div>
+                <span class="review-time">${escapeHtml(r.timeLabel || "recently")}</span>
               </div>
-              <div style="font-size:0.88rem;color:#e2e8f0;">${escapeHtml(r.comment || "")}</div>
+              <div class="review-comment-line">${escapeHtml(r.comment || "")}</div>
             </article>
           `;
         })
         .join("");
     }
+
+    document.querySelectorAll("#reviewFilterBar .filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeReviewFilter = btn.getAttribute("data-filter") || "ALL";
+        document.querySelectorAll("#reviewFilterBar .filter-tab").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderReviewsSection();
+      });
+    });
 
     document.getElementById("submitReviewForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1718,14 +1842,14 @@
 
       try {
         const rating = document.getElementById("reviewRating").value;
-        const tag = document.getElementById("reviewTag").value.trim();
+        const category = document.getElementById("reviewCategory").value.trim() || "Accounts";
         const comment = document.getElementById("reviewComment").value.trim();
         const rawName = currentUser.displayName || currentUser.email.split("@")[0];
         const buyerLabel = rawName.length > 3 ? `${rawName.slice(0, 3)}***` : `${rawName}***`;
 
         await addDoc(collection(db, "reviews"), {
           rating,
-          tag,
+          category,
           comment,
           buyerLabel,
           buyerEmail: currentUser.email.toLowerCase(),
@@ -1736,6 +1860,7 @@
         msg.className = "msg-ok";
         msg.textContent = "Thank you! Your review has been published.";
         e.target.reset();
+        document.getElementById("reviewCategory").value = "Accounts";
       } catch (err) {
         msg.className = "msg-err";
         msg.textContent = err.message || "Could not post review.";
