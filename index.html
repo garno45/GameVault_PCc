@@ -320,8 +320,8 @@
     }
 
     .price-big {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: #6ee7b7;
       margin-bottom: 14px;
     }
@@ -395,6 +395,42 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 12px;
+    }
+
+    .upload-box {
+      background: var(--surface-2);
+      border: 1px dashed #334155;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .upload-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .file-input {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .preview-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .preview-thumb {
+      width: 84px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
     }
 
     .input {
@@ -538,12 +574,12 @@
         <div id="detailOverview" class="overview-text"></div>
       </div>
 
-      <div id="screenshotsBox" class="section-box" style="display:none;">
+      <div id="screenshotsBox" class="section-box">
         <h2>Screenshots</h2>
         <div id="screenshotsGrid" class="shots-grid"></div>
       </div>
 
-      <div id="reqsBox" class="section-box" style="display:none;">
+      <div id="reqsBox" class="section-box">
         <h2>System Requirements</h2>
         <div id="reqsGrid" class="req-grid"></div>
       </div>
@@ -561,7 +597,7 @@
       <form id="addGameForm">
         <div class="form-grid">
           <input id="gameTitle" class="input" type="text" placeholder="Game or Bundle Title" required />
-          <input id="gamePrice" class="input" type="text" placeholder="Price (e.g. $2.99 or Rs. 250)" required />
+          <input id="gamePrice" class="input" type="text" placeholder="Price (e.g. $2.99)" required />
           <select id="gameMode" class="select-box">
             <option value="Offline">Offline</option>
             <option value="Online-Fix">Online-Fix</option>
@@ -569,11 +605,28 @@
           </select>
           <input id="gameDelivery" class="input" type="text" value="Direct Link / AnyDesk" placeholder="Delivery method" required />
         </div>
+
+        <!-- PC Image Uploads -->
         <div class="form-grid">
-          <input id="gameImageUrl" class="input" type="url" placeholder="Cover Image URL (https://i.postimg.cc/...)" />
-          <input id="gameShots" class="input" type="text" placeholder="Screenshot URLs (comma separated)" />
+          <div class="upload-box">
+            <label class="upload-label" for="coverFileInput">Upload Cover Image from PC</label>
+            <input id="coverFileInput" class="file-input" type="file" accept="image/*" />
+            <div id="coverPreview" class="preview-strip"></div>
+          </div>
+          <div class="upload-box">
+            <label class="upload-label" for="shotsFileInput">Upload Screenshots from PC (1 or more)</label>
+            <input id="shotsFileInput" class="file-input" type="file" accept="image/*" multiple />
+            <div id="shotsPreview" class="preview-strip"></div>
+          </div>
         </div>
-        <input id="gameReqs" class="input" type="text" placeholder="System Requirements (e.g. OS: Windows 10 | CPU: Core i5 | RAM: 8 GB)" style="margin-bottom:12px;" />
+
+        <!-- Optional URL Inputs -->
+        <div class="form-grid">
+          <input id="gameImageUrl" class="input" type="url" placeholder="Or paste Cover Image URL (optional)" />
+          <input id="gameShots" class="input" type="text" placeholder="Or paste Screenshot URLs (comma separated, optional)" />
+        </div>
+
+        <input id="gameReqs" class="input" type="text" placeholder="System Requirements (e.g. OS: Windows 10 | Processor: Core i5 | Memory: 8 GB | Graphics: GTX 1060 | DirectX: 11)" style="margin-bottom:12px;" />
         <textarea id="gameDesc" class="textarea" placeholder="Game Overview / description, edition notes, combo info..." required></textarea>
         <button id="addGameBtn" class="btn" type="submit">Add Game to Store</button>
         <div id="adminMsg"></div>
@@ -650,6 +703,9 @@
     let unsubOrders = null;
     let unsubLogs = null;
 
+    let uploadedCoverDataUrl = "";
+    let uploadedShotsDataUrls = [];
+
     const gamesGrid = document.getElementById("gamesGrid");
     const statusMsg = document.getElementById("statusMsg");
     const searchInput = document.getElementById("searchInput");
@@ -664,6 +720,14 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const loginModal = document.getElementById("loginModal");
 
+    const DEFAULT_REQS = [
+      "OS: Windows 10 / 11 (64-bit)",
+      "Processor: Intel Core i5 / AMD equivalent",
+      "Memory: 8 GB RAM",
+      "Graphics: Dedicated GPU or DirectX 11 compatible",
+      "DirectX: Version 11"
+    ];
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -672,9 +736,70 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatPrice(price) {
+      const raw = String(price || "").trim();
+      if (!raw) return "";
+      if (raw.startsWith("$") || raw.toLowerCase().startsWith("rs")) return raw;
+      return `$${raw}`;
+    }
+
     function getGameDescription(game) {
       return game.description || game.desc || "";
     }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("coverFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      const preview = document.getElementById("coverPreview");
+      preview.innerHTML = "";
+      uploadedCoverDataUrl = "";
+      if (!file) return;
+      try {
+        uploadedCoverDataUrl = await compressImageFile(file, 850, 0.75);
+        const img = document.createElement("img");
+        img.className = "preview-thumb";
+        img.src = uploadedCoverDataUrl;
+        preview.appendChild(img);
+      } catch (_) {}
+    });
+
+    document.getElementById("shotsFileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      const preview = document.getElementById("shotsPreview");
+      preview.innerHTML = "";
+      uploadedShotsDataUrls = [];
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file, 750, 0.7);
+          uploadedShotsDataUrls.push(dataUrl);
+          const img = document.createElement("img");
+          img.className = "preview-thumb";
+          img.src = dataUrl;
+          preview.appendChild(img);
+        } catch (_) {}
+      }
+    });
 
     function fillCoverBox(container, game) {
       container.innerHTML = "";
@@ -698,12 +823,16 @@
       const shotsGrid = document.getElementById("screenshotsGrid");
       shotsGrid.innerHTML = "";
 
-      const shots = Array.isArray(game.screenshots)
+      let shots = Array.isArray(game.screenshots)
         ? game.screenshots
         : String(game.screenshots || "")
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean);
+
+      if (!shots.length && game.imageUrl) {
+        shots = [game.imageUrl];
+      }
 
       if (shots.length) {
         shots.forEach((url) => {
@@ -714,7 +843,9 @@
           img.src = url;
           img.alt = `${game.title || "Game"} screenshot`;
           img.loading = "lazy";
-          img.onerror = () => item.remove();
+          img.onerror = () => {
+            item.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+          };
           item.appendChild(img);
           shotsGrid.appendChild(item);
         });
@@ -727,22 +858,20 @@
       const reqsGrid = document.getElementById("reqsGrid");
       reqsGrid.innerHTML = "";
 
-      const reqParts = String(game.systemRequirements || "")
+      const customReqs = String(game.systemRequirements || "")
         .split("|")
         .map((r) => r.trim())
         .filter(Boolean);
 
-      if (reqParts.length) {
-        reqParts.forEach((part) => {
-          const card = document.createElement("div");
-          card.className = "req-card";
-          card.textContent = part;
-          reqsGrid.appendChild(card);
-        });
-        reqsBox.style.display = "block";
-      } else {
-        reqsBox.style.display = "none";
-      }
+      const reqList = customReqs.length ? customReqs : DEFAULT_REQS;
+
+      reqList.forEach((part) => {
+        const card = document.createElement("div");
+        card.className = "req-card";
+        card.textContent = part;
+        reqsGrid.appendChild(card);
+      });
+      reqsBox.style.display = "block";
     }
 
     function openGameDetail(game) {
@@ -750,7 +879,7 @@
       document.getElementById("detailTitle").textContent = game.title || "";
       document.getElementById("detailMode").textContent = game.mode || "Offline";
       document.getElementById("detailDelivery").textContent = game.delivery || "Direct Link / AnyDesk";
-      document.getElementById("detailPrice").textContent = game.price || "";
+      document.getElementById("detailPrice").textContent = formatPrice(game.price);
       document.getElementById("detailOverview").textContent = getGameDescription(game);
       document.getElementById("orderStatusMsg").textContent = "";
       document.getElementById("confirmOrderForm").reset();
@@ -812,7 +941,7 @@
           </div>
           <div class="card-foot">
             <span>${escapeHtml(game.mode || "Offline")}</span>
-            <span>${escapeHtml(game.price || "")}</span>
+            <span>${escapeHtml(formatPrice(game.price))}</span>
           </div>
         `;
 
@@ -839,7 +968,7 @@
         row.innerHTML = `
           <div>
             <strong>${escapeHtml(g.title)}</strong>
-            <div class="muted">${escapeHtml(g.mode)} • ${escapeHtml(g.price)} • ${escapeHtml(g.delivery || "Direct Link / AnyDesk")}</div>
+            <div class="muted">${escapeHtml(g.mode)} • ${escapeHtml(formatPrice(g.price))} • ${escapeHtml(g.delivery || "Direct Link / AnyDesk")}</div>
           </div>
           <button class="btn btn-danger" type="button">Delete</button>
         `;
@@ -866,11 +995,12 @@
       try {
         const buyerName = document.getElementById("buyerName").value.trim();
         const buyerContact = document.getElementById("buyerContact").value.trim();
+        const priceFormatted = formatPrice(selectedGame.price);
 
         await addDoc(collection(db, "orders"), {
           gameId: selectedGame.id,
           gameTitle: selectedGame.title,
-          price: selectedGame.price,
+          price: priceFormatted,
           mode: selectedGame.mode,
           buyerName,
           buyerContact,
@@ -943,15 +1073,20 @@
 
       try {
         const title = document.getElementById("gameTitle").value.trim();
-        const price = document.getElementById("gamePrice").value.trim();
+        const price = formatPrice(document.getElementById("gamePrice").value.trim());
         const mode = document.getElementById("gameMode").value;
         const delivery = document.getElementById("gameDelivery").value.trim() || "Direct Link / AnyDesk";
-        const imageUrl = document.getElementById("gameImageUrl").value.trim();
-        const screenshots = document
+
+        const urlCover = document.getElementById("gameImageUrl").value.trim();
+        const imageUrl = uploadedCoverDataUrl || urlCover;
+
+        const urlShots = document
           .getElementById("gameShots")
           .value.split(",")
           .map((s) => s.trim())
           .filter(Boolean);
+        const screenshots = [...uploadedShotsDataUrls, ...urlShots];
+
         const systemRequirements = document.getElementById("gameReqs").value.trim();
         const description = document.getElementById("gameDesc").value.trim();
 
@@ -970,6 +1105,10 @@
         msg.className = "msg-ok";
         msg.textContent = "Game added to store.";
         e.target.reset();
+        uploadedCoverDataUrl = "";
+        uploadedShotsDataUrls = [];
+        document.getElementById("coverPreview").innerHTML = "";
+        document.getElementById("shotsPreview").innerHTML = "";
         document.getElementById("gameDelivery").value = "Direct Link / AnyDesk";
       } catch (err) {
         msg.className = "msg-err";
@@ -1007,7 +1146,7 @@
               item.className = "list-item";
               item.innerHTML = `
                 <div>
-                  <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(o.price || "")}
+                  <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
                   <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)}) • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
                 </div>
                 <span class="badge-admin">${escapeHtml(o.status || "Confirmed")}</span>
