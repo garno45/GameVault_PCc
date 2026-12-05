@@ -142,6 +142,17 @@
 
     .btn-ghost:hover { background: var(--surface-2); }
 
+    .btn-google {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-google:hover { background: #e2e8f0; }
+
     .btn-danger {
       background: #7f1d1d;
       color: #fecaca;
@@ -156,6 +167,19 @@
       padding: 6px 10px;
       border-radius: 6px;
       font-size: 0.8rem;
+    }
+
+    .buyer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
     .container {
@@ -558,7 +582,7 @@
         <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery</h2>
         <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
       </div>
-      <div class="overview-text">1. Koi bhi game open karein aur apna Name/Handle aur Contact daal kar Confirm Order dabayein.
+      <div class="overview-text">1. Koi bhi game open karein, Google se verify karein ya apna Name/Handle aur Contact daalein, aur Confirm Order dabayein.
 2. Website par koi direct download link pehle show nahi hota.
 3. Order confirm hone ke baad delivery aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
     </section>
@@ -578,6 +602,11 @@
             <span id="detailDelivery" class="pill"></span>
           </div>
           <div id="detailPrice" class="price-big"></div>
+
+          <div class="buyer-bar">
+            <span id="googleBuyerStatus" class="muted">Sign in with Google for verified real buyer profile</span>
+            <button id="googleLoginBtn" class="btn btn-google" type="button">Continue with Google</button>
+          </div>
 
           <form id="confirmOrderForm">
             <div class="form-grid">
@@ -686,6 +715,8 @@
     import {
       getAuth,
       signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -710,12 +741,16 @@
       appId: "1:1057199099327:web:6c24db233c8a64471e650a"
     };
 
+    const ADMIN_EMAIL = "gameceo53@gmail.com";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
     let allGames = [];
     let selectedGame = null;
+    let currentUser = null;
     let isAdmin = false;
     let unsubOrders = null;
     let unsubLogs = null;
@@ -739,6 +774,8 @@
     const openLoginBtn = document.getElementById("openLoginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const loginModal = document.getElementById("loginModal");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const googleBuyerStatus = document.getElementById("googleBuyerStatus");
 
     const DEFAULT_REQS = [
       "OS: Windows 10 / 11 (64-bit)",
@@ -766,6 +803,39 @@
     function getGameDescription(game) {
       return game.description || game.desc || "";
     }
+
+    function syncBuyerFieldsFromGoogle() {
+      const nameInput = document.getElementById("buyerName");
+      const contactInput = document.getElementById("buyerContact");
+
+      if (currentUser && !isAdmin) {
+        googleBuyerStatus.textContent = `Verified Google: ${currentUser.email || currentUser.displayName || "Account"}`;
+        googleLoginBtn.textContent = "Google Verified";
+        if (currentUser.displayName && !nameInput.value.trim()) {
+          nameInput.value = currentUser.displayName;
+        }
+        if (currentUser.email && !contactInput.value.trim()) {
+          contactInput.value = currentUser.email;
+        }
+      } else {
+        googleBuyerStatus.textContent = "Sign in with Google for verified real buyer profile";
+        googleLoginBtn.textContent = "Continue with Google";
+      }
+    }
+
+    googleLoginBtn.addEventListener("click", async () => {
+      const msg = document.getElementById("orderStatusMsg");
+      msg.className = "muted";
+      msg.textContent = "Opening Google sign-in...";
+      try {
+        await signInWithPopup(auth, googleProvider);
+        msg.className = "msg-ok";
+        msg.textContent = "Google account verified. You can now confirm your order.";
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.code || err.message || "Google login failed.";
+      }
+    });
 
     function parseRequirementItems(rawText) {
       const text = String(rawText || "").trim();
@@ -930,6 +1000,7 @@
       document.getElementById("detailOverview").textContent = getGameDescription(game);
       document.getElementById("orderStatusMsg").textContent = "";
       document.getElementById("confirmOrderForm").reset();
+      syncBuyerFieldsFromGoogle();
       fillCoverBox(document.getElementById("detailCover"), game);
       renderDetailExtras(game);
 
@@ -1047,6 +1118,7 @@
         const buyerName = document.getElementById("buyerName").value.trim();
         const buyerContact = document.getElementById("buyerContact").value.trim();
         const priceFormatted = formatPrice(selectedGame.price);
+        const verifiedGoogle = Boolean(currentUser && !isAdmin);
 
         await addDoc(collection(db, "orders"), {
           gameId: selectedGame.id,
@@ -1055,6 +1127,9 @@
           mode: selectedGame.mode,
           buyerName,
           buyerContact,
+          buyerUid: currentUser ? currentUser.uid : null,
+          buyerGoogleEmail: currentUser ? currentUser.email : null,
+          verifiedGoogle,
           deliveryMethod: "Direct Link / AnyDesk",
           status: "Confirmed",
           createdAt: serverTimestamp()
@@ -1062,13 +1137,14 @@
 
         await addDoc(collection(db, "customer_logs"), {
           event: "order_confirmed",
-          detail: `${selectedGame.title} (${buyerName})`,
+          detail: `${selectedGame.title} (${buyerName}${verifiedGoogle ? " • Google Verified" : ""})`,
           createdAt: serverTimestamp()
         });
 
         msg.className = "msg-ok";
         msg.textContent = "Order confirmed. No link is sent here—delivery will proceed via Direct Link / AnyDesk.";
         e.target.reset();
+        syncBuyerFieldsFromGoogle();
       } catch (err) {
         msg.className = "msg-err";
         msg.textContent = err.message || "Could not confirm order.";
@@ -1170,11 +1246,15 @@
     });
 
     onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+
       if (unsubOrders) { unsubOrders(); unsubOrders = null; }
       if (unsubLogs) { unsubLogs(); unsubLogs = null; }
 
-      if (user) {
-        isAdmin = true;
+      syncBuyerFieldsFromGoogle();
+
+      if (isAdmin) {
         adminBadge.textContent = `Admin: ${user.email}`;
         adminBadge.style.display = "inline-block";
         openLoginBtn.style.display = "none";
@@ -1193,12 +1273,13 @@
             }
             snap.forEach((d) => {
               const o = d.data();
+              const verifiedTag = o.verifiedGoogle ? " • Google Verified" : " • Unverified";
               const item = document.createElement("div");
               item.className = "list-item";
               item.innerHTML = `
                 <div>
                   <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
-                  <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)}) • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
+                  <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)})${escapeHtml(verifiedTag)} • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
                 </div>
                 <span class="badge-admin">${escapeHtml(o.status || "Confirmed")}</span>
               `;
@@ -1226,10 +1307,9 @@
           }
         );
       } else {
-        isAdmin = false;
         adminBadge.style.display = "none";
         openLoginBtn.style.display = "inline-block";
-        logoutBtn.style.display = "none";
+        logoutBtn.style.display = user ? "inline-block" : "none";
         adminPanel.style.display = "none";
       }
     });
