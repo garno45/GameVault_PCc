@@ -9,10 +9,10 @@
       --bg-page: #090d16;
       --bg-surface: #0f1624;
       --bg-card: #121b2d;
-      --bg-card-hover: #17233b;
+      --bg-card-hover: #18253e;
       --bg-input: #151f33;
       --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.25);
+      --border-strong: rgba(56, 189, 248, 0.55);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -45,7 +45,7 @@
       text-decoration: none;
     }
 
-    button, input, select {
+    button, input {
       font-family: inherit;
     }
 
@@ -129,7 +129,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-link {
@@ -155,11 +155,12 @@
       padding: 8px 14px;
       border-radius: 6px;
       white-space: nowrap;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, box-shadow 0.2s ease;
     }
 
     .tg-header-btn:hover {
       background: var(--accent-blue-hover);
+      box-shadow: 0 0 18px rgba(29, 155, 240, 0.45);
     }
 
     /* Main Container */
@@ -279,7 +280,7 @@
     .filter-btn.active {
       background: #1e293b;
       color: #ffffff;
-      border-color: rgba(148, 163, 184, 0.45);
+      border-color: rgba(56, 189, 248, 0.6);
     }
 
     .mini-search-wrap {
@@ -314,20 +315,20 @@
       display: flex;
     }
 
-    /* 7-Column Desktop Grid matching Reference */
+    /* Catalog Grid */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    @media (max-width: 1280px) {
+    @media (max-width: 1200px) {
       .catalog-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .catalog-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -342,33 +343,79 @@
       }
     }
 
-    /* Game Card */
+    /* Game Card with Mouse Hover Shine & Glow */
     .game-card {
+      position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    /* Glossy light sweep across card on mouse hover */
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Dynamic mouse-tracking spotlight glow */
+    .game-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(29, 155, 240, 0.22),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .game-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(29, 155, 240, 0.45);
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
       background: var(--bg-card-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(29, 155, 240, 0.24);
+    }
+
+    .game-card:hover::before {
+      left: 140%;
+    }
+
+    .game-card:hover::after {
+      opacity: 1;
     }
 
     .card-thumb {
       position: relative;
-      height: 112px;
+      height: 124px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-size: cover;
-      background-position: center;
       border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
     }
 
     .card-top-badges {
@@ -379,12 +426,12 @@
     }
 
     .mode-pill {
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 11, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
       backdrop-filter: blur(4px);
     }
@@ -392,17 +439,24 @@
     .card-art-title {
       position: relative;
       z-index: 2;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      line-height: 1.12;
+      transition: transform 0.22s ease;
+    }
+
+    .game-card:hover .card-art-title {
+      transform: scale(1.03);
     }
 
     .card-body {
-      padding: 10px;
+      position: relative;
+      z-index: 2;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -411,15 +465,15 @@
     }
 
     .card-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #f8fafc;
       line-height: 1.28;
     }
 
     .card-subline {
-      font-size: 10.5px;
-      color: var(--text-dim);
+      font-size: 11px;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
@@ -438,7 +492,7 @@
     }
 
     .card-price {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: #ffffff;
     }
@@ -449,15 +503,16 @@
       text-align: center;
       background: var(--accent-blue);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 7px 8px;
       border-radius: 5px;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, box-shadow 0.2s ease;
     }
 
     .buy-tg-btn:hover {
       background: var(--accent-blue-hover);
+      box-shadow: 0 0 14px rgba(29, 155, 240, 0.5);
     }
 
     .empty-state {
@@ -469,6 +524,118 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 13px;
+    }
+
+    /* Quick-View / Order Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.18s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-banner {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-banner h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .modal-detail-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .modal-value {
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-primary-btn {
+      flex: 1;
+      text-align: center;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .modal-primary-btn:hover {
+      background: var(--accent-blue-hover);
     }
 
     /* How It Works Section */
@@ -660,17 +827,17 @@
         <div class="step-box">
           <div class="step-num">Step 1</div>
           <h3>Pick Your PC Game ($2.99)</h3>
-          <p>Select any single PC title from the grid and check its mode tag (Offline, Co-op, or Campaign &amp; Zombies).</p>
+          <p>Hover or click any PC game card to inspect its mode (Offline, Co-op, or Campaign &amp; Zombies).</p>
         </div>
         <div class="step-box">
           <div class="step-num">Step 2</div>
           <h3>Order on Telegram</h3>
-          <p>Click Buy on Telegram to open @GameVault_PCc with your chosen game title and mode ready in chat.</p>
+          <p>Click Buy on Telegram to open @GameVault_PCc with your exact game title and mode pre-filled.</p>
         </div>
         <div class="step-box">
           <div class="step-num">Step 3</div>
           <h3>Setup &amp; AnyDesk Help</h3>
-          <p>Receive direct setup instructions after order confirmation, with AnyDesk installation support available when needed.</p>
+          <p>Receive direct setup steps after order confirmation, with AnyDesk installation help available when needed.</p>
         </div>
       </div>
     </section>
@@ -687,94 +854,58 @@
     </footer>
   </main>
 
+  <!-- Game Quick-View Modal -->
+  <div id="gameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-banner">
+        <h3 id="modalTitle">Game Title</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc">Full PC game setup with clear mode access and AnyDesk installation assistance.</p>
+        <div class="modal-detail-box">
+          <div>
+            <div class="modal-label">Genre</div>
+            <div class="modal-value" id="modalGenre">Action</div>
+          </div>
+          <div>
+            <div class="modal-label">Play Mode</div>
+            <div class="modal-value" id="modalMode">Offline</div>
+          </div>
+          <div>
+            <div class="modal-label">Delivery</div>
+            <div class="modal-value">Telegram + AnyDesk</div>
+          </div>
+          <div>
+            <div class="modal-label">Price</div>
+            <div class="modal-value">$2.99</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a id="modalTgLink" href="https://t.me/GameVault_PCc" target="_blank" rel="noopener noreferrer" class="modal-primary-btn">
+            Continue to Telegram (@GameVault_PCc)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GAMES = [
       {
         id: 1,
-        title: "Far Cry 6",
-        artTitle: "FAR CRY 6",
-        category: "Open World",
-        genreLabel: "Open World",
-        mode: "Offline / Co-op",
-        badges: ["Offline / Co-op"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #2b1414 0%, #5c231a 55%, #191d2e 100%)"
-      },
-      {
-        id: 2,
-        title: "Assassin's Creed Valhalla",
-        artTitle: "VALHALLA",
-        category: "Action",
-        genreLabel: "Action",
-        mode: "Offline",
-        badges: ["Offline / Co-op"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #162336 0%, #264366 60%, #101724 100%)"
-      },
-      {
-        id: 3,
-        title: "Assassin's Creed Valhalla",
-        artTitle: "VALHALLA",
-        category: "Action",
-        genreLabel: "Offline",
-        mode: "Offline",
-        badges: ["Action"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #1a2639 0%, #34495e 60%, #0f172a 100%)"
-      },
-      {
-        id: 4,
-        title: "Assassin's Creed Mirage",
-        artTitle: "MIRAGE",
-        category: "Stealth",
-        genreLabel: "Stealth",
-        mode: "Offline",
-        badges: ["Stealth"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #2b2115 0%, #5c4020 55%, #161925 100%)"
-      },
-      {
-        id: 5,
-        title: "Call of Duty: Black Ops",
-        artTitle: "BLACK OPS",
-        category: "Shooter",
-        genreLabel: "Shooter",
-        mode: "Campaign & Zombies",
-        badges: ["Shooter"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #18221b 0%, #2a3d2f 55%, #10151c 100%)"
-      },
-      {
-        id: 6,
         title: "Call of Duty: Black Ops",
         artTitle: "BLACK OPS",
         category: "Shooter",
         genreLabel: "Shooter",
         mode: "Campaign & Zombies",
         badges: ["Campaign & Zombies"],
-        subline: "",
+        subline: "PC Full Setup",
         price: "$2.99",
-        gradient: "linear-gradient(135deg, #19242e 0%, #293e52 55%, #10151e 100%)"
+        gradient: "linear-gradient(135deg, #18221b 0%, #2a3d2f 55%, #10151c 100%)"
       },
       {
-        id: 7,
-        title: "Call of Duty: World at War",
-        artTitle: "WORLD AT WAR",
-        category: "Zombie",
-        genreLabel: "Zombie",
-        mode: "Campaign & Zombies",
-        badges: ["Zombie, Campaign & Zombies"],
-        subline: "",
-        price: "$2.99",
-        gradient: "linear-gradient(135deg, #261b18 0%, #4d3229 55%, #14171f 100%)"
-      },
-      {
-        id: 8,
+        id: 2,
         title: "Call of Duty: World at War",
         artTitle: "WORLD AT WAR",
         category: "Zombie",
@@ -783,67 +914,103 @@
         badges: ["Zombie"],
         subline: "Campaign & Zombies",
         price: "$2.99",
-        gradient: "linear-gradient(135deg, #1b242c 0%, #314252 55%, #11161f 100%)"
+        gradient: "linear-gradient(135deg, #261b18 0%, #4d3229 55%, #14171f 100%)"
       },
       {
-        id: 9,
+        id: 3,
         title: "Dying Light 2 Stay Human",
         artTitle: "DYING LIGHT 2",
         category: "Zombie",
-        genreLabel: "Offline",
+        genreLabel: "Open World",
         mode: "Offline / Co-op",
-        badges: ["Zombie"],
-        subline: "Offline / Co-op",
+        badges: ["Zombie", "Offline / Co-op"],
+        subline: "PC Full Setup",
         price: "$2.99",
         gradient: "linear-gradient(135deg, #2d1822 0%, #59283b 55%, #151824 100%)"
       },
       {
-        id: 10,
+        id: 4,
         title: "Hitman: World of Assassination",
         artTitle: "HITMAN",
         category: "Stealth",
         genreLabel: "Stealth",
         mode: "Offline",
         badges: ["Stealth"],
-        subline: "Stealth",
+        subline: "Offline Campaign",
         price: "$2.99",
         gradient: "linear-gradient(135deg, #2b1218 0%, #591c28 55%, #141621 100%)"
       },
       {
-        id: 11,
+        id: 5,
         title: "Mafia: Definitive Edition",
         artTitle: "MAFIA",
         category: "Action",
-        genreLabel: "Offline",
+        genreLabel: "Open World",
         mode: "Offline",
         badges: ["Action"],
-        subline: "",
+        subline: "Offline Story",
         price: "$2.99",
         gradient: "linear-gradient(135deg, #2e1812 0%, #632d1c 55%, #171822 100%)"
       },
       {
-        id: 12,
-        title: "Hitman: World of Assassination",
-        artTitle: "HITMAN",
+        id: 6,
+        title: "Mafia II: Classic",
+        artTitle: "MAFIA II",
+        category: "Action",
+        genreLabel: "Action",
+        mode: "Offline",
+        badges: ["Action"],
+        subline: "Offline Story",
+        price: "$2.99",
+        gradient: "linear-gradient(135deg, #1b2230 0%, #2d3a52 55%, #10151f 100%)"
+      },
+      {
+        id: 7,
+        title: "Hitman: Blood Money",
+        artTitle: "BLOOD MONEY",
         category: "Stealth",
         genreLabel: "Stealth",
         mode: "Offline",
         badges: ["Stealth"],
-        subline: "Stealth",
+        subline: "Offline Campaign",
         price: "$2.99",
-        gradient: "linear-gradient(135deg, #291217 0%, #541b27 55%, #131620 100%)"
+        gradient: "linear-gradient(135deg, #231424 0%, #47214a 55%, #12151f 100%)"
       },
       {
-        id: 13,
-        title: "Mafia: Definitive Edition",
-        artTitle: "MAFIA",
-        category: "Action",
-        genreLabel: "Offline",
+        id: 8,
+        title: "Days Gone",
+        artTitle: "DAYS GONE",
+        category: "Open World",
+        genreLabel: "Open World",
         mode: "Offline",
-        badges: ["Action"],
-        subline: "",
+        badges: ["Open World"],
+        subline: "Offline Story",
         price: "$2.99",
-        gradient: "linear-gradient(135deg, #1b2230 0%, #2d3a52 55%, #10151f 100%)"
+        gradient: "linear-gradient(135deg, #162336 0%, #264366 60%, #101724 100%)"
+      },
+      {
+        id: 9,
+        title: "Resident Evil 4 Remake",
+        artTitle: "RESIDENT EVIL 4",
+        category: "Zombie",
+        genreLabel: "Action",
+        mode: "Offline",
+        badges: ["Zombie"],
+        subline: "Offline Campaign",
+        price: "$2.99",
+        gradient: "linear-gradient(135deg, #26161c 0%, #522536 55%, #121520 100%)"
+      },
+      {
+        id: 10,
+        title: "Cyberpunk 2077",
+        artTitle: "CYBERPUNK 2077",
+        category: "Open World",
+        genreLabel: "Open World",
+        mode: "Offline",
+        badges: ["Open World"],
+        subline: "Offline Campaign",
+        price: "$2.99",
+        gradient: "linear-gradient(135deg, #2b2412 0%, #5c4b1a 55%, #131722 100%)"
       }
     ];
 
@@ -855,16 +1022,39 @@
     const gridSearch = document.getElementById("gridSearch");
     const filterButtons = document.querySelectorAll(".filter-btn");
 
+    const gameModal = document.getElementById("gameModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalGenre = document.getElementById("modalGenre");
+    const modalMode = document.getElementById("modalMode");
+    const modalTgLink = document.getElementById("modalTgLink");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
     function buildTelegramUrl(game) {
       const text = `Hello GameVault_PCc, I want to buy ${game.title} (${game.mode}) for $2.99.`;
       return `https://t.me/GameVault_PCc?text=${encodeURIComponent(text)}`;
     }
 
+    function openGameModal(game) {
+      modalTitle.textContent = game.title;
+      modalGenre.textContent = game.genreLabel;
+      modalMode.textContent = game.mode;
+      modalTgLink.href = buildTelegramUrl(game);
+      gameModal.classList.add("open");
+    }
+
+    closeModalBtn.addEventListener("click", () => gameModal.classList.remove("open"));
+    gameModal.addEventListener("click", (e) => {
+      if (e.target === gameModal) gameModal.classList.remove("open");
+    });
+
     function renderGames() {
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = GAMES.filter((game) => {
-        const matchesCategory = activeCategory === "All" || game.category === activeCategory;
+        const matchesCategory =
+          activeCategory === "All" ||
+          game.category === activeCategory ||
+          game.genreLabel === activeCategory;
         const matchesSearch =
           !q ||
           game.title.toLowerCase().includes(q) ||
@@ -886,7 +1076,7 @@
       catalogGrid.innerHTML = filtered
         .map(
           (game) => `
-          <article class="game-card">
+          <article class="game-card" data-id="${game.id}">
             <div class="card-thumb" style="background-image: ${game.gradient};">
               <div class="card-top-badges">
                 ${game.badges.map((b) => `<span class="mode-pill">${b}</span>`).join("")}
@@ -910,6 +1100,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="buy-tg-btn"
+                onclick="event.stopPropagation()"
               >
                 Buy on Telegram
               </a>
@@ -918,6 +1109,20 @@
         `
         )
         .join("");
+
+      document.querySelectorAll(".game-card").forEach((card) => {
+        const game = GAMES.find((g) => g.id === Number(card.dataset.id));
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+
+        card.addEventListener("click", () => {
+          if (game) openGameModal(game);
+        });
+      });
     }
 
     function syncSearchInputs(value, sourceInput) {
