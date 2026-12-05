@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameVault_PCc | Instant PC &amp; Steam Games</title>
+  <title>GameVault_PCc | Direct PC &amp; Steam Games</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --panel: #131822;
-      --panel-2: #1a2130;
-      --text: #eef2f7;
-      --muted: #98a2b3;
+      --bg: #0a0c10;
+      --surface: #11151d;
+      --surface-2: #171c27;
+      --text: #f1f5f9;
+      --muted: #8b96ab;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --ok: #10b981;
-      --warn: #f59e0b;
       --err: #ef4444;
-      --border: #263042;
+      --border: #202736;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,324 +24,442 @@
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.4;
       min-height: 100vh;
     }
 
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 12, 16, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active { color: #ffffff; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box,
+    .select-box,
+    .input,
+    .textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box {
+      padding: 8px 12px;
+      min-width: 210px;
+    }
+
+    .select-box { padding: 8px 10px; }
+
+    .search-box:focus,
+    .select-box:focus,
+    .input:focus,
+    .textarea:focus { border-color: var(--accent); }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--surface-2); }
+
+    .btn-danger {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    .btn-danger:hover { background: #991b1b; }
+
+    .badge-admin {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
     .container {
-      max-width: 1180px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 20px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-
-    .brand h1 {
-      font-size: 1.35rem;
-      letter-spacing: 0.3px;
-    }
-
-    .brand p {
+    .status-msg {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.92rem;
+      padding: 16px 0;
     }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    input, select, textarea, button {
-      font: inherit;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    button {
-      cursor: pointer;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-      transition: background 0.15s ease;
-    }
-
-    button:hover { background: var(--accent-hover); }
-
-    button.secondary {
-      background: var(--panel-2);
-      border-color: var(--border);
-      font-weight: 500;
-    }
-
-    button.secondary:hover { background: #232d40; }
-
-    button.danger {
-      background: #7f1d1d;
-      border-color: #991b1b;
-    }
-
-    button.danger:hover { background: #991b1b; }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .toolbar input { flex: 1; min-width: 220px; }
-
-    .grid {
+    /* Web / Desktop 4-column card grid */
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .card {
-      background: var(--panel);
+    .game-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: #36435c;
+    }
+
+    .cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0c0f16;
+      overflow: hidden;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      background: linear-gradient(135deg, #151c2b 0%, #0b0e14 100%);
+    }
+
+    .card-body {
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex: 1;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--panel-2);
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
       color: var(--muted);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
     }
 
-    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .card p.desc { color: var(--muted); font-size: 0.88rem; }
-
-    .price-row {
+    .card-foot {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
     }
 
-    .price {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ok);
-    }
-
-    .admin-panel {
-      background: var(--panel);
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 8px;
+      padding: 18px;
       margin-top: 24px;
     }
 
-    .admin-panel h2 {
-      font-size: 1.15rem;
+    .panel h2 {
+      font-size: 1.05rem;
       margin-bottom: 14px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .list-box {
-      margin-top: 16px;
-      display: grid;
+    .input {
+      width: 100%;
+      padding: 9px 12px;
+    }
+
+    .textarea {
+      width: 100%;
+      min-height: 95px;
+      padding: 9px 12px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
     .list-item {
-      background: var(--panel-2);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 6px;
+      padding: 12px 14px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+
+    .muted { color: var(--muted); font-size: 0.85rem; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 460px;
-      background: var(--panel);
+      max-width: 540px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
-    .modal h3 { margin-bottom: 12px; }
-    .modal .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .modal label { font-size: 0.85rem; color: var(--muted); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      min-height: 20px;
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .ok { color: var(--ok); }
-    .warn { color: var(--warn); }
-    .err { color: var(--err); }
-    .hidden { display: none !important; }
+    .modal-title { font-size: 1.1rem; font-weight: 700; }
+
+    .close-x {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .close-x:hover { color: #fff; }
+
+    .modal-desc {
+      white-space: pre-line;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin: 12px 0 16px;
+    }
+
+    .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
+    .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>GameVault_PCc</h1>
-        <p>Direct PC &amp; Steam Game Storefront — Fast Delivery &amp; Bundles</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="#top">Game<span>Vault_PCc</span></a>
+        <nav class="nav-links">
+          <button type="button" id="navStore" class="active">Store</button>
+          <button type="button" id="navHow">Direct Link / AnyDesk</button>
+        </nav>
       </div>
-      <div class="header-actions">
-        <span id="adminBadge" class="badge hidden">Admin: gameceo53@gmail.com</span>
-        <button id="openLoginBtn" class="secondary">Admin Login</button>
-        <button id="logoutBtn" class="secondary hidden">Logout</button>
-      </div>
-    </header>
 
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Search games (e.g., Mafia II, Black Ops, Combo)..." />
-      <select id="modeFilter">
-        <option value="ALL">All Modes</option>
-        <option value="Offline">Offline</option>
-        <option value="Online-Fix">Online-Fix</option>
-        <option value="Bundle">Bundle</option>
-      </select>
+      <div class="controls-right">
+        <input id="searchInput" class="search-box" type="search" placeholder="Search games..." />
+        <select id="modeFilter" class="select-box">
+          <option value="ALL">All Modes</option>
+          <option value="Offline">Offline</option>
+          <option value="Online-Fix">Online-Fix</option>
+          <option value="Bundle">Bundle</option>
+        </select>
+        <span id="adminBadge" class="badge-admin" style="display:none;"></span>
+        <button id="openLoginBtn" class="btn btn-ghost" type="button">Admin Login</button>
+        <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
+      </div>
     </div>
+  </header>
 
-    <section id="gamesGrid" class="grid">
-      <div class="card">
-        <p class="desc">Loading catalog...</p>
-      </div>
-    </section>
+  <main class="container" id="top">
+    <div id="gamesGrid" class="games-grid"></div>
+    <p id="statusMsg" class="status-msg"></p>
 
-    <section id="adminSection" class="admin-panel hidden">
-      <h2>Admin Dashboard — Manage Games &amp; Orders</h2>
-
+    <section id="adminPanel" class="panel" style="display:none;">
+      <h2>Admin Dashboard — Add &amp; Manage Games</h2>
       <form id="addGameForm">
         <div class="form-grid">
-          <input id="gameTitle" type="text" placeholder="Game or Bundle Title" required />
-          <input id="gamePrice" type="text" placeholder="Price (e.g., $2.99 or Rs. 250)" required />
-          <select id="gameMode">
+          <input id="gameTitle" class="input" type="text" placeholder="Game or Bundle Title" required />
+          <input id="gamePrice" class="input" type="text" placeholder="Price (e.g. $2.99 or Rs. 250)" required />
+          <select id="gameMode" class="select-box">
             <option value="Offline">Offline</option>
             <option value="Online-Fix">Online-Fix</option>
             <option value="Bundle">Bundle</option>
           </select>
-          <input id="gameDelivery" type="text" placeholder="Delivery (e.g., Direct Link / AnyDesk)" />
+          <input id="gameDelivery" class="input" type="text" value="Direct Link / AnyDesk" placeholder="Delivery method" required />
         </div>
-        <textarea id="gameDesc" rows="2" placeholder="Short description, BOGO or combo details, system notes..." style="width: 100%; margin-bottom: 10px;"></textarea>
-        <button type="submit">Add Game to Store</button>
-        <div id="adminFormStatus" class="status-msg"></div>
+        <input id="gameImageUrl" class="input" type="url" placeholder="Image URL (e.g. https://i.postimg.cc/...)" style="margin-bottom:12px;" />
+        <textarea id="gameDesc" class="textarea" placeholder="Game details, edition notes, combo info..." required></textarea>
+        <button id="addGameBtn" class="btn" type="submit">Add Game to Store</button>
+        <div id="adminMsg"></div>
       </form>
 
-      <h3 style="margin-top: 22px; margin-bottom: 8px;">Orders</h3>
-      <div id="ordersList" class="list-box">
-        <div class="list-item">No orders loaded yet.</div>
+      <div style="margin-top:24px;">
+        <h2>Manage Listings</h2>
+        <div id="adminGamesList" class="list-stack"></div>
       </div>
 
-      <h3 style="margin-top: 22px; margin-bottom: 8px;">Customer Logs</h3>
-      <div id="logsList" class="list-box">
-        <div class="list-item">No customer logs yet.</div>
+      <div style="margin-top:24px;">
+        <h2>Confirmed Orders</h2>
+        <div id="ordersList" class="list-stack"><p class="muted">No confirmed orders yet.</p></div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <h2>Customer Logs</h2>
+        <div id="logsList" class="list-stack"><p class="muted">No logs yet.</p></div>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- Order Modal -->
-  <div id="orderModal" class="modal-backdrop">
+  <div id="gameModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
-      <h3 id="orderModalTitle">Place Order</h3>
-      <p id="orderModalSub" class="desc" style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;"></p>
-      <form id="orderForm">
-        <div class="field">
-          <label for="buyerName">Your Name</label>
-          <input id="buyerName" type="text" required placeholder="Enter your name" />
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <button id="closeGameModal" class="close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="muted" id="modalMeta"></div>
+      <div id="modalDesc" class="modal-desc"></div>
+
+      <form id="confirmOrderForm">
+        <div class="form-grid">
+          <input id="buyerName" class="input" type="text" placeholder="Your Name or Handle" required />
+          <input id="buyerContact" class="input" type="text" placeholder="Contact (Telegram @user / WhatsApp / Email)" required />
         </div>
-        <div class="field">
-          <label for="buyerContact">Telegram / WhatsApp / Email</label>
-          <input id="buyerContact" type="text" required placeholder="@username or contact info" />
-        </div>
-        <div class="field">
-          <label for="buyerNote">Notes (Optional)</label>
-          <input id="buyerNote" type="text" placeholder="Preferred setup or bundle note" />
-        </div>
-        <div id="orderStatus" class="status-msg"></div>
-        <div class="modal-actions">
-          <button type="button" id="closeOrderBtn" class="secondary">Cancel</button>
-          <button type="submit">Submit Order</button>
-        </div>
+        <button id="confirmOrderBtn" class="btn" type="submit">Confirm Order</button>
+        <div id="orderStatusMsg"></div>
       </form>
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
-  <div id="loginModal" class="modal-backdrop">
+  <div id="loginModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
-      <h3>Admin Sign In</h3>
+      <div class="modal-head">
+        <h3 class="modal-title">Admin Sign In</h3>
+        <button id="closeLoginModal" class="close-x" type="button" aria-label="Close">&times;</button>
+      </div>
       <form id="loginForm">
-        <div class="field">
-          <label for="adminEmail">Email</label>
-          <input id="adminEmail" type="email" value="gameceo53@gmail.com" required />
-        </div>
-        <div class="field">
-          <label for="adminPassword">Password</label>
-          <input id="adminPassword" type="password" required placeholder="Enter admin password" />
-        </div>
-        <div id="loginStatus" class="status-msg"></div>
-        <div class="modal-actions">
-          <button type="button" id="closeLoginBtn" class="secondary">Cancel</button>
-          <button type="submit">Sign In</button>
-        </div>
+        <input id="loginEmail" class="input" type="email" value="gameceo53@gmail.com" placeholder="Admin Email" required style="margin-bottom:10px;" />
+        <input id="loginPassword" class="input" type="password" placeholder="Password" required style="margin-bottom:12px;" />
+        <button id="loginSubmitBtn" class="btn" type="submit">Sign In</button>
+        <div id="loginErrorMsg" class="msg-err"></div>
       </form>
     </div>
   </div>
@@ -367,9 +484,7 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    // IMPORTANT: Replace the placeholder values below with your actual GameVault-PCc
-    // Firebase Web App config from Firebase Console -> Project Settings -> Your apps.
-   const firebaseConfig = {
+    const firebaseConfig = {
       apiKey: "AIzaSyAddvsWehBhMqyu0vKm_X6F8u39YzmG-Iw",
       authDomain: "gamevault-pcc.firebaseapp.com",
       projectId: "gamevault-pcc",
@@ -389,117 +504,319 @@
     let unsubLogs = null;
 
     const gamesGrid = document.getElementById("gamesGrid");
+    const statusMsg = document.getElementById("statusMsg");
     const searchInput = document.getElementById("searchInput");
     const modeFilter = document.getElementById("modeFilter");
 
+    const adminPanel = document.getElementById("adminPanel");
+    const adminBadge = document.getElementById("adminBadge");
     const openLoginBtn = document.getElementById("openLoginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-    const adminBadge = document.getElementById("adminBadge");
-    const adminSection = document.getElementById("adminSection");
 
-    const orderModal = document.getElementById("orderModal");
-    const orderModalTitle = document.getElementById("orderModalTitle");
-    const orderModalSub = document.getElementById("orderModalSub");
-    const orderForm = document.getElementById("orderForm");
-    const orderStatus = document.getElementById("orderStatus");
-    const closeOrderBtn = document.getElementById("closeOrderBtn");
-
+    const gameModal = document.getElementById("gameModal");
     const loginModal = document.getElementById("loginModal");
-    const loginForm = document.getElementById("loginForm");
-    const loginStatus = document.getElementById("loginStatus");
-    const closeLoginBtn = document.getElementById("closeLoginBtn");
 
-    const addGameForm = document.getElementById("addGameForm");
-    const adminFormStatus = document.getElementById("adminFormStatus");
-    const ordersList = document.getElementById("ordersList");
-    const logsList = document.getElementById("logsList");
-
-    function escapeHtml(str = "") {
-      return String(str)
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    async function logCustomerEvent(eventType, detail = "") {
-      try {
-        await addDoc(collection(db, "customer_logs"), {
-          eventType,
-          detail,
-          createdAt: serverTimestamp()
-        });
-      } catch (_) {
-        // Ignore non-blocking log errors
-      }
-    }
-
     function renderGames() {
-      const term = searchInput.value.trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
       const mode = modeFilter.value;
 
       const filtered = allGames.filter((g) => {
         const matchesMode = mode === "ALL" || g.mode === mode;
-        const hay = `${g.title || ""} ${g.desc || ""} ${g.mode || ""}`.toLowerCase();
-        const matchesTerm = !term || hay.includes(term);
-        return matchesMode && matchesTerm;
+        const matchesQuery =
+          !q ||
+          (g.title && g.title.toLowerCase().includes(q)) ||
+          (g.mode && g.mode.toLowerCase().includes(q)) ||
+          (g.description && g.description.toLowerCase().includes(q));
+        return matchesMode && matchesQuery;
       });
 
+      gamesGrid.innerHTML = "";
+
       if (!filtered.length) {
-        gamesGrid.innerHTML = `<div class="card"><p class="desc">No matching games found.</p></div>`;
+        statusMsg.textContent = "No matching games found.";
         return;
       }
 
-      gamesGrid.innerHTML = filtered
-        .map(
-          (g) => `
-          <article class="card">
-            <div>
-              <span class="badge">${escapeHtml(g.mode || "Offline")}</span>
-              <h3>${escapeHtml(g.title || "Untitled Game")}</h3>
-              <p class="desc">${escapeHtml(g.desc || "")}</p>
-              ${g.delivery ? `<p class="desc" style="margin-top:6px;">Delivery: ${escapeHtml(g.delivery)}</p>` : ""}
-            </div>
-            <div>
-              <div class="price-row">
-                <span class="price">${escapeHtml(g.price || "")}</span>
-              </div>
-              <div style="display:flex; gap:8px; margin-top:12px;">
-                <button class="order-btn" data-id="${escapeHtml(g.id)}" style="flex:1;">Order Now</button>
-                ${isAdmin ? `<button class="danger del-game-btn" data-id="${escapeHtml(g.id)}">Delete</button>` : ""}
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      statusMsg.textContent = "";
 
-      document.querySelectorAll(".order-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const game = allGames.find((item) => item.id === btn.dataset.id);
-          if (!game) return;
-          selectedGame = game;
-          orderModalTitle.textContent = `Order: ${game.title}`;
-          orderModalSub.textContent = `${game.price} • ${game.mode || "Offline"}`;
-          orderStatus.textContent = "";
-          orderForm.reset();
-          orderModal.classList.add("open");
-          logCustomerEvent("open_order_modal", game.title);
-        });
+      filtered.forEach((game) => {
+        const card = document.createElement("article");
+        card.className = "game-card";
+        card.addEventListener("click", () => openGameModal(game));
+
+        const coverWrap = document.createElement("div");
+        coverWrap.className = "cover-wrap";
+
+        if (game.imageUrl) {
+          const img = document.createElement("img");
+          img.className = "cover-img";
+          img.src = game.imageUrl;
+          img.alt = game.title || "Game cover";
+          img.loading = "lazy";
+          img.onerror = () => {
+            coverWrap.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+          };
+          coverWrap.appendChild(img);
+        } else {
+          coverWrap.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div>
+            <div class="card-title">${escapeHtml(game.title)}</div>
+            <div class="card-sub">${escapeHtml(game.delivery || "Direct Link / AnyDesk")}</div>
+          </div>
+          <div class="card-foot">
+            <span>${escapeHtml(game.mode || "Offline")}</span>
+            <span>${escapeHtml(game.price || "")}</span>
+          </div>
+        `;
+
+        card.appendChild(coverWrap);
+        card.appendChild(body);
+        gamesGrid.appendChild(card);
       });
 
       if (isAdmin) {
-        document.querySelectorAll(".del-game-btn").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            try {
-              await deleteDoc(doc(db, "games", btn.dataset.id));
-            } catch (err) {
-              adminFormStatus.innerHTML = `<span class="err">${escapeHtml(err.message)}</span>`;
-            }
-          });
-        });
+        renderAdminGamesList();
       }
     }
+
+    function renderAdminGamesList() {
+      const wrap = document.getElementById("adminGamesList");
+      wrap.innerHTML = "";
+      if (!allGames.length) {
+        wrap.innerHTML = `<p class="muted">No games in store yet.</p>`;
+        return;
+      }
+      allGames.forEach((g) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(g.title)}</strong>
+            <div class="muted">${escapeHtml(g.mode)} • ${escapeHtml(g.price)} • ${escapeHtml(g.delivery || "Direct Link / AnyDesk")}</div>
+          </div>
+          <button class="btn btn-danger" type="button">Delete</button>
+        `;
+        row.querySelector("button").addEventListener("click", async () => {
+          await deleteDoc(doc(db, "games", g.id));
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    function openGameModal(game) {
+      selectedGame = game;
+      document.getElementById("modalTitle").textContent = game.title || "";
+      document.getElementById("modalMeta").textContent =
+        `${game.mode || "Offline"} • ${game.price || ""} • Delivery: ${game.delivery || "Direct Link / AnyDesk"}`;
+      document.getElementById("modalDesc").textContent = game.description || "";
+      document.getElementById("orderStatusMsg").textContent = "";
+      document.getElementById("confirmOrderForm").reset();
+      gameModal.classList.add("open");
+    }
+
+    document.getElementById("closeGameModal").addEventListener("click", () => {
+      gameModal.classList.remove("open");
+    });
+
+    gameModal.addEventListener("click", (e) => {
+      if (e.target === gameModal) gameModal.classList.remove("open");
+    });
+
+    document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedGame) return;
+
+      const btn = document.getElementById("confirmOrderBtn");
+      const msg = document.getElementById("orderStatusMsg");
+      btn.disabled = true;
+      msg.className = "muted";
+      msg.textContent = "Confirming order...";
+
+      try {
+        const buyerName = document.getElementById("buyerName").value.trim();
+        const buyerContact = document.getElementById("buyerContact").value.trim();
+
+        await addDoc(collection(db, "orders"), {
+          gameId: selectedGame.id,
+          gameTitle: selectedGame.title,
+          price: selectedGame.price,
+          mode: selectedGame.mode,
+          buyerName,
+          buyerContact,
+          deliveryMethod: "Direct Link / AnyDesk",
+          status: "Confirmed",
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "customer_logs"), {
+          event: "order_confirmed",
+          detail: `${selectedGame.title} (${buyerName})`,
+          createdAt: serverTimestamp()
+        });
+
+        msg.className = "msg-ok";
+        msg.textContent = "Order confirmed. No link is sent here—delivery will proceed via Direct Link / AnyDesk.";
+        e.target.reset();
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.message || "Could not confirm order.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    openLoginBtn.addEventListener("click", () => {
+      document.getElementById("loginErrorMsg").textContent = "";
+      loginModal.classList.add("open");
+    });
+
+    document.getElementById("closeLoginModal").addEventListener("click", () => {
+      loginModal.classList.remove("open");
+    });
+
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) loginModal.classList.remove("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const errBox = document.getElementById("loginErrorMsg");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      submitBtn.disabled = true;
+      errBox.textContent = "";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        loginModal.classList.remove("open");
+      } catch (err) {
+        errBox.textContent = err.code || err.message || "Login failed.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    document.getElementById("addGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("addGameBtn");
+      const msg = document.getElementById("adminMsg");
+      btn.disabled = true;
+      msg.className = "muted";
+      msg.textContent = "Saving game...";
+
+      try {
+        const title = document.getElementById("gameTitle").value.trim();
+        const price = document.getElementById("gamePrice").value.trim();
+        const mode = document.getElementById("gameMode").value;
+        const delivery = document.getElementById("gameDelivery").value.trim() || "Direct Link / AnyDesk";
+        const imageUrl = document.getElementById("gameImageUrl").value.trim();
+        const description = document.getElementById("gameDesc").value.trim();
+
+        await addDoc(collection(db, "games"), {
+          title,
+          price,
+          mode,
+          delivery,
+          imageUrl,
+          description,
+          createdAt: serverTimestamp()
+        });
+
+        msg.className = "msg-ok";
+        msg.textContent = "Game added to store.";
+        e.target.reset();
+        document.getElementById("gameDelivery").value = "Direct Link / AnyDesk";
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.message || "Failed to add game.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubLogs) { unsubLogs(); unsubLogs = null; }
+
+      if (user) {
+        isAdmin = true;
+        adminBadge.textContent = `Admin: ${user.email}`;
+        adminBadge.style.display = "inline-block";
+        openLoginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+        adminPanel.style.display = "block";
+        renderAdminGamesList();
+
+        unsubOrders = onSnapshot(
+          query(collection(db, "orders"), orderBy("createdAt", "desc")),
+          (snap) => {
+            const list = document.getElementById("ordersList");
+            list.innerHTML = "";
+            if (snap.empty) {
+              list.innerHTML = `<p class="muted">No confirmed orders yet.</p>`;
+              return;
+            }
+            snap.forEach((d) => {
+              const o = d.data();
+              const item = document.createElement("div");
+              item.className = "list-item";
+              item.innerHTML = `
+                <div>
+                  <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(o.price || "")}
+                  <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)}) • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
+                </div>
+                <span class="badge-admin">${escapeHtml(o.status || "Confirmed")}</span>
+              `;
+              list.appendChild(item);
+            });
+          }
+        );
+
+        unsubLogs = onSnapshot(
+          query(collection(db, "customer_logs"), orderBy("createdAt", "desc")),
+          (snap) => {
+            const list = document.getElementById("logsList");
+            list.innerHTML = "";
+            if (snap.empty) {
+              list.innerHTML = `<p class="muted">No logs yet.</p>`;
+              return;
+            }
+            snap.forEach((d) => {
+              const l = d.data();
+              const item = document.createElement("div");
+              item.className = "list-item";
+              item.innerHTML = `<div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>`;
+              list.appendChild(item);
+            });
+          }
+        );
+      } else {
+        isAdmin = false;
+        adminBadge.style.display = "none";
+        openLoginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        adminPanel.style.display = "none";
+      }
+    });
 
     onSnapshot(
       query(collection(db, "games"), orderBy("createdAt", "desc")),
@@ -508,162 +825,26 @@
         renderGames();
       },
       (err) => {
-        gamesGrid.innerHTML = `<div class="card"><p class="err">Error loading catalog: ${escapeHtml(err.message)}</p></div>`;
+        statusMsg.textContent = err.message || "Error loading games.";
       }
     );
+
+    addDoc(collection(db, "customer_logs"), {
+      event: "page_view",
+      detail: "GameVault_PCc storefront",
+      createdAt: serverTimestamp()
+    }).catch(() => {});
 
     searchInput.addEventListener("input", renderGames);
     modeFilter.addEventListener("change", renderGames);
 
-    closeOrderBtn.addEventListener("click", () => orderModal.classList.remove("open"));
-    orderModal.addEventListener("click", (e) => {
-      if (e.target === orderModal) orderModal.classList.remove("open");
+    document.getElementById("navStore").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    orderForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!selectedGame) return;
-
-      const buyerName = document.getElementById("buyerName").value.trim();
-      const buyerContact = document.getElementById("buyerContact").value.trim();
-      const buyerNote = document.getElementById("buyerNote").value.trim();
-
-      orderStatus.innerHTML = `<span class="warn">Submitting order...</span>`;
-      try {
-        await addDoc(collection(db, "orders"), {
-          gameId: selectedGame.id,
-          gameTitle: selectedGame.title,
-          price: selectedGame.price,
-          buyerName,
-          buyerContact,
-          buyerNote,
-          status: "Pending",
-          createdAt: serverTimestamp()
-        });
-        await logCustomerEvent("order_submitted", `${selectedGame.title} - ${buyerContact}`);
-        orderStatus.innerHTML = `<span class="ok">Order saved. We will contact you shortly.</span>`;
-        setTimeout(() => orderModal.classList.remove("open"), 900);
-      } catch (err) {
-        orderStatus.innerHTML = `<span class="err">Failed: ${escapeHtml(err.message)}</span>`;
-      }
+    document.getElementById("navHow").addEventListener("click", () => {
+      alert("Select any game and confirm your order. No link is sent automatically—delivery is handled via Direct Link / AnyDesk.");
     });
-
-    openLoginBtn.addEventListener("click", () => {
-      loginStatus.textContent = "";
-      loginModal.classList.add("open");
-    });
-
-    closeLoginBtn.addEventListener("click", () => loginModal.classList.remove("open"));
-    loginModal.addEventListener("click", (e) => {
-      if (e.target === loginModal) loginModal.classList.remove("open");
-    });
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      loginStatus.innerHTML = `<span class="warn">Signing in...</span>`;
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        loginStatus.innerHTML = `<span class="ok">Signed in.</span>`;
-        loginModal.classList.remove("open");
-      } catch (err) {
-        loginStatus.innerHTML = `<span class="err">${escapeHtml(err.message)}</span>`;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      isAdmin = Boolean(user);
-      openLoginBtn.classList.toggle("hidden", isAdmin);
-      logoutBtn.classList.toggle("hidden", !isAdmin);
-      adminBadge.classList.toggle("hidden", !isAdmin);
-      adminSection.classList.toggle("hidden", !isAdmin);
-      renderGames();
-
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubLogs) { unsubLogs(); unsubLogs = null; }
-
-      if (isAdmin) {
-        unsubOrders = onSnapshot(
-          query(collection(db, "orders"), orderBy("createdAt", "desc")),
-          (snap) => {
-            if (snap.empty) {
-              ordersList.innerHTML = `<div class="list-item">No orders yet.</div>`;
-              return;
-            }
-            ordersList.innerHTML = snap.docs
-              .map((d) => {
-                const o = d.data();
-                return `
-                  <div class="list-item">
-                    <div>
-                      <strong>${escapeHtml(o.gameTitle || "")}</strong> (${escapeHtml(o.price || "")})<br/>
-                      <span style="color:var(--muted);">Buyer: ${escapeHtml(o.buyerName || "")} | Contact: ${escapeHtml(o.buyerContact || "")}</span>
-                      ${o.buyerNote ? `<br/><span style="color:var(--muted);">Note: ${escapeHtml(o.buyerNote)}</span>` : ""}
-                    </div>
-                    <span class="badge">${escapeHtml(o.status || "Pending")}</span>
-                  </div>
-                `;
-              })
-              .join("");
-          }
-        );
-
-        unsubLogs = onSnapshot(
-          query(collection(db, "customer_logs"), orderBy("createdAt", "desc")),
-          (snap) => {
-            if (snap.empty) {
-              logsList.innerHTML = `<div class="list-item">No customer logs yet.</div>`;
-              return;
-            }
-            logsList.innerHTML = snap.docs
-              .slice(0, 25)
-              .map((d) => {
-                const l = d.data();
-                return `
-                  <div class="list-item">
-                    <span><strong>${escapeHtml(l.eventType || "")}</strong> — ${escapeHtml(l.detail || "")}</span>
-                  </div>
-                `;
-              })
-              .join("");
-          }
-        );
-      }
-    });
-
-    addGameForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAdmin) return;
-
-      const title = document.getElementById("gameTitle").value.trim();
-      const price = document.getElementById("gamePrice").value.trim();
-      const mode = document.getElementById("gameMode").value;
-      const delivery = document.getElementById("gameDelivery").value.trim();
-      const desc = document.getElementById("gameDesc").value.trim();
-
-      adminFormStatus.innerHTML = `<span class="warn">Adding game...</span>`;
-      try {
-        await addDoc(collection(db, "games"), {
-          title,
-          price,
-          mode,
-          delivery,
-          desc,
-          createdAt: serverTimestamp()
-        });
-        addGameForm.reset();
-        adminFormStatus.innerHTML = `<span class="ok">Game added to store.</span>`;
-      } catch (err) {
-        adminFormStatus.innerHTML = `<span class="err">${escapeHtml(err.message)}</span>`;
-      }
-    });
-
-    logCustomerEvent("page_view", "GameVault_PCc storefront");
   </script>
 </body>
 </html>
