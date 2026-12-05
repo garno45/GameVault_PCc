@@ -14,6 +14,7 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --ok: #10b981;
+      --warn: #f59e0b;
       --err: #ef4444;
       --border: #202736;
     }
@@ -53,7 +54,7 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -62,9 +63,44 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .brand span { color: var(--accent); }
+
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .support-badge {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .nav-links {
       display: flex;
@@ -110,7 +146,7 @@
 
     .search-box {
       padding: 8px 12px;
-      min-width: 210px;
+      min-width: 190px;
     }
 
     .select-box { padding: 8px 10px; }
@@ -169,6 +205,98 @@
       font-size: 0.8rem;
     }
 
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .status-completed {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .status-disputed {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    /* Notification Bell & Dropdown */
+    .icon-action-wrap {
+      position: relative;
+    }
+
+    .count-dot {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--err);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .count-dot.show { display: inline-flex; }
+
+    .notif-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 42px;
+      width: 340px;
+      max-width: 92vw;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      z-index: 75;
+      overflow: hidden;
+    }
+
+    .notif-menu.open { display: block; }
+
+    .notif-top {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .notif-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .notif-row {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(32, 39, 54, 0.7);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .notif-row.unread { background: rgba(59, 130, 246, 0.12); }
+    .notif-row:hover { background: var(--surface-2); }
+
     .buyer-bar {
       display: flex;
       align-items: center;
@@ -185,7 +313,7 @@
     .container {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 20px 80px;
     }
 
     .status-msg {
@@ -283,9 +411,7 @@
       margin-bottom: 24px;
     }
 
-    .detail-view.open {
-      display: block;
-    }
+    .detail-view.open { display: block; }
 
     .detail-top-bar {
       display: flex;
@@ -540,6 +666,130 @@
     .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
     .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
 
+    /* Live Chat Floating Button & Drawer */
+    .chat-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 65;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
+    }
+
+    .chat-fab:hover { background: var(--accent-hover); }
+
+    .chat-drawer {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      width: 410px;
+      max-width: calc(100vw - 24px);
+      height: 520px;
+      max-height: calc(100vh - 96px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+      z-index: 80;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-drawer.open { display: flex; }
+
+    .chat-head {
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thread-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      background: #0d1118;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thread-pill {
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .thread-pill.active {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border-color: var(--accent);
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      word-break: break-word;
+    }
+
+    .bubble.buyer {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .bubble.seller {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .bubble-meta {
+      font-size: 0.7rem;
+      opacity: 0.78;
+      margin-top: 3px;
+    }
+
+    .chat-send-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-send-form .input {
+      margin: 0;
+      flex: 1;
+    }
+
     @media (max-width: 1024px) {
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-card { grid-template-columns: 1fr; }
@@ -554,7 +804,11 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <a class="brand" href="#top">Game<span>Vault_PCc</span></a>
+        <a class="brand" href="#top">
+          <span>Game<span>Vault_PCc</span></span>
+          <span class="online-badge"><span class="online-dot"></span> Online</span>
+        </a>
+        <span class="support-badge" id="topSupportBtn">24/7 Live Support</span>
         <nav class="nav-links">
           <button type="button" id="navStore" class="active">Store</button>
           <button type="button" id="navHow">Direct Link / AnyDesk</button>
@@ -569,6 +823,26 @@
           <option value="Online-Fix">Online-Fix</option>
           <option value="Bundle">Bundle</option>
         </select>
+
+        <button id="openChatTopBtn" class="btn btn-ghost" type="button" style="position:relative;">
+          Live Chat
+          <span id="chatCountDot" class="count-dot">0</span>
+        </button>
+
+        <div class="icon-action-wrap">
+          <button id="notifBellBtn" class="btn btn-ghost" type="button">
+            Notifications
+            <span id="notifCountDot" class="count-dot">0</span>
+          </button>
+          <div id="notifMenu" class="notif-menu">
+            <div class="notif-top">
+              <span>Notifications</span>
+              <button id="markAllNotifBtn" class="btn btn-ghost" type="button" style="padding:3px 8px;font-size:0.75rem;">Mark read</button>
+            </div>
+            <div id="notifScroll" class="notif-scroll"></div>
+          </div>
+        </div>
+
         <span id="adminBadge" class="badge-admin" style="display:none;"></span>
         <button id="openLoginBtn" class="btn btn-ghost" type="button">Admin Login</button>
         <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
@@ -583,8 +857,8 @@
         <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
       </div>
       <div class="overview-text">1. Koi bhi game open karein, Google se verify karein ya apna Name/Handle aur Contact daalein, aur Confirm Order dabayein.
-2. Website par koi direct download link pehle show nahi hota.
-3. Order confirm hone ke baad delivery aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
+2. Order confirm hone ke baad wo 48h (2 days) ya 72h (3 days) ke Pending Testing window mein aata hai.
+3. Delivery Live Chat aur aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
     </section>
 
     <section id="detailView" class="detail-view">
@@ -612,6 +886,13 @@
             <div class="form-grid">
               <input id="buyerName" class="input" type="text" placeholder="Your Name or Handle" required />
               <input id="buyerContact" class="input" type="text" placeholder="Contact (Telegram @user / WhatsApp / Email)" required />
+            </div>
+            <div class="form-grid">
+              <select id="testingWindowSelect" class="select-box">
+                <option value="2">Pending Testing: 2 Days (48 Hours)</option>
+                <option value="3">Pending Testing: 3 Days (72 Hours)</option>
+              </select>
+              <button type="button" id="chatBeforeOrderBtn" class="btn btn-ghost">Chat in Live Support</button>
             </div>
             <button id="confirmOrderBtn" class="btn" type="submit">Confirm Order</button>
             <div id="orderStatusMsg"></div>
@@ -684,8 +965,8 @@
       </div>
 
       <div style="margin-top:24px;">
-        <h2>Confirmed Orders</h2>
-        <div id="ordersList" class="list-stack"><p class="muted">No confirmed orders yet.</p></div>
+        <h2>Orders &amp; Testing Window (48h / 72h)</h2>
+        <div id="ordersList" class="list-stack"><p class="muted">No orders yet.</p></div>
       </div>
 
       <div style="margin-top:24px;">
@@ -694,6 +975,26 @@
       </div>
     </section>
   </main>
+
+  <button id="floatingChatBtn" class="chat-fab" type="button">Live Chat</button>
+
+  <aside id="chatDrawer" class="chat-drawer">
+    <div class="chat-head">
+      <div>
+        <div id="chatDrawerTitle" style="font-weight:700;font-size:0.92rem;">Live Chat</div>
+        <div style="font-size:0.75rem;color:#6ee7b7;">GameVault_PCc • Online • 24/7 Support</div>
+      </div>
+      <button id="closeChatBtn" class="close-x" type="button" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="threadBar" class="thread-bar"></div>
+    <div id="chatLog" class="chat-log"></div>
+
+    <form id="chatSendForm" class="chat-send-form">
+      <input id="chatInput" class="input" type="text" placeholder="Type message, link, or AnyDesk info..." required />
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </aside>
 
   <div id="loginModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
@@ -725,6 +1026,7 @@
       collection,
       addDoc,
       deleteDoc,
+      updateDoc,
       doc,
       onSnapshot,
       query,
@@ -749,9 +1051,14 @@
     const googleProvider = new GoogleAuthProvider();
 
     let allGames = [];
+    let allOrders = [];
+    let allMessages = [];
+    let allNotifications = [];
     let selectedGame = null;
     let currentUser = null;
     let isAdmin = false;
+    let activeThreadId = null;
+
     let unsubOrders = null;
     let unsubLogs = null;
 
@@ -776,6 +1083,9 @@
     const loginModal = document.getElementById("loginModal");
     const googleLoginBtn = document.getElementById("googleLoginBtn");
     const googleBuyerStatus = document.getElementById("googleBuyerStatus");
+
+    const chatDrawer = document.getElementById("chatDrawer");
+    const notifMenu = document.getElementById("notifMenu");
 
     const DEFAULT_REQS = [
       "OS: Windows 10 / 11 (64-bit)",
@@ -802,6 +1112,31 @@
 
     function getGameDescription(game) {
       return game.description || game.desc || "";
+    }
+
+    function getClientKey() {
+      if (currentUser && currentUser.email) return currentUser.email;
+      let guestId = localStorage.getItem("gv_guest_key");
+      if (!guestId) {
+        guestId = "guest_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem("gv_guest_key", guestId);
+      }
+      return guestId;
+    }
+
+    function makeThreadId(key) {
+      return `thread_${encodeURIComponent(key)}`;
+    }
+
+    function formatTestingLeft(expiresAtMs) {
+      if (!expiresAtMs) return "48h / 72h testing window";
+      const diff = Number(expiresAtMs) - Date.now();
+      if (diff <= 0) return "Testing window expired";
+      const totalHours = Math.floor(diff / (1000 * 60 * 60));
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      return `${days}d ${hours}h ${mins}m remaining`;
     }
 
     function syncBuyerFieldsFromGoogle() {
@@ -1104,6 +1439,70 @@
       });
     }
 
+    function renderOrdersList() {
+      const list = document.getElementById("ordersList");
+      if (!list) return;
+      list.innerHTML = "";
+
+      if (!allOrders.length) {
+        list.innerHTML = `<p class="muted">No orders yet.</p>`;
+        return;
+      }
+
+      allOrders.forEach((o) => {
+        const verifiedTag = o.verifiedGoogle ? " • Google Verified" : " • Unverified";
+        const statusVal = o.status || "Pending Testing";
+        const pillClass =
+          statusVal === "Completed"
+            ? "status-completed"
+            : statusVal === "Disputed"
+            ? "status-disputed"
+            : "status-pending";
+
+        const item = document.createElement("div");
+        item.className = "list-item";
+        item.innerHTML = `
+          <div>
+            <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
+            <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)})${escapeHtml(verifiedTag)} • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
+            <div class="muted" style="color:#fbbf24;margin-top:3px;">Testing Window (${escapeHtml(String(o.testingDays || 2))}d): ${escapeHtml(formatTestingLeft(o.testingExpiresAtMs))}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="status-pill ${pillClass}">${escapeHtml(statusVal)}</span>
+            <button class="btn btn-ghost open-order-chat-btn" type="button">Order Chat</button>
+            <button class="btn btn-ghost complete-order-btn" type="button">Complete</button>
+            <button class="btn btn-danger dispute-order-btn" type="button">Dispute</button>
+          </div>
+        `;
+
+        item.querySelector(".open-order-chat-btn").addEventListener("click", () => {
+          openChatDrawer(o.threadId || makeThreadId(o.buyerGoogleEmail || o.buyerContact || o.buyerName), `${o.buyerName} — ${o.gameTitle}`);
+        });
+
+        item.querySelector(".complete-order-btn").addEventListener("click", async () => {
+          await updateOrderState(o.id, "Completed", o);
+        });
+
+        item.querySelector(".dispute-order-btn").addEventListener("click", async () => {
+          await updateOrderState(o.id, "Disputed", o);
+        });
+
+        list.appendChild(item);
+      });
+    }
+
+    async function updateOrderState(orderId, nextStatus, orderObj) {
+      await updateDoc(doc(db, "orders", orderId), { status: nextStatus });
+      await addDoc(collection(db, "notifications"), {
+        title: `Order ${nextStatus}: ${orderObj.gameTitle || "Game"}`,
+        detail: `${orderObj.buyerName || "Buyer"} • ${nextStatus}`,
+        targetType: "order",
+        threadId: orderObj.threadId || "",
+        read: false,
+        createdAt: serverTimestamp()
+      });
+    }
+
     document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!selectedGame) return;
@@ -1117,10 +1516,14 @@
       try {
         const buyerName = document.getElementById("buyerName").value.trim();
         const buyerContact = document.getElementById("buyerContact").value.trim();
+        const testingDays = Number(document.getElementById("testingWindowSelect").value || 2);
+        const testingExpiresAtMs = Date.now() + testingDays * 24 * 60 * 60 * 1000;
         const priceFormatted = formatPrice(selectedGame.price);
         const verifiedGoogle = Boolean(currentUser && !isAdmin);
+        const threadKey = currentUser && currentUser.email ? currentUser.email : buyerContact || buyerName;
+        const threadId = makeThreadId(threadKey);
 
-        await addDoc(collection(db, "orders"), {
+        const orderDoc = await addDoc(collection(db, "orders"), {
           gameId: selectedGame.id,
           gameTitle: selectedGame.title,
           price: priceFormatted,
@@ -1131,20 +1534,42 @@
           buyerGoogleEmail: currentUser ? currentUser.email : null,
           verifiedGoogle,
           deliveryMethod: "Direct Link / AnyDesk",
-          status: "Confirmed",
+          status: "Pending Testing",
+          testingDays,
+          testingExpiresAtMs,
+          threadId,
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "chat_messages"), {
+          threadId,
+          orderId: orderDoc.id,
+          senderRole: "system",
+          senderName: "GameVault_PCc",
+          text: `Order confirmed for ${selectedGame.title}. Status: Pending Testing (${testingDays} days / ${testingDays * 24}h). Share Direct Link or AnyDesk details here.`,
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "notifications"), {
+          title: `Pending Testing (${testingDays}d): ${selectedGame.title}`,
+          detail: `${buyerName} (${buyerContact}) • ${priceFormatted}`,
+          targetType: "order",
+          threadId,
+          read: false,
           createdAt: serverTimestamp()
         });
 
         await addDoc(collection(db, "customer_logs"), {
-          event: "order_confirmed",
-          detail: `${selectedGame.title} (${buyerName}${verifiedGoogle ? " • Google Verified" : ""})`,
+          event: "order_pending_testing",
+          detail: `${selectedGame.title} (${buyerName} • ${testingDays}d test${verifiedGoogle ? " • Google Verified" : ""})`,
           createdAt: serverTimestamp()
         });
 
         msg.className = "msg-ok";
-        msg.textContent = "Order confirmed. No link is sent here—delivery will proceed via Direct Link / AnyDesk.";
+        msg.textContent = `Order confirmed in Pending Testing (${testingDays} days). Live Chat opened for Direct Link / AnyDesk delivery.`;
         e.target.reset();
         syncBuyerFieldsFromGoogle();
+        openChatDrawer(threadId, `${buyerName} — ${selectedGame.title}`);
       } catch (err) {
         msg.className = "msg-err";
         msg.textContent = err.message || "Could not confirm order.";
@@ -1153,6 +1578,194 @@
       }
     });
 
+    // Live Chat Drawer Functions
+    function openChatDrawer(threadId = null, title = null) {
+      chatDrawer.classList.add("open");
+      notifMenu.classList.remove("open");
+
+      if (threadId) {
+        activeThreadId = threadId;
+      } else if (!activeThreadId) {
+        activeThreadId = isAdmin && allMessages.length
+          ? allMessages[0].threadId
+          : makeThreadId(getClientKey());
+      }
+
+      if (title) {
+        document.getElementById("chatDrawerTitle").textContent = title;
+      }
+
+      renderChatThreads();
+      renderChatMessages();
+    }
+
+    function renderChatThreads() {
+      const bar = document.getElementById("threadBar");
+      const ownThread = makeThreadId(getClientKey());
+      const ids = new Set();
+
+      if (isAdmin) {
+        allMessages.forEach((m) => m.threadId && ids.add(m.threadId));
+        allOrders.forEach((o) => o.threadId && ids.add(o.threadId));
+      } else {
+        ids.add(ownThread);
+        allMessages.forEach((m) => {
+          if (m.threadId === ownThread) ids.add(m.threadId);
+        });
+      }
+
+      const arr = Array.from(ids);
+      if (!activeThreadId && arr.length) activeThreadId = arr[0];
+
+      bar.innerHTML = arr
+        .map((tid) => {
+          const cleanLabel = decodeURIComponent(tid.replace(/^thread_/, ""));
+          const activeClass = tid === activeThreadId ? "active" : "";
+          return `<button type="button" class="thread-pill ${activeClass}" data-tid="${escapeHtml(tid)}">${escapeHtml(cleanLabel)}</button>`;
+        })
+        .join("");
+
+      bar.querySelectorAll(".thread-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeThreadId = btn.getAttribute("data-tid");
+          renderChatThreads();
+          renderChatMessages();
+        });
+      });
+    }
+
+    function renderChatMessages() {
+      const log = document.getElementById("chatLog");
+      const msgs = allMessages.filter((m) => m.threadId === activeThreadId);
+
+      if (!msgs.length) {
+        log.innerHTML = `<p class="muted" style="text-align:center;margin-top:20px;">Start chatting with GameVault_PCc (24/7 Support, Direct Link, or AnyDesk).</p>`;
+        return;
+      }
+
+      log.innerHTML = msgs
+        .map((m) => {
+          const isSellerSide = m.senderRole === "seller" || m.senderRole === "system";
+          return `
+            <div class="bubble ${isSellerSide ? "seller" : "buyer"}">
+              <div>${escapeHtml(m.text)}</div>
+              <div class="bubble-meta">${escapeHtml(m.senderName || m.senderRole || "User")}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById("chatSendForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const tid = activeThreadId || makeThreadId(getClientKey());
+      activeThreadId = tid;
+
+      await addDoc(collection(db, "chat_messages"), {
+        threadId: tid,
+        senderRole: isAdmin ? "seller" : "buyer",
+        senderName: currentUser ? (currentUser.displayName || currentUser.email) : "Buyer",
+        text,
+        createdAt: serverTimestamp()
+      });
+
+      await addDoc(collection(db, "notifications"), {
+        title: isAdmin ? "Support Reply in Live Chat" : "New Live Chat Message",
+        detail: text.slice(0, 80),
+        targetType: "chat",
+        threadId: tid,
+        read: false,
+        createdAt: serverTimestamp()
+      });
+
+      input.value = "";
+    });
+
+    // Notifications Bell Functions
+    function renderNotificationsUI() {
+      const scroll = document.getElementById("notifScroll");
+      const notifDot = document.getElementById("notifCountDot");
+      const chatDot = document.getElementById("chatCountDot");
+
+      const unreadAll = allNotifications.filter((n) => !n.read).length;
+      const unreadChat = allNotifications.filter((n) => !n.read && n.targetType === "chat").length;
+
+      notifDot.textContent = unreadAll > 9 ? "9+" : String(unreadAll);
+      notifDot.classList.toggle("show", unreadAll > 0);
+
+      chatDot.textContent = unreadChat > 9 ? "9+" : String(unreadChat);
+      chatDot.classList.toggle("show", unreadChat > 0);
+
+      if (!allNotifications.length) {
+        scroll.innerHTML = `<div class="notif-row muted">No notifications yet.</div>`;
+        return;
+      }
+
+      scroll.innerHTML = allNotifications
+        .slice(0, 20)
+        .map(
+          (n) => `
+          <div class="notif-row ${n.read ? "" : "unread"}" data-nid="${escapeHtml(n.id)}" data-tid="${escapeHtml(n.threadId || "")}">
+            <div style="font-weight:700;">${escapeHtml(n.title || "Update")}</div>
+            <div class="muted" style="margin-top:2px;">${escapeHtml(n.detail || "")}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      scroll.querySelectorAll(".notif-row").forEach((row) => {
+        row.addEventListener("click", async () => {
+          const nid = row.getAttribute("data-nid");
+          const tid = row.getAttribute("data-tid");
+          if (nid) {
+            try {
+              await updateDoc(doc(db, "notifications", nid), { read: true });
+            } catch (_) {}
+          }
+          if (tid) {
+            openChatDrawer(tid);
+          }
+        });
+      });
+    }
+
+    document.getElementById("notifBellBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifMenu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", () => {
+      notifMenu.classList.remove("open");
+    });
+
+    document.getElementById("markAllNotifBtn").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const unread = allNotifications.filter((n) => !n.read);
+      for (const n of unread) {
+        try {
+          await updateDoc(doc(db, "notifications", n.id), { read: true });
+        } catch (_) {}
+      }
+    });
+
+    document.getElementById("openChatTopBtn").addEventListener("click", () => openChatDrawer());
+    document.getElementById("floatingChatBtn").addEventListener("click", () => openChatDrawer());
+    document.getElementById("topSupportBtn").addEventListener("click", () => openChatDrawer(makeThreadId("support_24_7"), "24/7 Live Support"));
+    document.getElementById("chatBeforeOrderBtn").addEventListener("click", () => {
+      const title = selectedGame ? `Chat — ${selectedGame.title}` : "24/7 Live Support";
+      openChatDrawer(makeThreadId(getClientKey()), title);
+    });
+    document.getElementById("closeChatBtn").addEventListener("click", () => {
+      chatDrawer.classList.remove("open");
+    });
+
+    // Admin Modal & Add Game
     openLoginBtn.addEventListener("click", () => {
       document.getElementById("loginErrorMsg").textContent = "";
       loginModal.classList.add("open");
@@ -1253,6 +1866,8 @@
       if (unsubLogs) { unsubLogs(); unsubLogs = null; }
 
       syncBuyerFieldsFromGoogle();
+      renderChatThreads();
+      renderChatMessages();
 
       if (isAdmin) {
         adminBadge.textContent = `Admin: ${user.email}`;
@@ -1265,26 +1880,9 @@
         unsubOrders = onSnapshot(
           query(collection(db, "orders"), orderBy("createdAt", "desc")),
           (snap) => {
-            const list = document.getElementById("ordersList");
-            list.innerHTML = "";
-            if (snap.empty) {
-              list.innerHTML = `<p class="muted">No confirmed orders yet.</p>`;
-              return;
-            }
-            snap.forEach((d) => {
-              const o = d.data();
-              const verifiedTag = o.verifiedGoogle ? " • Google Verified" : " • Unverified";
-              const item = document.createElement("div");
-              item.className = "list-item";
-              item.innerHTML = `
-                <div>
-                  <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
-                  <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)})${escapeHtml(verifiedTag)} • ${escapeHtml(o.deliveryMethod || "Direct Link / AnyDesk")}</div>
-                </div>
-                <span class="badge-admin">${escapeHtml(o.status || "Confirmed")}</span>
-              `;
-              list.appendChild(item);
-            });
+            allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderOrdersList();
+            renderChatThreads();
           }
         );
 
@@ -1325,11 +1923,30 @@
       }
     );
 
+    onSnapshot(
+      query(collection(db, "chat_messages"), orderBy("createdAt", "asc")),
+      (snap) => {
+        allMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderChatThreads();
+        renderChatMessages();
+      }
+    );
+
+    onSnapshot(
+      query(collection(db, "notifications"), orderBy("createdAt", "desc")),
+      (snap) => {
+        allNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderNotificationsUI();
+      }
+    );
+
     addDoc(collection(db, "customer_logs"), {
       event: "page_view",
       detail: "GameVault_PCc storefront",
       createdAt: serverTimestamp()
     }).catch(() => {});
+
+    setInterval(renderOrdersList, 60000);
 
     searchInput.addEventListener("input", () => {
       showStoreGrid();
