@@ -24,7 +24,7 @@
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.45;
       min-height: 100vh;
     }
 
@@ -255,6 +255,128 @@
       color: #cbd5e1;
     }
 
+    /* Game Detail + Game Overview Section */
+    .detail-view {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .detail-view.open {
+      display: block;
+    }
+
+    .detail-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0c0f16;
+      border: 1px solid var(--border);
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .price-big {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .section-box h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .overview-text {
+      white-space: pre-line;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shot-item {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0c0f16;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .req-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -352,13 +474,6 @@
 
     .close-x:hover { color: #fff; }
 
-    .modal-desc {
-      white-space: pre-line;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      margin: 12px 0 16px;
-    }
-
     .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
     .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
   </style>
@@ -390,9 +505,57 @@
   </header>
 
   <main class="container" id="top">
-    <div id="gamesGrid" class="games-grid"></div>
-    <p id="statusMsg" class="status-msg"></p>
+    <!-- Selected Game Detail + Game Overview + Screenshots + System Requirements -->
+    <section id="detailView" class="detail-view">
+      <div class="detail-top-bar">
+        <button id="backToStoreBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
+        <span class="muted" id="detailTopLabel">Game Details</span>
+      </div>
 
+      <div class="hero-card">
+        <div id="detailCover" class="hero-cover"></div>
+        <div>
+          <h1 id="detailTitle" class="hero-title"></h1>
+          <div class="pill-row">
+            <span id="detailMode" class="pill"></span>
+            <span id="detailDelivery" class="pill"></span>
+          </div>
+          <div id="detailPrice" class="price-big"></div>
+
+          <form id="confirmOrderForm">
+            <div class="form-grid">
+              <input id="buyerName" class="input" type="text" placeholder="Your Name or Handle" required />
+              <input id="buyerContact" class="input" type="text" placeholder="Contact (Telegram @user / WhatsApp / Email)" required />
+            </div>
+            <button id="confirmOrderBtn" class="btn" type="submit">Confirm Order</button>
+            <div id="orderStatusMsg"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2>Game Overview</h2>
+        <div id="detailOverview" class="overview-text"></div>
+      </div>
+
+      <div id="screenshotsBox" class="section-box" style="display:none;">
+        <h2>Screenshots</h2>
+        <div id="screenshotsGrid" class="shots-grid"></div>
+      </div>
+
+      <div id="reqsBox" class="section-box" style="display:none;">
+        <h2>System Requirements</h2>
+        <div id="reqsGrid" class="req-grid"></div>
+      </div>
+    </section>
+
+    <!-- Store Grid -->
+    <div id="storeSection">
+      <div id="gamesGrid" class="games-grid"></div>
+      <p id="statusMsg" class="status-msg"></p>
+    </div>
+
+    <!-- Admin Dashboard -->
     <section id="adminPanel" class="panel" style="display:none;">
       <h2>Admin Dashboard — Add &amp; Manage Games</h2>
       <form id="addGameForm">
@@ -406,8 +569,12 @@
           </select>
           <input id="gameDelivery" class="input" type="text" value="Direct Link / AnyDesk" placeholder="Delivery method" required />
         </div>
-        <input id="gameImageUrl" class="input" type="url" placeholder="Image URL (e.g. https://i.postimg.cc/...)" style="margin-bottom:12px;" />
-        <textarea id="gameDesc" class="textarea" placeholder="Game details, edition notes, combo info..." required></textarea>
+        <div class="form-grid">
+          <input id="gameImageUrl" class="input" type="url" placeholder="Cover Image URL (https://i.postimg.cc/...)" />
+          <input id="gameShots" class="input" type="text" placeholder="Screenshot URLs (comma separated)" />
+        </div>
+        <input id="gameReqs" class="input" type="text" placeholder="System Requirements (e.g. OS: Windows 10 | CPU: Core i5 | RAM: 8 GB)" style="margin-bottom:12px;" />
+        <textarea id="gameDesc" class="textarea" placeholder="Game Overview / description, edition notes, combo info..." required></textarea>
         <button id="addGameBtn" class="btn" type="submit">Add Game to Store</button>
         <div id="adminMsg"></div>
       </form>
@@ -428,26 +595,6 @@
       </div>
     </section>
   </main>
-
-  <div id="gameModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalTitle" class="modal-title"></h3>
-        <button id="closeGameModal" class="close-x" type="button" aria-label="Close">&times;</button>
-      </div>
-      <div class="muted" id="modalMeta"></div>
-      <div id="modalDesc" class="modal-desc"></div>
-
-      <form id="confirmOrderForm">
-        <div class="form-grid">
-          <input id="buyerName" class="input" type="text" placeholder="Your Name or Handle" required />
-          <input id="buyerContact" class="input" type="text" placeholder="Contact (Telegram @user / WhatsApp / Email)" required />
-        </div>
-        <button id="confirmOrderBtn" class="btn" type="submit">Confirm Order</button>
-        <div id="orderStatusMsg"></div>
-      </form>
-    </div>
-  </div>
 
   <div id="loginModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
@@ -508,12 +655,13 @@
     const searchInput = document.getElementById("searchInput");
     const modeFilter = document.getElementById("modeFilter");
 
+    const storeSection = document.getElementById("storeSection");
+    const detailView = document.getElementById("detailView");
+
     const adminPanel = document.getElementById("adminPanel");
     const adminBadge = document.getElementById("adminBadge");
     const openLoginBtn = document.getElementById("openLoginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-
-    const gameModal = document.getElementById("gameModal");
     const loginModal = document.getElementById("loginModal");
 
     function escapeHtml(str) {
@@ -524,17 +672,116 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getGameDescription(game) {
+      return game.description || game.desc || "";
+    }
+
+    function fillCoverBox(container, game) {
+      container.innerHTML = "";
+      if (game.imageUrl) {
+        const img = document.createElement("img");
+        img.className = "cover-img";
+        img.src = game.imageUrl;
+        img.alt = game.title || "Game cover";
+        img.loading = "lazy";
+        img.onerror = () => {
+          container.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+        };
+        container.appendChild(img);
+      } else {
+        container.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+      }
+    }
+
+    function renderDetailExtras(game) {
+      const shotsBox = document.getElementById("screenshotsBox");
+      const shotsGrid = document.getElementById("screenshotsGrid");
+      shotsGrid.innerHTML = "";
+
+      const shots = Array.isArray(game.screenshots)
+        ? game.screenshots
+        : String(game.screenshots || "")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+      if (shots.length) {
+        shots.forEach((url) => {
+          const item = document.createElement("div");
+          item.className = "shot-item";
+          const img = document.createElement("img");
+          img.className = "cover-img";
+          img.src = url;
+          img.alt = `${game.title || "Game"} screenshot`;
+          img.loading = "lazy";
+          img.onerror = () => item.remove();
+          item.appendChild(img);
+          shotsGrid.appendChild(item);
+        });
+        shotsBox.style.display = "block";
+      } else {
+        shotsBox.style.display = "none";
+      }
+
+      const reqsBox = document.getElementById("reqsBox");
+      const reqsGrid = document.getElementById("reqsGrid");
+      reqsGrid.innerHTML = "";
+
+      const reqParts = String(game.systemRequirements || "")
+        .split("|")
+        .map((r) => r.trim())
+        .filter(Boolean);
+
+      if (reqParts.length) {
+        reqParts.forEach((part) => {
+          const card = document.createElement("div");
+          card.className = "req-card";
+          card.textContent = part;
+          reqsGrid.appendChild(card);
+        });
+        reqsBox.style.display = "block";
+      } else {
+        reqsBox.style.display = "none";
+      }
+    }
+
+    function openGameDetail(game) {
+      selectedGame = game;
+      document.getElementById("detailTitle").textContent = game.title || "";
+      document.getElementById("detailMode").textContent = game.mode || "Offline";
+      document.getElementById("detailDelivery").textContent = game.delivery || "Direct Link / AnyDesk";
+      document.getElementById("detailPrice").textContent = game.price || "";
+      document.getElementById("detailOverview").textContent = getGameDescription(game);
+      document.getElementById("orderStatusMsg").textContent = "";
+      document.getElementById("confirmOrderForm").reset();
+      fillCoverBox(document.getElementById("detailCover"), game);
+      renderDetailExtras(game);
+
+      storeSection.style.display = "none";
+      detailView.classList.add("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showStoreGrid() {
+      selectedGame = null;
+      detailView.classList.remove("open");
+      storeSection.style.display = "block";
+    }
+
+    document.getElementById("backToStoreBtn").addEventListener("click", showStoreGrid);
+
     function renderGames() {
       const q = searchInput.value.trim().toLowerCase();
       const mode = modeFilter.value;
 
       const filtered = allGames.filter((g) => {
         const matchesMode = mode === "ALL" || g.mode === mode;
+        const descText = getGameDescription(g).toLowerCase();
         const matchesQuery =
           !q ||
           (g.title && g.title.toLowerCase().includes(q)) ||
           (g.mode && g.mode.toLowerCase().includes(q)) ||
-          (g.description && g.description.toLowerCase().includes(q));
+          descText.includes(q);
         return matchesMode && matchesQuery;
       });
 
@@ -550,24 +797,11 @@
       filtered.forEach((game) => {
         const card = document.createElement("article");
         card.className = "game-card";
-        card.addEventListener("click", () => openGameModal(game));
+        card.addEventListener("click", () => openGameDetail(game));
 
         const coverWrap = document.createElement("div");
         coverWrap.className = "cover-wrap";
-
-        if (game.imageUrl) {
-          const img = document.createElement("img");
-          img.className = "cover-img";
-          img.src = game.imageUrl;
-          img.alt = game.title || "Game cover";
-          img.loading = "lazy";
-          img.onerror = () => {
-            coverWrap.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
-          };
-          coverWrap.appendChild(img);
-        } else {
-          coverWrap.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
-        }
+        fillCoverBox(coverWrap, game);
 
         const body = document.createElement("div");
         body.className = "card-body";
@@ -611,29 +845,13 @@
         `;
         row.querySelector("button").addEventListener("click", async () => {
           await deleteDoc(doc(db, "games", g.id));
+          if (selectedGame && selectedGame.id === g.id) {
+            showStoreGrid();
+          }
         });
         wrap.appendChild(row);
       });
     }
-
-    function openGameModal(game) {
-      selectedGame = game;
-      document.getElementById("modalTitle").textContent = game.title || "";
-      document.getElementById("modalMeta").textContent =
-        `${game.mode || "Offline"} • ${game.price || ""} • Delivery: ${game.delivery || "Direct Link / AnyDesk"}`;
-      document.getElementById("modalDesc").textContent = game.description || "";
-      document.getElementById("orderStatusMsg").textContent = "";
-      document.getElementById("confirmOrderForm").reset();
-      gameModal.classList.add("open");
-    }
-
-    document.getElementById("closeGameModal").addEventListener("click", () => {
-      gameModal.classList.remove("open");
-    });
-
-    gameModal.addEventListener("click", (e) => {
-      if (e.target === gameModal) gameModal.classList.remove("open");
-    });
 
     document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -729,6 +947,12 @@
         const mode = document.getElementById("gameMode").value;
         const delivery = document.getElementById("gameDelivery").value.trim() || "Direct Link / AnyDesk";
         const imageUrl = document.getElementById("gameImageUrl").value.trim();
+        const screenshots = document
+          .getElementById("gameShots")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const systemRequirements = document.getElementById("gameReqs").value.trim();
         const description = document.getElementById("gameDesc").value.trim();
 
         await addDoc(collection(db, "games"), {
@@ -737,6 +961,8 @@
           mode,
           delivery,
           imageUrl,
+          screenshots,
+          systemRequirements,
           description,
           createdAt: serverTimestamp()
         });
@@ -835,10 +1061,18 @@
       createdAt: serverTimestamp()
     }).catch(() => {});
 
-    searchInput.addEventListener("input", renderGames);
-    modeFilter.addEventListener("change", renderGames);
+    searchInput.addEventListener("input", () => {
+      showStoreGrid();
+      renderGames();
+    });
+
+    modeFilter.addEventListener("change", () => {
+      showStoreGrid();
+      renderGames();
+    });
 
     document.getElementById("navStore").addEventListener("click", () => {
+      showStoreGrid();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
