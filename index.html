@@ -377,6 +377,11 @@
       color: #cbd5e1;
     }
 
+    .req-label {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -747,6 +752,36 @@
       return game.description || game.desc || "";
     }
 
+    function parseRequirementItems(rawText) {
+      const text = String(rawText || "").trim();
+      if (!text) return DEFAULT_REQS;
+
+      // Split on |, newlines, or known spec labels even if separated by spaces
+      const normalized = text
+        .replace(/\r?\n+/g, " | ")
+        .replace(/\s+(OS|Processor|CPU|Memory|RAM|Graphics|GPU|DirectX|Storage)\s*:/gi, " | $1:");
+
+      const items = normalized
+        .split("|")
+        .map((part) => part.trim())
+        .filter(Boolean);
+
+      return items.length ? items : DEFAULT_REQS;
+    }
+
+    function renderReqCardContent(card, rawItem) {
+      const match = rawItem.match(/^([A-Za-z0-9\s\-/]+?):\s*(.+)$/);
+      if (match) {
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "req-label";
+        labelSpan.textContent = `${match[1].trim()}: `;
+        card.appendChild(labelSpan);
+        card.appendChild(document.createTextNode(match[2].trim()));
+      } else {
+        card.textContent = rawItem;
+      }
+    }
+
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -858,17 +893,11 @@
       const reqsGrid = document.getElementById("reqsGrid");
       reqsGrid.innerHTML = "";
 
-      const customReqs = String(game.systemRequirements || "")
-        .split("|")
-        .map((r) => r.trim())
-        .filter(Boolean);
-
-      const reqList = customReqs.length ? customReqs : DEFAULT_REQS;
-
+      const reqList = parseRequirementItems(game.systemRequirements);
       reqList.forEach((part) => {
         const card = document.createElement("div");
         card.className = "req-card";
-        card.textContent = part;
+        renderReqCardContent(card, part);
         reqsGrid.appendChild(card);
       });
       reqsBox.style.display = "block";
