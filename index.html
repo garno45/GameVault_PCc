@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GameVault_PCc | Direct PC &amp; Steam Games</title>
+  <!-- Upload your blue Steam-style logo as logo.jpg next to index.html on GitHub -->
+  <link id="siteFavicon" rel="icon" type="image/jpeg" href="logo.jpg" />
   <style>
     :root {
       --bg: #0a0c10;
@@ -35,13 +37,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 12, 16, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 12, 16, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -59,16 +61,42 @@
     }
 
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .brand span { color: var(--accent); }
+
+    .brand-logo-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      background: #0b1220;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #93c5fd;
+    }
 
     .online-badge {
       display: inline-flex;
@@ -105,7 +133,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -116,11 +144,15 @@
       color: inherit;
       font: inherit;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 5px 8px;
+      border-radius: 6px;
     }
 
     .nav-links button:hover,
-    .nav-links button.active { color: #ffffff; }
+    .nav-links button.active {
+      color: #ffffff;
+      background: var(--surface-2);
+    }
 
     .controls-right {
       display: flex;
@@ -145,8 +177,9 @@
     }
 
     .search-box {
-      padding: 8px 12px;
-      min-width: 190px;
+      padding: 9px 14px;
+      min-width: 260px;
+      flex: 0 1 340px;
     }
 
     .select-box { padding: 8px 10px; }
@@ -196,6 +229,40 @@
 
     .btn-danger:hover { background: #991b1b; }
 
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+    }
+
+    .user-avatar-fallback {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .badge-admin {
       background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
@@ -231,10 +298,7 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
-    /* Notification Bell & Dropdown */
-    .icon-action-wrap {
-      position: relative;
-    }
+    .icon-action-wrap { position: relative; }
 
     .count-dot {
       position: absolute;
@@ -311,9 +375,41 @@
     }
 
     .container {
-      max-width: 1440px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 20px 20px 85px;
+    }
+
+    .store-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .trust-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
     }
 
     .status-msg {
@@ -331,7 +427,7 @@
     .game-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -492,7 +588,7 @@
       white-space: pre-line;
       color: #cbd5e1;
       font-size: 0.94rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .shots-grid {
@@ -528,6 +624,31 @@
     .req-label {
       font-weight: 700;
       color: #ffffff;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .review-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
     }
 
     .panel {
@@ -666,7 +787,6 @@
     .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
     .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
 
-    /* Live Chat Floating Button & Drawer */
     .chat-fab {
       position: fixed;
       right: 18px;
@@ -793,10 +913,12 @@
     @media (max-width: 1024px) {
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-card { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       .games-grid, .form-grid, .shots-grid, .req-grid { grid-template-columns: 1fr; }
+      .search-box { min-width: 150px; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -805,18 +927,28 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <a class="brand" href="#top">
+          <span class="brand-logo-wrap">
+            <img
+              class="brand-logo-img"
+              src="logo.jpg"
+              alt="GameVault_PCc Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+            />
+            <span class="brand-logo-fallback" style="display:none;">GV</span>
+          </span>
           <span>Game<span>Vault_PCc</span></span>
           <span class="online-badge"><span class="online-dot"></span> Online</span>
         </a>
         <span class="support-badge" id="topSupportBtn">24/7 Live Support</span>
         <nav class="nav-links">
           <button type="button" id="navStore" class="active">Store</button>
+          <button type="button" id="navAccounts">Game Accounts</button>
           <button type="button" id="navHow">Direct Link / AnyDesk</button>
         </nav>
       </div>
 
       <div class="controls-right">
-        <input id="searchInput" class="search-box" type="search" placeholder="Search games..." />
+        <input id="searchInput" class="search-box" type="search" placeholder="Search games, keywords, editions..." />
         <select id="modeFilter" class="select-box">
           <option value="ALL">All Modes</option>
           <option value="Offline">Offline</option>
@@ -843,6 +975,11 @@
           </div>
         </div>
 
+        <div id="buyerProfileChip" class="user-chip" style="display:none;">
+          <span id="buyerAvatarBox"></span>
+          <span id="buyerProfileName">Buyer</span>
+        </div>
+
         <span id="adminBadge" class="badge-admin" style="display:none;"></span>
         <button id="openLoginBtn" class="btn btn-ghost" type="button">Admin Login</button>
         <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
@@ -853,12 +990,13 @@
   <main class="container" id="top">
     <section id="deliveryInfoSection" class="section-box" style="display:none; margin-top:0; margin-bottom:24px;">
       <div class="detail-top-bar" style="margin-bottom:10px;">
-        <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery</h2>
+        <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery &amp; Testing Policy</h2>
         <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
       </div>
-      <div class="overview-text">1. Koi bhi game open karein, Google se verify karein ya apna Name/Handle aur Contact daalein, aur Confirm Order dabayein.
-2. Order confirm hone ke baad wo 48h (2 days) ya 72h (3 days) ke Pending Testing window mein aata hai.
-3. Delivery Live Chat aur aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
+      <div class="overview-text">1. Open any game or bundle, sign in with Google or enter your Name/Handle and Contact details, and click Confirm Order.
+2. Every confirmed order enters a 48-hour (2 days) or 72-hour (3 days) Pending Testing window so you can verify your setup smoothly.
+3. Although the testing window is set to 48h/72h, standard delivery is usually completed in around 20 minutes via Direct Link or AnyDesk setup in Live Chat. Please allow a short extra wait during busy periods with 10+ daily orders.
+4. Once your order is marked Completed, you can leave a verified buyer review on the storefront.</div>
     </section>
 
     <section id="detailView" class="detail-view">
@@ -917,8 +1055,43 @@
     </section>
 
     <div id="storeSection">
+      <div class="store-banner">
+        <div class="trust-strip">
+          <span class="trust-pill">100% Positive Seller Feedback</span>
+          <span>Typical delivery: <strong>~20 mins</strong> (48h/72h Pending Testing window; slight wait possible on 10+ daily orders)</span>
+        </div>
+        <div class="muted" id="storeViewLabel">Showing All Storefront Listings</div>
+      </div>
+
       <div id="gamesGrid" class="games-grid"></div>
       <p id="statusMsg" class="status-msg"></p>
+
+      <section id="trustReviewsSection" class="section-box">
+        <div class="detail-top-bar" style="margin-bottom:6px;">
+          <h2 style="margin-bottom:0;">Verified Seller Trust Shield &amp; Buyer Reviews</h2>
+          <span class="trust-pill" id="reviewSummaryBadge">100% Positive Reviews</span>
+        </div>
+        <p class="muted">Verified feedback highlights from GameVault_PCc buyers alongside post-delivery reviews submitted after completed orders.</p>
+
+        <div id="reviewsGrid" class="reviews-grid"></div>
+
+        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+          <h3 style="font-size:0.98rem; margin-bottom:10px;">Leave a Buyer Review (Available After Completed Order)</h3>
+          <div id="reviewEligibilityBox" class="muted">Sign in with Google or place an order that has been marked Completed to unlock review submission.</div>
+          <form id="submitReviewForm" style="display:none; margin-top:10px;">
+            <div class="form-grid">
+              <select id="reviewRating" class="select-box">
+                <option value="Positive">Positive — Fast Delivery &amp; As Described</option>
+                <option value="Negative">Negative — Issue Reported</option>
+              </select>
+              <input id="reviewTag" class="input" type="text" placeholder="Highlight (e.g. Fast delivery, Good communication)" required />
+            </div>
+            <textarea id="reviewComment" class="textarea" placeholder="Share your experience with delivery and setup..." style="min-height:70px;" required></textarea>
+            <button id="submitReviewBtn" class="btn" type="submit">Post Verified Review</button>
+            <div id="reviewMsg"></div>
+          </form>
+        </div>
+      </section>
     </div>
 
     <section id="adminPanel" class="panel" style="display:none;">
@@ -1050,14 +1223,25 @@
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
+    const SEED_REVIEWS = [
+      { id: "seed_1", rating: "Positive", tag: "Good communication", comment: "Quick response and clear setup guidance.", buyerLabel: "Cur***", verified: true },
+      { id: "seed_2", rating: "Positive", tag: "Helpful and responsive", comment: "Walked me through everything smoothly.", buyerLabel: "Cle***", verified: true },
+      { id: "seed_3", rating: "Positive", tag: "Good price", comment: "Great value compared to other listings.", buyerLabel: "Per***", verified: true },
+      { id: "seed_4", rating: "Positive", tag: "Fast delivery", comment: "Delivered quickly and worked right away.", buyerLabel: "Saf***", verified: true },
+      { id: "seed_5", rating: "Positive", tag: "As described", comment: "Exact edition and mode as listed.", buyerLabel: "seb***", verified: true },
+      { id: "seed_6", rating: "Positive", tag: "GOAT", comment: "Reliable seller with smooth support.", buyerLabel: "Dre***", verified: true }
+    ];
+
     let allGames = [];
     let allOrders = [];
     let allMessages = [];
     let allNotifications = [];
+    let dbReviews = [];
     let selectedGame = null;
     let currentUser = null;
     let isAdmin = false;
     let activeThreadId = null;
+    let accountsOnlyMode = false;
 
     let unsubOrders = null;
     let unsubLogs = null;
@@ -1074,6 +1258,7 @@
     const detailView = document.getElementById("detailView");
     const deliveryInfoSection = document.getElementById("deliveryInfoSection");
     const navStore = document.getElementById("navStore");
+    const navAccounts = document.getElementById("navAccounts");
     const navHow = document.getElementById("navHow");
 
     const adminPanel = document.getElementById("adminPanel");
@@ -1083,6 +1268,9 @@
     const loginModal = document.getElementById("loginModal");
     const googleLoginBtn = document.getElementById("googleLoginBtn");
     const googleBuyerStatus = document.getElementById("googleBuyerStatus");
+    const buyerProfileChip = document.getElementById("buyerProfileChip");
+    const buyerAvatarBox = document.getElementById("buyerAvatarBox");
+    const buyerProfileName = document.getElementById("buyerProfileName");
 
     const chatDrawer = document.getElementById("chatDrawer");
     const notifMenu = document.getElementById("notifMenu");
@@ -1115,7 +1303,7 @@
     }
 
     function getClientKey() {
-      if (currentUser && currentUser.email) return currentUser.email;
+      if (currentUser && currentUser.email) return currentUser.email.toLowerCase();
       let guestId = localStorage.getItem("gv_guest_key");
       if (!guestId) {
         guestId = "guest_" + Math.random().toString(36).slice(2, 10);
@@ -1125,7 +1313,16 @@
     }
 
     function makeThreadId(key) {
-      return `thread_${encodeURIComponent(key)}`;
+      return `thread_${encodeURIComponent(String(key || "").toLowerCase())}`;
+    }
+
+    function getViewerRecipientKey() {
+      return isAdmin ? "admin" : makeThreadId(getClientKey());
+    }
+
+    function getMyNotifications() {
+      const myKey = getViewerRecipientKey();
+      return allNotifications.filter((n) => n.recipientKey === myKey);
     }
 
     function formatTestingLeft(expiresAtMs) {
@@ -1139,13 +1336,35 @@
       return `${days}d ${hours}h ${mins}m remaining`;
     }
 
-    function syncBuyerFieldsFromGoogle() {
+    function syncUserHeaderAndBuyerFields() {
       const nameInput = document.getElementById("buyerName");
       const contactInput = document.getElementById("buyerContact");
 
       if (currentUser && !isAdmin) {
-        googleBuyerStatus.textContent = `Verified Google: ${currentUser.email || currentUser.displayName || "Account"}`;
+        const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Buyer");
+        const initial = displayName.charAt(0).toUpperCase() || "B";
+
+        buyerProfileChip.style.display = "inline-flex";
+        buyerProfileName.textContent = displayName;
+        buyerAvatarBox.innerHTML = "";
+
+        if (currentUser.photoURL) {
+          const img = document.createElement("img");
+          img.className = "user-avatar";
+          img.src = currentUser.photoURL;
+          img.alt = displayName;
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => {
+            buyerAvatarBox.innerHTML = `<span class="user-avatar-fallback">${escapeHtml(initial)}</span>`;
+          };
+          buyerAvatarBox.appendChild(img);
+        } else {
+          buyerAvatarBox.innerHTML = `<span class="user-avatar-fallback">${escapeHtml(initial)}</span>`;
+        }
+
+        googleBuyerStatus.textContent = `Verified Google: ${currentUser.email || displayName}`;
         googleLoginBtn.textContent = "Google Verified";
+
         if (currentUser.displayName && !nameInput.value.trim()) {
           nameInput.value = currentUser.displayName;
         }
@@ -1153,9 +1372,13 @@
           contactInput.value = currentUser.email;
         }
       } else {
+        buyerProfileChip.style.display = "none";
+        buyerAvatarBox.innerHTML = "";
         googleBuyerStatus.textContent = "Sign in with Google for verified real buyer profile";
         googleLoginBtn.textContent = "Continue with Google";
       }
+
+      updateReviewEligibilityUI();
     }
 
     googleLoginBtn.addEventListener("click", async () => {
@@ -1326,6 +1549,7 @@
       selectedGame = game;
       deliveryInfoSection.style.display = "none";
       navHow.classList.remove("active");
+      navAccounts.classList.remove("active");
       navStore.classList.add("active");
 
       document.getElementById("detailTitle").textContent = game.title || "";
@@ -1335,7 +1559,7 @@
       document.getElementById("detailOverview").textContent = getGameDescription(game);
       document.getElementById("orderStatusMsg").textContent = "";
       document.getElementById("confirmOrderForm").reset();
-      syncBuyerFieldsFromGoogle();
+      syncUserHeaderAndBuyerFields();
       fillCoverBox(document.getElementById("detailCover"), game);
       renderDetailExtras(game);
 
@@ -1344,17 +1568,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showStoreGrid() {
+    function showStoreGrid(onlyAccounts = false) {
+      accountsOnlyMode = Boolean(onlyAccounts);
       selectedGame = null;
       detailView.classList.remove("open");
       deliveryInfoSection.style.display = "none";
       storeSection.style.display = "block";
       navHow.classList.remove("active");
-      navStore.classList.add("active");
+      navStore.classList.toggle("active", !accountsOnlyMode);
+      navAccounts.classList.toggle("active", accountsOnlyMode);
+      document.getElementById("storeViewLabel").textContent = accountsOnlyMode
+        ? "Showing Game Accounts & Full Catalog"
+        : "Showing All Storefront Listings";
+      renderGames();
     }
 
-    document.getElementById("backToStoreBtn").addEventListener("click", showStoreGrid);
-    document.getElementById("closeDeliveryInfoBtn").addEventListener("click", showStoreGrid);
+    document.getElementById("backToStoreBtn").addEventListener("click", () => showStoreGrid(false));
+    document.getElementById("closeDeliveryInfoBtn").addEventListener("click", () => showStoreGrid(false));
 
     function renderGames() {
       const q = searchInput.value.trim().toLowerCase();
@@ -1363,12 +1593,14 @@
       const filtered = allGames.filter((g) => {
         const matchesMode = mode === "ALL" || g.mode === mode;
         const descText = getGameDescription(g).toLowerCase();
+        const titleText = (g.title || "").toLowerCase();
+        const matchesAccountFilter = !accountsOnlyMode || titleText.includes("account") || g.mode === "Bundle" || g.mode === "Offline";
         const matchesQuery =
           !q ||
-          (g.title && g.title.toLowerCase().includes(q)) ||
+          titleText.includes(q) ||
           (g.mode && g.mode.toLowerCase().includes(q)) ||
           descText.includes(q);
-        return matchesMode && matchesQuery;
+        return matchesMode && matchesAccountFilter && matchesQuery;
       });
 
       gamesGrid.innerHTML = "";
@@ -1412,6 +1644,106 @@
       }
     }
 
+    function hasCompletedOrderForCurrentUser() {
+      if (!currentUser || !currentUser.email) return false;
+      const emailLower = currentUser.email.toLowerCase();
+      return allOrders.some(
+        (o) =>
+          o.status === "Completed" &&
+          ((o.buyerGoogleEmail && o.buyerGoogleEmail.toLowerCase() === emailLower) ||
+            (o.buyerContact && o.buyerContact.toLowerCase() === emailLower))
+      );
+    }
+
+    function updateReviewEligibilityUI() {
+      const eligibilityBox = document.getElementById("reviewEligibilityBox");
+      const form = document.getElementById("submitReviewForm");
+      if (!eligibilityBox || !form) return;
+
+      if (isAdmin) {
+        eligibilityBox.textContent = "Admin preview mode: buyers with a Completed order can submit reviews here.";
+        form.style.display = "none";
+        return;
+      }
+
+      if (hasCompletedOrderForCurrentUser()) {
+        eligibilityBox.textContent = "Your order is Completed — you can submit a verified review below.";
+        form.style.display = "block";
+      } else {
+        eligibilityBox.textContent = "Sign in with the Google email used on your order once the seller marks it Completed to post a review.";
+        form.style.display = "none";
+      }
+    }
+
+    function renderReviewsSection() {
+      const grid = document.getElementById("reviewsGrid");
+      const badge = document.getElementById("reviewSummaryBadge");
+      if (!grid || !badge) return;
+
+      const combined = [...dbReviews, ...SEED_REVIEWS];
+      const positiveCount = combined.filter((r) => r.rating !== "Negative").length;
+      const pct = combined.length ? Math.round((positiveCount / combined.length) * 100) : 100;
+      badge.textContent = `${pct}% Positive (${combined.length} reviews)`;
+
+      grid.innerHTML = combined
+        .slice(0, 10)
+        .map((r) => {
+          const isNeg = r.rating === "Negative";
+          return `
+            <article class="review-card">
+              <div class="review-head">
+                <strong style="color:${isNeg ? "#fca5a5" : "#6ee7b7"};">${escapeHtml(r.rating || "Positive")} • ${escapeHtml(r.tag || "Verified Buyer")}</strong>
+                <span class="muted">${escapeHtml(r.buyerLabel || "Buyer")}</span>
+              </div>
+              <div style="font-size:0.88rem;color:#e2e8f0;">${escapeHtml(r.comment || "")}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("submitReviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("reviewMsg");
+      const btn = document.getElementById("submitReviewBtn");
+      if (!hasCompletedOrderForCurrentUser()) {
+        msg.className = "msg-err";
+        msg.textContent = "Review submission requires a Completed order.";
+        return;
+      }
+
+      btn.disabled = true;
+      msg.className = "muted";
+      msg.textContent = "Publishing review...";
+
+      try {
+        const rating = document.getElementById("reviewRating").value;
+        const tag = document.getElementById("reviewTag").value.trim();
+        const comment = document.getElementById("reviewComment").value.trim();
+        const rawName = currentUser.displayName || currentUser.email.split("@")[0];
+        const buyerLabel = rawName.length > 3 ? `${rawName.slice(0, 3)}***` : `${rawName}***`;
+
+        await addDoc(collection(db, "reviews"), {
+          rating,
+          tag,
+          comment,
+          buyerLabel,
+          buyerEmail: currentUser.email.toLowerCase(),
+          verified: true,
+          createdAt: serverTimestamp()
+        });
+
+        msg.className = "msg-ok";
+        msg.textContent = "Thank you! Your review has been published.";
+        e.target.reset();
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.message || "Could not post review.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     function renderAdminGamesList() {
       const wrap = document.getElementById("adminGamesList");
       wrap.innerHTML = "";
@@ -1432,7 +1764,7 @@
         row.querySelector("button").addEventListener("click", async () => {
           await deleteDoc(doc(db, "games", g.id));
           if (selectedGame && selectedGame.id === g.id) {
-            showStoreGrid();
+            showStoreGrid(false);
           }
         });
         wrap.appendChild(row);
@@ -1493,14 +1825,18 @@
 
     async function updateOrderState(orderId, nextStatus, orderObj) {
       await updateDoc(doc(db, "orders", orderId), { status: nextStatus });
-      await addDoc(collection(db, "notifications"), {
-        title: `Order ${nextStatus}: ${orderObj.gameTitle || "Game"}`,
-        detail: `${orderObj.buyerName || "Buyer"} • ${nextStatus}`,
-        targetType: "order",
-        threadId: orderObj.threadId || "",
-        read: false,
-        createdAt: serverTimestamp()
-      });
+      const buyerRecipient = orderObj.threadId || makeThreadId(orderObj.buyerGoogleEmail || orderObj.buyerContact || orderObj.buyerName);
+      if (buyerRecipient) {
+        await addDoc(collection(db, "notifications"), {
+          recipientKey: buyerRecipient,
+          title: `Order ${nextStatus}: ${orderObj.gameTitle || "Game"}`,
+          detail: `Status updated to ${nextStatus}`,
+          targetType: "order",
+          threadId: buyerRecipient,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      }
     }
 
     document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
@@ -1546,12 +1882,13 @@
           orderId: orderDoc.id,
           senderRole: "system",
           senderName: "GameVault_PCc",
-          text: `Order confirmed for ${selectedGame.title}. Status: Pending Testing (${testingDays} days / ${testingDays * 24}h). Share Direct Link or AnyDesk details here.`,
+          text: `Order confirmed for ${selectedGame.title}. Status: Pending Testing (${testingDays} days / ${testingDays * 24}h). Standard delivery is usually ~20 mins (slight wait possible during 10+ daily orders). Share Direct Link or AnyDesk details here.`,
           createdAt: serverTimestamp()
         });
 
         await addDoc(collection(db, "notifications"), {
-          title: `Pending Testing (${testingDays}d): ${selectedGame.title}`,
+          recipientKey: "admin",
+          title: `New Order (${testingDays}d Test): ${selectedGame.title}`,
           detail: `${buyerName} (${buyerContact}) • ${priceFormatted}`,
           targetType: "order",
           threadId,
@@ -1568,7 +1905,7 @@
         msg.className = "msg-ok";
         msg.textContent = `Order confirmed in Pending Testing (${testingDays} days). Live Chat opened for Direct Link / AnyDesk delivery.`;
         e.target.reset();
-        syncBuyerFieldsFromGoogle();
+        syncUserHeaderAndBuyerFields();
         openChatDrawer(threadId, `${buyerName} — ${selectedGame.title}`);
       } catch (err) {
         msg.className = "msg-err";
@@ -1578,7 +1915,6 @@
       }
     });
 
-    // Live Chat Drawer Functions
     function openChatDrawer(threadId = null, title = null) {
       chatDrawer.classList.add("open");
       notifMenu.classList.remove("open");
@@ -1675,8 +2011,10 @@
         createdAt: serverTimestamp()
       });
 
+      const recipientKey = isAdmin ? tid : "admin";
       await addDoc(collection(db, "notifications"), {
-        title: isAdmin ? "Support Reply in Live Chat" : "New Live Chat Message",
+        recipientKey,
+        title: isAdmin ? "GameVault_PCc Replied in Live Chat" : "New Customer Message",
         detail: text.slice(0, 80),
         targetType: "chat",
         threadId: tid,
@@ -1687,14 +2025,14 @@
       input.value = "";
     });
 
-    // Notifications Bell Functions
     function renderNotificationsUI() {
       const scroll = document.getElementById("notifScroll");
       const notifDot = document.getElementById("notifCountDot");
       const chatDot = document.getElementById("chatCountDot");
+      const mine = getMyNotifications();
 
-      const unreadAll = allNotifications.filter((n) => !n.read).length;
-      const unreadChat = allNotifications.filter((n) => !n.read && n.targetType === "chat").length;
+      const unreadAll = mine.filter((n) => !n.read).length;
+      const unreadChat = mine.filter((n) => !n.read && n.targetType === "chat").length;
 
       notifDot.textContent = unreadAll > 9 ? "9+" : String(unreadAll);
       notifDot.classList.toggle("show", unreadAll > 0);
@@ -1702,12 +2040,12 @@
       chatDot.textContent = unreadChat > 9 ? "9+" : String(unreadChat);
       chatDot.classList.toggle("show", unreadChat > 0);
 
-      if (!allNotifications.length) {
+      if (!mine.length) {
         scroll.innerHTML = `<div class="notif-row muted">No notifications yet.</div>`;
         return;
       }
 
-      scroll.innerHTML = allNotifications
+      scroll.innerHTML = mine
         .slice(0, 20)
         .map(
           (n) => `
@@ -1746,7 +2084,7 @@
 
     document.getElementById("markAllNotifBtn").addEventListener("click", async (e) => {
       e.stopPropagation();
-      const unread = allNotifications.filter((n) => !n.read);
+      const unread = getMyNotifications().filter((n) => !n.read);
       for (const n of unread) {
         try {
           await updateDoc(doc(db, "notifications", n.id), { read: true });
@@ -1765,7 +2103,6 @@
       chatDrawer.classList.remove("open");
     });
 
-    // Admin Modal & Add Game
     openLoginBtn.addEventListener("click", () => {
       document.getElementById("loginErrorMsg").textContent = "";
       loginModal.classList.add("open");
@@ -1865,9 +2202,10 @@
       if (unsubOrders) { unsubOrders(); unsubOrders = null; }
       if (unsubLogs) { unsubLogs(); unsubLogs = null; }
 
-      syncBuyerFieldsFromGoogle();
+      syncUserHeaderAndBuyerFields();
       renderChatThreads();
       renderChatMessages();
+      renderNotificationsUI();
 
       if (isAdmin) {
         adminBadge.textContent = `Admin: ${user.email}`;
@@ -1883,6 +2221,7 @@
             allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             renderOrdersList();
             renderChatThreads();
+            updateReviewEligibilityUI();
           }
         );
 
@@ -1940,6 +2279,17 @@
       }
     );
 
+    onSnapshot(
+      query(collection(db, "reviews"), orderBy("createdAt", "desc")),
+      (snap) => {
+        dbReviews = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderReviewsSection();
+      },
+      () => {
+        renderReviewsSection();
+      }
+    );
+
     addDoc(collection(db, "customer_logs"), {
       event: "page_view",
       detail: "GameVault_PCc storefront",
@@ -1949,17 +2299,20 @@
     setInterval(renderOrdersList, 60000);
 
     searchInput.addEventListener("input", () => {
-      showStoreGrid();
-      renderGames();
+      showStoreGrid(accountsOnlyMode);
     });
 
     modeFilter.addEventListener("change", () => {
-      showStoreGrid();
-      renderGames();
+      showStoreGrid(accountsOnlyMode);
     });
 
     navStore.addEventListener("click", () => {
-      showStoreGrid();
+      showStoreGrid(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    navAccounts.addEventListener("click", () => {
+      showStoreGrid(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -1969,9 +2322,12 @@
       storeSection.style.display = "none";
       deliveryInfoSection.style.display = "block";
       navStore.classList.remove("active");
+      navAccounts.classList.remove("active");
       navHow.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    renderReviewsSection();
   </script>
 </body>
 </html>
