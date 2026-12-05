@@ -1050,8 +1050,8 @@
         <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
       </div>
       <div class="overview-text">1. Open any game or bundle, sign in with Google or enter your Name/Handle and Contact details, and click Confirm Order.
-2. Every confirmed order enters a 48-hour (2 days) or 72-hour (3 days) Pending Testing window so you can verify your setup smoothly.
-3. Although the testing window is set to 48h/72h, standard delivery is usually completed in around 20 minutes via Direct Link or AnyDesk setup in Live Chat. Please allow a short extra wait during busy periods with 10+ daily orders.
+2. Every confirmed order enters a 2-day (48-hour) Pending Testing window (or 3-day / 72-hour option) so you can verify your setup smoothly.
+3. Standard delivery time is set to 1 Day (typically completed in around 20 minutes via Direct Link or AnyDesk setup in Live Chat; please allow a short extra wait during busy periods with 10+ daily orders), paired with a 2-Day (48h) Pending Testing window.
 4. Once your order is marked Completed, you can leave a verified buyer review on the storefront.</div>
     </section>
 
@@ -1068,8 +1068,19 @@
           <div class="pill-row">
             <span id="detailMode" class="pill"></span>
             <span id="detailDelivery" class="pill"></span>
+            <span id="detailTestingBadge" class="pill">Pending Testing: 2 Days (48h)</span>
+            <span class="pill">Verified Seller</span>
           </div>
           <div id="detailPrice" class="price-big"></div>
+          <div class="section-box" style="margin-top:0; margin-bottom:14px; padding:14px;">
+            <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Direct Polygon Wallet Payment (USDT / POL — Polygon Network Only)</div>
+            <div class="muted" style="margin-bottom:8px;">Confirm Order first to open Live Chat &amp; start your 2-Day Pending Testing timer. Send USDT or POL strictly on <strong>Polygon</strong> network (Trust Wallet, Binance, MetaMask, Coinbase Wallet). Do not use other networks.</div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
+              <code id="polygonWalletAddr" style="font-size:0.8rem; color:#93c5fd; word-break:break-all; flex:1;">0x594e3327717efECB8A96E747fC714bCAE4D71Dc5</code>
+              <button type="button" id="copyPolygonAddrBtn" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;">Copy Address</button>
+            </div>
+            <div class="muted" style="margin-top:8px; font-size:0.78rem;">Order protection: Testing window starts on order confirmation; delivery within 1 Day (~20 mins typical) via Direct Link / AnyDesk.</div>
+          </div>
 
           <div class="buyer-bar">
             <span id="googleBuyerStatus" class="muted">Sign in with Google for verified real buyer profile</span>
@@ -1083,7 +1094,7 @@
             </div>
             <div class="form-grid">
               <select id="testingWindowSelect" class="select-box">
-                <option value="2">Pending Testing: 2 Days (48 Hours)</option>
+                <option value="2" selected>Pending Testing: 2 Days (48 Hours)</option>
                 <option value="3">Pending Testing: 3 Days (72 Hours)</option>
               </select>
               <button type="button" id="chatBeforeOrderBtn" class="btn btn-ghost">Chat in Live Support</button>
@@ -1114,7 +1125,7 @@
       <div class="store-banner">
         <div class="trust-strip">
           <span class="trust-pill" id="bannerTrustBadge">100% Positive Reviews</span>
-          <span>Typical delivery: <strong>~20 mins</strong> (48h/72h Pending Testing window; slight wait possible on 10+ daily orders)</span>
+          <span>Delivery time: <strong>1 Day</strong> (~20 mins typical) • Pending Testing: <strong>2 Days (48h)</strong> (slight wait possible on 10+ daily orders)</span>
         </div>
         <div class="muted" id="storeViewLabel">Showing All Storefront Listings</div>
       </div>
@@ -1167,7 +1178,7 @@
             <option value="Online-Fix">Online-Fix</option>
             <option value="Bundle">Bundle</option>
           </select>
-          <input id="gameDelivery" class="input" type="text" value="Direct Link / AnyDesk" placeholder="Delivery method" required />
+          <input id="gameDelivery" class="input" type="text" value="1 Day (Direct Link / AnyDesk)" placeholder="Delivery method (e.g. 1 Day Direct Link / AnyDesk)" required />
         </div>
 
         <div class="form-grid">
@@ -1200,7 +1211,7 @@
       </div>
 
       <div style="margin-top:24px;">
-        <h2>Orders &amp; Testing Window (48h / 72h)</h2>
+        <h2>Orders &amp; Testing Window (2-Day Default / 48h–72h)</h2>
         <div id="ordersList" class="list-stack"><p class="muted">No orders yet.</p></div>
       </div>
 
@@ -1634,7 +1645,9 @@
 
       document.getElementById("detailTitle").textContent = game.title || "";
       document.getElementById("detailMode").textContent = game.mode || "Offline";
-      document.getElementById("detailDelivery").textContent = game.delivery || "Direct Link / AnyDesk";
+      document.getElementById("detailDelivery").textContent = game.delivery || "1 Day (Direct Link / AnyDesk)";
+      const tb = document.getElementById("detailTestingBadge");
+      if (tb) tb.textContent = "Pending Testing: 2 Days (48h)";
       document.getElementById("detailPrice").textContent = formatPrice(game.price);
       document.getElementById("detailOverview").textContent = getGameDescription(game);
       document.getElementById("orderStatusMsg").textContent = "";
@@ -1994,7 +2007,9 @@
           buyerUid: currentUser ? currentUser.uid : null,
           buyerGoogleEmail: currentUser ? currentUser.email : null,
           verifiedGoogle,
-          deliveryMethod: "Direct Link / AnyDesk",
+          deliveryMethod: selectedGame.delivery || "1 Day (Direct Link / AnyDesk)",
+          paymentNetwork: "Polygon (USDT / POL)",
+          paymentAddress: "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5",
           status: "Pending Testing",
           testingDays,
           testingExpiresAtMs,
@@ -2007,7 +2022,7 @@
           orderId: orderDoc.id,
           senderRole: "system",
           senderName: "GameVault_PCc",
-          text: `Order confirmed for ${selectedGame.title}. Status: Pending Testing (${testingDays} days / ${testingDays * 24}h). Standard delivery is usually ~20 mins (slight wait possible during 10+ daily orders). Share Direct Link or AnyDesk details here.`,
+          text: `Order confirmed for ${selectedGame.title}. Status: Pending Testing (${testingDays} days / ${testingDays * 24}h timer active). Delivery time: 1 Day (~20 mins typical; slight wait possible on 10+ daily orders). Payment via Polygon only (USDT/POL) to 0x594e3327717efECB8A96E747fC714bCAE4D71Dc5. Share Direct Link or AnyDesk details here.`,
           createdAt: serverTimestamp()
         });
 
@@ -2028,7 +2043,7 @@
         });
 
         msg.className = "msg-ok";
-        msg.textContent = `Order confirmed in Pending Testing (${testingDays} days). Live Chat opened for Direct Link / AnyDesk delivery.`;
+        msg.textContent = `Order confirmed with ${testingDays}-day Pending Testing timer active (1-Day delivery window). Live Chat opened for Direct Link / AnyDesk & Polygon payment details.`;
         e.target.reset();
         syncUserHeaderAndBuyerFields();
         openChatDrawer(threadId, `${buyerName} — ${selectedGame.title}`);
@@ -2277,7 +2292,7 @@
         const title = document.getElementById("gameTitle").value.trim();
         const price = formatPrice(document.getElementById("gamePrice").value.trim());
         const mode = document.getElementById("gameMode").value;
-        const delivery = document.getElementById("gameDelivery").value.trim() || "Direct Link / AnyDesk";
+        const delivery = document.getElementById("gameDelivery").value.trim() || "1 Day (Direct Link / AnyDesk)";
 
         const urlCover = document.getElementById("gameImageUrl").value.trim();
         const imageUrl = uploadedCoverDataUrl || urlCover;
@@ -2311,7 +2326,7 @@
         uploadedShotsDataUrls = [];
         document.getElementById("coverPreview").innerHTML = "";
         document.getElementById("shotsPreview").innerHTML = "";
-        document.getElementById("gameDelivery").value = "Direct Link / AnyDesk";
+        document.getElementById("gameDelivery").value = "1 Day (Direct Link / AnyDesk)";
       } catch (err) {
         msg.className = "msg-err";
         msg.textContent = err.message || "Failed to add game.";
@@ -2421,7 +2436,23 @@
       createdAt: serverTimestamp()
     }).catch(() => {});
 
-    setInterval(renderOrdersList, 60000);
+    setInterval(() => {
+      if (isAdmin) renderOrdersList();
+    }, 1000);
+
+    const copyPolygonAddrBtn = document.getElementById("copyPolygonAddrBtn");
+    if (copyPolygonAddrBtn) {
+      copyPolygonAddrBtn.addEventListener("click", async () => {
+        const addr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyPolygonAddrBtn.textContent = "Copied";
+          setTimeout(() => { copyPolygonAddrBtn.textContent = "Copy Address"; }, 1800);
+        } catch (_) {
+          copyPolygonAddrBtn.textContent = "Copy manually";
+        }
+      });
+    }
 
     searchInput.addEventListener("input", () => {
       showStoreGrid(accountsOnlyMode);
