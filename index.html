@@ -546,6 +546,17 @@
   </header>
 
   <main class="container" id="top">
+    <!-- Direct Link / AnyDesk Delivery Info Box -->
+    <section id="deliveryInfoSection" class="section-box" style="display:none; margin-top:0; margin-bottom:24px;">
+      <div class="detail-top-bar" style="margin-bottom:10px;">
+        <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery</h2>
+        <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
+      </div>
+      <div class="overview-text">1. Koi bhi game open karein aur apna Name/Handle aur Contact daal kar Confirm Order dabayein.
+2. Website par koi direct download link pehle show nahi hota.
+3. Order confirm hone ke baad delivery aapke contact ke zariye Direct Link ya AnyDesk setup ke through ki jayegi.</div>
+    </section>
+
     <!-- Selected Game Detail + Game Overview + Screenshots + System Requirements -->
     <section id="detailView" class="detail-view">
       <div class="detail-top-bar">
@@ -718,6 +729,9 @@
 
     const storeSection = document.getElementById("storeSection");
     const detailView = document.getElementById("detailView");
+    const deliveryInfoSection = document.getElementById("deliveryInfoSection");
+    const navStore = document.getElementById("navStore");
+    const navHow = document.getElementById("navHow");
 
     const adminPanel = document.getElementById("adminPanel");
     const adminBadge = document.getElementById("adminBadge");
@@ -756,7 +770,6 @@
       const text = String(rawText || "").trim();
       if (!text) return DEFAULT_REQS;
 
-      // Split on |, newlines, or known spec labels even if separated by spaces
       const normalized = text
         .replace(/\r?\n+/g, " | ")
         .replace(/\s+(OS|Processor|CPU|Memory|RAM|Graphics|GPU|DirectX|Storage)\s*:/gi, " | $1:");
@@ -905,6 +918,10 @@
 
     function openGameDetail(game) {
       selectedGame = game;
+      deliveryInfoSection.style.display = "none";
+      navHow.classList.remove("active");
+      navStore.classList.add("active");
+
       document.getElementById("detailTitle").textContent = game.title || "";
       document.getElementById("detailMode").textContent = game.mode || "Offline";
       document.getElementById("detailDelivery").textContent = game.delivery || "Direct Link / AnyDesk";
@@ -923,10 +940,14 @@
     function showStoreGrid() {
       selectedGame = null;
       detailView.classList.remove("open");
+      deliveryInfoSection.style.display = "none";
       storeSection.style.display = "block";
+      navHow.classList.remove("active");
+      navStore.classList.add("active");
     }
 
     document.getElementById("backToStoreBtn").addEventListener("click", showStoreGrid);
+    document.getElementById("closeDeliveryInfoBtn").addEventListener("click", showStoreGrid);
 
     function renderGames() {
       const q = searchInput.value.trim().toLowerCase();
@@ -1239,13 +1260,19 @@
       renderGames();
     });
 
-    document.getElementById("navStore").addEventListener("click", () => {
+    navStore.addEventListener("click", () => {
       showStoreGrid();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    document.getElementById("navHow").addEventListener("click", () => {
-      alert("Select any game and confirm your order. No link is sent automatically—delivery is handled via Direct Link / AnyDesk.");
+    navHow.addEventListener("click", () => {
+      selectedGame = null;
+      detailView.classList.remove("open");
+      storeSection.style.display = "none";
+      deliveryInfoSection.style.display = "block";
+      navStore.classList.remove("active");
+      navHow.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   </script>
 </body>
