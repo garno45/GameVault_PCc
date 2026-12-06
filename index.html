@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameVault_PCc | Direct PC &amp; Steam Games</title>
-  <!-- Upload your blue Steam-style logo as logo.jpg next to index.html on GitHub -->
+  <title>GameVault_PCc | Messages &amp; Direct PC Games</title>
   <link id="siteFavicon" rel="icon" type="image/jpeg" href="logo.jpg" />
   <style>
     :root {
-      --bg: #0a0c10;
-      --surface: #11151d;
-      --surface-2: #171c27;
-      --text: #f1f5f9;
-      --muted: #8b96ab;
+      --bg: #111319;
+      --panel: #191c24;
+      --panel-2: #202430;
+      --panel-3: #262b3a;
+      --text: #eef2f7;
+      --muted: #98a2b3;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --gold: #f5b942;
       --ok: #10b981;
-      --warn: #f59e0b;
       --err: #ef4444;
-      --border: #202736;
+      --border: #2c3242;
+      --bubble-buyer: #262b3a;
+      --bubble-seller: #3b6ef6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,23 +35,23 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* Top Eldorado-style header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 12, 16, 0.96);
-      backdrop-filter: blur(10px);
+      background: #141720;
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      max-width: 1460px;
+    .topbar-top {
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -58,158 +60,83 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+      flex: 1;
     }
 
     .brand {
-      font-size: 1.18rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 1.15rem;
       color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
     }
 
-    .brand span { color: var(--accent); }
-
-    .brand-logo-wrap {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(59, 130, 246, 0.55);
-      background: #0b1220;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-logo-fallback {
+    .brand-tag {
+      background: var(--gold);
+      color: #111319;
       font-size: 0.72rem;
-      font-weight: 800;
-      color: #93c5fd;
-    }
-
-    .online-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .online-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 8px var(--ok);
-    }
-
-    .support-badge {
-      background: rgba(59, 130, 246, 0.14);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .nav-links button {
-      background: none;
-      border: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      padding: 5px 8px;
-      border-radius: 6px;
-    }
-
-    .nav-links button:hover,
-    .nav-links button.active {
-      color: #ffffff;
-      background: var(--surface-2);
-    }
-
-    .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex: 1;
-      justify-content: flex-end;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
     }
 
     .search-box,
     .select-box,
     .input,
     .textarea {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
       font-family: inherit;
     }
 
     .search-box {
-      padding: 9px 14px;
-      min-width: 260px;
-      flex: 0 1 340px;
+      padding: 8px 13px;
+      min-width: 240px;
+      flex: 1 1 320px;
+      max-width: 520px;
     }
 
-    .select-box { padding: 8px 10px; }
+    .select-box { padding: 7px 10px; }
 
     .search-box:focus,
     .select-box:focus,
     .input:focus,
     .textarea:focus { border-color: var(--accent); }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .btn {
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
+      padding: 7px 13px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-ghost {
-      background: var(--surface);
+      background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .btn-ghost:hover { background: var(--surface-2); }
+    .btn-ghost:hover { background: var(--panel-2); }
 
     .btn-google {
       background: #ffffff;
@@ -217,10 +144,8 @@
       border: 1px solid #cbd5e1;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-
-    .btn-google:hover { background: #e2e8f0; }
 
     .btn-danger {
       background: #7f1d1d;
@@ -229,92 +154,83 @@
 
     .btn-danger:hover { background: #991b1b; }
 
-    .user-chip {
-      display: inline-flex;
+    .topbar-sub {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 6px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(44, 50, 66, 0.55);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .sub-nav {
+      display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px 4px 5px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font: inherit;
       font-weight: 600;
-      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
     }
 
-    .user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(59, 130, 246, 0.5);
+    .sub-nav button:hover,
+    .sub-nav button.active {
+      color: #ffffff;
+      background: var(--panel-2);
     }
 
-    .user-avatar-fallback {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
+    .sub-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .online-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .badge-admin {
-      background: rgba(16, 185, 129, 0.14);
+      gap: 6px;
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .status-pending {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .status-completed {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
-    .status-disputed {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
     }
 
     .icon-action-wrap { position: relative; }
 
     .count-dot {
       position: absolute;
-      top: -6px;
-      right: -6px;
+      top: -5px;
+      right: -5px;
       background: var(--err);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      min-width: 18px;
-      height: 18px;
+      min-width: 17px;
+      height: 17px;
       border-radius: 999px;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 0 5px;
+      padding: 0 4px;
     }
 
     .count-dot.show { display: inline-flex; }
@@ -323,127 +239,385 @@
       display: none;
       position: absolute;
       right: 0;
-      top: 42px;
-      width: 340px;
+      top: 34px;
+      width: 320px;
       max-width: 92vw;
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-      z-index: 75;
+      border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      z-index: 80;
       overflow: hidden;
     }
 
     .notif-menu.open { display: block; }
 
     .notif-top {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .notif-scroll {
-      max-height: 290px;
+    .notif-scroll { max-height: 260px; overflow-y: auto; }
+
+    .notif-row {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(44, 50, 66, 0.55);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .notif-row.unread { background: rgba(59, 130, 246, 0.14); }
+    .notif-row:hover { background: var(--panel-2); }
+
+    /* Main Workspace */
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 18px 60px;
+    }
+
+    /* Eldorado-style Messages Split Workspace */
+    .messages-workspace {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .messages-header {
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #161922;
+    }
+
+    .messages-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .messages-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .unread-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chat-split {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      min-height: 540px;
+      max-height: 650px;
+    }
+
+    /* Left Customer Threads List */
+    .threads-col {
+      border-right: 1px solid var(--border);
+      background: #171a23;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .threads-search-wrap {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .threads-search {
+      width: 100%;
+      padding: 7px 11px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .threads-search:focus { border-color: var(--accent); }
+
+    .threads-list {
+      flex: 1;
       overflow-y: auto;
     }
 
-    .notif-row {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(32, 39, 54, 0.7);
+    .thread-item {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(44, 50, 66, 0.55);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       cursor: pointer;
-      font-size: 0.82rem;
+      transition: background 0.12s ease;
     }
 
-    .notif-row.unread { background: rgba(59, 130, 246, 0.12); }
-    .notif-row:hover { background: var(--surface-2); }
+    .thread-item:hover { background: var(--panel-2); }
+    .thread-item.active {
+      background: rgba(59, 130, 246, 0.16);
+      border-left: 3px solid var(--accent);
+    }
 
-    .buyer-bar {
+    .thread-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--panel-3);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .thread-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .thread-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .thread-time {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .thread-tag {
+      font-size: 0.72rem;
+      color: #93c5fd;
+      margin-top: 1px;
+    }
+
+    .thread-preview {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Right Active Chat Window */
+    .chat-main-col {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      min-height: 0;
+    }
+
+    .chat-main-head {
+      padding: 10px 16px;
+      background: #1b1f2a;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: var(--surface-2);
+    }
+
+    .chat-peer-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-peer-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .chat-peer-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .quick-templates-bar {
+      padding: 7px 14px;
+      background: #151821;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tpl-btn {
+      background: var(--panel-2);
+      color: #cbd5e1;
       border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .container {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 20px 20px 85px;
+    .tpl-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .store-banner {
-      background: var(--surface);
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #13161e;
+    }
+
+    .bubble {
+      max-width: 74%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .bubble.buyer {
+      align-self: flex-start;
+      background: var(--bubble-buyer);
+      border: 1px solid var(--border);
+      color: #f1f5f9;
+    }
+
+    .bubble.seller {
+      align-self: flex-end;
+      background: var(--bubble-seller);
+      color: #ffffff;
+    }
+
+    .bubble-meta {
+      font-size: 0.69rem;
+      opacity: 0.8;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-send-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1b1f2a;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-send-form .input {
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Storefront Catalog & Detail */
+    .section-card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      padding: 16px 18px;
+      margin-top: 18px;
     }
 
-    .trust-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-    }
-
-    .trust-pill {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
-
-    .status-msg {
-      color: var(--muted);
-      font-size: 0.92rem;
-      padding: 16px 0;
+    .section-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #ffffff;
     }
 
     .games-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
     }
 
     .game-card {
-      background: var(--surface);
+      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .game-card:hover {
-      transform: translateY(-2px);
-      border-color: #36435c;
-    }
+    .game-card:hover { border-color: var(--accent); }
 
     .cover-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0c0f16;
+      background: #0e1016;
       overflow: hidden;
     }
 
@@ -460,370 +634,84 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: #cbd5e1;
-      background: linear-gradient(135deg, #151c2b 0%, #0b0e14 100%);
+      background: linear-gradient(135deg, #1b2234 0%, #10131b 100%);
     }
 
     .card-body {
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
 
     .card-title {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #f8fafc;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
     }
 
     .card-foot {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #93c5fd;
     }
 
-    .detail-view {
-      display: none;
-      margin-bottom: 24px;
-    }
-
+    .detail-view { display: none; margin-bottom: 18px; }
     .detail-view.open { display: block; }
 
-    .detail-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
     .hero-card {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       display: grid;
-      grid-template-columns: minmax(300px, 460px) 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      height: 100%;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 20px;
     }
 
     .hero-cover {
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 270px;
-      max-height: 410px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #0c0f16;
-      border: 1px solid var(--border);
-    }
-
-    .hero-cover .cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-cover-note {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.79rem;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hero-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .pill-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .price-big {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #6ee7b7;
-      margin-bottom: 14px;
-    }
-
-    .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 18px;
-    }
-
-    .section-box h2 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
-
-    .overview-text {
-      white-space: pre-line;
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      line-height: 1.65;
-    }
-
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .shot-item {
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #0c0f16;
-    }
-
-    .req-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .req-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    .req-label {
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .review-filters {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .filter-tab {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filter-tab.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .reviews-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .review-row-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 13px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .review-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-    }
-
-    .review-author-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #f1f5f9;
-    }
-
-    .thumb-icon-pos {
-      color: #38bdf8;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .thumb-icon-neg {
-      color: #f87171;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .review-time {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .review-comment-line {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      padding-left: 2px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-      margin-top: 24px;
-    }
-
-    .panel h2 {
-      font-size: 1.05rem;
-      margin-bottom: 14px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .upload-box {
-      background: var(--surface-2);
-      border: 1px dashed #334155;
+    .input { width: 100%; padding: 8px 11px; }
+    .textarea { width: 100%; min-height: 85px; padding: 8px 11px; resize: vertical; margin-bottom: 10px; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 8px; }
+    .list-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       border-radius: 6px;
       padding: 10px 12px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .upload-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .file-input {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .preview-strip {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .preview-thumb {
-      width: 84px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-
-    .input {
-      width: 100%;
-      padding: 9px 12px;
-    }
-
-    .textarea {
-      width: 100%;
-      min-height: 95px;
-      padding: 9px 12px;
-      resize: vertical;
-      margin-bottom: 12px;
-    }
-
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .list-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .msg-ok { color: #6ee7b7; font-size: 0.84rem; margin-top: 8px; }
+    .msg-err { color: #fca5a5; font-size: 0.84rem; margin-top: 8px; }
 
     .modal-backdrop {
       position: fixed;
@@ -833,460 +721,251 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 90;
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 540px;
-      background: var(--surface);
+      max-width: 460px;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
+      padding: 18px;
     }
 
     .modal-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 12px;
     }
-
-    .modal-title { font-size: 1.1rem; font-weight: 700; }
 
     .close-x {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       cursor: pointer;
     }
 
     .close-x:hover { color: #fff; }
 
-    .msg-ok { color: #6ee7b7; font-size: 0.88rem; margin-top: 10px; }
-    .msg-err { color: #fca5a5; font-size: 0.88rem; margin-top: 10px; }
-
-    .chat-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 65;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
-    }
-
-    .chat-fab:hover { background: var(--accent-hover); }
-
-    .chat-drawer {
-      display: none;
-      position: fixed;
-      right: 18px;
-      bottom: 72px;
-      width: 410px;
-      max-width: calc(100vw - 24px);
-      height: 520px;
-      max-height: calc(100vh - 96px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
-      z-index: 80;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .chat-drawer.open { display: flex; }
-
-    .chat-head {
-      padding: 12px 14px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .thread-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 8px 10px;
-      background: #0d1118;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .thread-pill {
-      white-space: nowrap;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .thread-pill.active {
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-      border-color: var(--accent);
-    }
-
-    .chat-log {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .bubble {
-      max-width: 82%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      word-break: break-word;
-    }
-
-    .bubble.buyer {
-      align-self: flex-start;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .bubble.seller {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .bubble-meta {
-      font-size: 0.7rem;
-      opacity: 0.78;
-      margin-top: 3px;
-    }
-
-    .chat-send-form {
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      background: var(--surface-2);
-      border-top: 1px solid var(--border);
-    }
-
-    .chat-send-form .input {
-      margin: 0;
-      flex: 1;
-    }
-
-    @media (max-width: 1024px) {
+    @media (max-width: 980px) {
+      .chat-split { grid-template-columns: 1fr; max-height: none; }
+      .threads-col { border-right: none; border-bottom: 1px solid var(--border); max-height: 240px; }
+      .chat-main-col { min-height: 420px; }
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-card { grid-template-columns: 1fr; align-items: start; }
-      .hero-left-col { height: auto; }
-      .hero-cover { flex: none; min-height: 200px; max-height: 360px; }
+      .hero-card { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .games-grid, .form-grid, .shots-grid, .req-grid { grid-template-columns: 1fr; }
-      .search-box { min-width: 150px; flex: 1 1 100%; }
+    @media (max-width: 600px) {
+      .games-grid, .form-grid { grid-template-columns: 1fr; }
+      .bubble { max-width: 88%; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-top">
       <div class="brand-group">
         <a class="brand" href="#top">
-          <span class="brand-logo-wrap">
-            <img
-              class="brand-logo-img"
-              src="logo.jpg"
-              alt="GameVault_PCc Logo"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-            />
-            <span class="brand-logo-fallback" style="display:none;">GV</span>
-          </span>
-          <span>Game<span>Vault_PCc</span></span>
-          <span class="online-badge"><span class="online-dot"></span> Online</span>
+          <span>GameVault_PCc</span>
+          <span class="brand-tag">DIRECT / ANYDESK</span>
         </a>
-        <span class="support-badge" id="topSupportBtn">24/7 Live Support</span>
-        <nav class="nav-links">
-          <button type="button" id="navStore" class="active">Store</button>
-          <button type="button" id="navAccounts">Game Accounts</button>
-          <button type="button" id="navHow">Direct Link / AnyDesk</button>
-        </nav>
-      </div>
-
-      <div class="controls-right">
-        <input id="searchInput" class="search-box" type="search" placeholder="Search games, keywords, editions..." />
+        <input id="searchInput" class="search-box" type="search" placeholder="Search games, keywords, sellers..." />
         <select id="modeFilter" class="select-box">
           <option value="ALL">All Modes</option>
           <option value="Offline">Offline</option>
           <option value="Online-Fix">Online-Fix</option>
           <option value="Bundle">Bundle</option>
         </select>
+      </div>
 
-        <button id="openChatTopBtn" class="btn btn-ghost" type="button" style="position:relative;">
-          Live Chat
-          <span id="chatCountDot" class="count-dot">0</span>
-        </button>
+      <div class="top-actions">
+        <button id="googleLoginBtn" class="btn btn-google" type="button">Google Sign-In</button>
+        <span id="buyerChip" class="muted" style="display:none;"></span>
+        <span id="adminBadge" class="muted" style="display:none;color:#6ee7b7;font-weight:700;"></span>
+        <button id="openLoginBtn" class="btn btn-ghost" type="button">Admin Login</button>
+        <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
+      </div>
+    </div>
 
+    <div class="topbar-sub">
+      <nav class="sub-nav">
+        <button type="button" id="navMessages" class="active">Messages</button>
+        <button type="button" id="navCatalog">Games Catalog</button>
+      </nav>
+
+      <div class="sub-right">
+        <span class="online-pill"><span class="online-dot"></span> Online • 24/7 Live Support</span>
         <div class="icon-action-wrap">
-          <button id="notifBellBtn" class="btn btn-ghost" type="button">
+          <button id="notifBellBtn" class="btn btn-ghost" type="button" style="padding:4px 10px;font-size:0.78rem;">
             Notifications
             <span id="notifCountDot" class="count-dot">0</span>
           </button>
           <div id="notifMenu" class="notif-menu">
             <div class="notif-top">
               <span>Notifications</span>
-              <button id="markAllNotifBtn" class="btn btn-ghost" type="button" style="padding:3px 8px;font-size:0.75rem;">Mark read</button>
+              <button id="markAllNotifBtn" class="btn btn-ghost" type="button" style="padding:2px 7px;font-size:0.72rem;">Mark read</button>
             </div>
             <div id="notifScroll" class="notif-scroll"></div>
           </div>
         </div>
-
-        <div id="buyerProfileChip" class="user-chip" style="display:none;">
-          <span id="buyerAvatarBox"></span>
-          <span id="buyerProfileName">Buyer</span>
-        </div>
-
-        <span id="adminBadge" class="badge-admin" style="display:none;"></span>
-        <button id="openLoginBtn" class="btn btn-ghost" type="button">Admin Login</button>
-        <button id="logoutBtn" class="btn btn-ghost" type="button" style="display:none;">Logout</button>
       </div>
     </div>
   </header>
 
   <main class="container" id="top">
-    <section id="deliveryInfoSection" class="section-box" style="display:none; margin-top:0; margin-bottom:24px;">
-      <div class="detail-top-bar" style="margin-bottom:10px;">
-        <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery &amp; Testing Policy</h2>
-        <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
+    <!-- Eldorado-Style Messages + Direct Link / AnyDesk Split Box -->
+    <section id="messagesSection" class="messages-workspace">
+      <div class="messages-header">
+        <div class="messages-title-row">
+          <div class="messages-title">
+            <span>Messages</span>
+            <span class="muted" style="font-weight:500;">• Direct Link &amp; AnyDesk Setup</span>
+          </div>
+          <button id="newChatThreadBtn" class="btn btn-ghost" type="button" style="padding:5px 11px;font-size:0.78rem;">+ New Chat Thread</button>
+        </div>
+
+        <div class="filter-chips" id="chatCategoryBar">
+          <button type="button" class="chip-btn active" data-cat="All">All</button>
+          <button type="button" class="chip-btn" data-cat="Orders">Orders</button>
+          <button type="button" class="chip-btn" data-cat="Direct Link">Direct Link</button>
+          <button type="button" class="chip-btn" data-cat="AnyDesk">AnyDesk</button>
+          <button type="button" class="chip-btn" data-cat="Old Customers">Old Customers</button>
+        </div>
+
+        <div class="unread-toggle-row">
+          <label class="switch-label">
+            <input id="unreadOnlyCheckbox" type="checkbox" />
+            <span>Unread messages only</span>
+          </label>
+          <span id="threadsCountLabel">Old &amp; active customer chats synced</span>
+        </div>
       </div>
-      <div class="overview-text">1. Open any game or bundle, sign in with Google or enter your Name/Handle and Contact details, and click Confirm Order.
-2. As soon as you confirm your order, the backend starts your 1-Day (24-hour) delivery window (~20 minutes typical via Direct Link or AnyDesk in Live Chat) and your Pending Game Testing window (2 Days / 48h default, or 3 Days / 72h).
-3. Test your game during the Pending Game Testing window and reach out immediately in Live Chat if you need setup help or no longer want the game.
-4. Once your order is marked Completed, you can leave a verified buyer review on the storefront.</div>
+
+      <div class="chat-split">
+        <!-- Left Threads Column -->
+        <div class="threads-col">
+          <div class="threads-search-wrap">
+            <input id="threadSearchInput" class="threads-search" type="search" placeholder="Search customer or order..." />
+          </div>
+          <div id="threadsList" class="threads-list"></div>
+        </div>
+
+        <!-- Right Active Chat Column -->
+        <div class="chat-main-col">
+          <div class="chat-main-head">
+            <div class="chat-peer-info">
+              <div id="activePeerAvatar" class="thread-avatar">GV</div>
+              <div>
+                <div id="activePeerName" class="chat-peer-name">GameVault_PCc Support</div>
+                <div id="activePeerSub" class="chat-peer-sub">Direct Link &amp; AnyDesk instant chat</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="copyAddressQuickBtn" class="btn btn-ghost" type="button" style="padding:5px 9px;font-size:0.75rem;">Copy Polygon Addr</button>
+            </div>
+          </div>
+
+          <div class="quick-templates-bar" id="quickTemplatesBar">
+            <button type="button" class="tpl-btn" data-tpl="b1g1">BUY 1 GET 1 FREE + Link</button>
+            <button type="button" class="tpl-btn" data-tpl="direct">Direct Link + FDM</button>
+            <button type="button" class="tpl-btn" data-tpl="anydesk">AnyDesk Setup Help</button>
+            <button type="button" class="tpl-btn" data-tpl="defender">Windows Defender Note</button>
+            <button type="button" class="tpl-btn" data-tpl="delivered">Order Delivered</button>
+          </div>
+
+          <div id="chatLog" class="chat-log"></div>
+
+          <form id="chatSendForm" class="chat-send-form">
+            <input id="chatInput" class="input" type="text" placeholder="Write message, direct download link, or AnyDesk ID..." required />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
     </section>
 
+    <!-- Game Detail View (Opens on clicking any game) -->
     <section id="detailView" class="detail-view">
-      <div class="detail-top-bar">
-        <button id="backToStoreBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
-        <span class="muted" id="detailTopLabel">Game Details</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <button id="backToCatalogBtn" class="btn btn-ghost" type="button">&larr; Back to Games</button>
+        <span class="muted">Direct Link / AnyDesk via Chat</span>
       </div>
 
       <div class="hero-card">
-        <div class="hero-left-col">
-          <div id="detailCover" class="hero-cover"></div>
-          <div class="hero-cover-note">
-            <strong style="color:#f8fafc;">Backend Order &amp; Testing Timer</strong>
-            <span>Starts immediately on order confirmation: <strong>1-Day</strong> delivery window (~20m typical) + <strong>Pending Game Testing</strong> (48h / 72h).</span>
-          </div>
-        </div>
+        <div id="detailCover" class="hero-cover"></div>
         <div>
-          <h1 id="detailTitle" class="hero-title"></h1>
-          <div class="pill-row">
-            <span id="detailMode" class="pill"></span>
-            <span id="detailDelivery" class="pill"></span>
-            <span id="detailTestingBadge" class="pill">Pending Game Testing: 2 Days (48h)</span>
-            <span class="pill">Verified Seller</span>
-          </div>
-          <div id="detailPrice" class="price-big"></div>
-          <div class="section-box" style="margin-top:0; margin-bottom:14px; padding:14px;">
-            <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Direct Polygon Wallet Payment (USDT / POL — Polygon Network Only)</div>
-            <div class="muted" style="margin-bottom:8px;">Confirm Order first to start your backend 1-Day delivery &amp; 2-Day Pending Game Testing timers and open Live Chat. Send USDT or POL strictly on <strong>Polygon</strong> network (Trust Wallet, Binance, MetaMask, Coinbase Wallet). Do not use other networks.</div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
-              <code id="polygonWalletAddr" style="font-size:0.8rem; color:#93c5fd; word-break:break-all; flex:1;">0x594e3327717efECB8A96E747fC714bCAE4D71Dc5</code>
-              <button type="button" id="copyPolygonAddrBtn" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;">Copy Address</button>
-            </div>
-            <div class="muted" style="margin-top:8px; font-size:0.78rem;">Order protection: Backend 1-Day delivery timer &amp; Pending Game Testing window start on order confirmation; test your game and message Live Chat if you need help or don't want the game.</div>
-          </div>
-
-          <div class="buyer-bar">
-            <span id="googleBuyerStatus" class="muted">Sign in with Google for verified real buyer profile</span>
-            <button id="googleLoginBtn" class="btn btn-google" type="button">Continue with Google</button>
-          </div>
+          <h1 id="detailTitle" style="font-size:1.4rem;margin-bottom:8px;"></h1>
+          <div id="detailMeta" class="muted" style="margin-bottom:10px;"></div>
+          <div id="detailPrice" style="font-size:1.15rem;font-weight:800;color:#6ee7b7;margin-bottom:12px;"></div>
+          <p id="detailDesc" class="muted" style="margin-bottom:14px;white-space:pre-line;"></p>
 
           <form id="confirmOrderForm">
             <div class="form-grid">
-              <input id="buyerName" class="input" type="text" placeholder="Your Name or Handle" required />
-              <input id="buyerContact" class="input" type="text" placeholder="Contact (Telegram @user / WhatsApp / Email)" required />
+              <input id="buyerName" class="input" type="text" placeholder="Your Name / Handle" required />
+              <input id="buyerContact" class="input" type="text" placeholder="Telegram / WhatsApp / Email" required />
             </div>
-            <div class="form-grid">
-              <select id="testingWindowSelect" class="select-box">
-                <option value="2" selected>Pending Game Testing: 2 Days (48 Hours)</option>
-                <option value="3">Pending Game Testing: 3 Days (72 Hours)</option>
-              </select>
-              <button type="button" id="chatBeforeOrderBtn" class="btn btn-ghost">Chat in Live Support</button>
-            </div>
-            <button id="confirmOrderBtn" class="btn" type="submit">Confirm Order</button>
+            <button id="confirmOrderBtn" class="btn" type="submit">Start Order &amp; Open Chat</button>
             <div id="orderStatusMsg"></div>
           </form>
         </div>
       </div>
-
-      <div class="section-box">
-        <h2>Game Overview</h2>
-        <div id="detailOverview" class="overview-text"></div>
-      </div>
-
-      <div id="screenshotsBox" class="section-box">
-        <h2>Screenshots</h2>
-        <div id="screenshotsGrid" class="shots-grid"></div>
-      </div>
-
-      <div id="reqsBox" class="section-box">
-        <h2>System Requirements</h2>
-        <div id="reqsGrid" class="req-grid"></div>
-      </div>
     </section>
 
-    <div id="storeSection">
-      <div class="store-banner">
-        <div class="trust-strip">
-          <span class="trust-pill" id="bannerTrustBadge">100% Positive Reviews</span>
-          <span>Delivery window: <strong>1 Day</strong> (~20 mins typical) • <strong>Pending Game Testing: 2 Days (48h)</strong> (slight wait possible on 10+ daily orders)</span>
-        </div>
-        <div class="muted" id="storeViewLabel">Showing All Storefront Listings</div>
+    <!-- Games Catalog -->
+    <section id="catalogSection" class="section-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;">Games Catalog</h2>
+        <span class="muted">Click any game to order &amp; open Direct Link / AnyDesk chat</span>
       </div>
-
       <div id="gamesGrid" class="games-grid"></div>
-      <p id="statusMsg" class="status-msg"></p>
+      <p id="statusMsg" class="muted" style="margin-top:10px;"></p>
+    </section>
 
-      <section id="trustReviewsSection" class="section-box">
-        <div class="detail-top-bar" style="margin-bottom:6px;">
-          <h2 style="margin-bottom:0;">Reviews</h2>
-          <span class="trust-pill" id="reviewSummaryBadge">100% • 11 reviews</span>
-        </div>
-        <p class="muted">Verified buyer feedback across GameVault_PCc orders and live post-completion reviews.</p>
-
-        <div class="review-filters" id="reviewFilterBar">
-          <button type="button" class="filter-tab active" data-filter="ALL" id="filterAllBtn">All (11)</button>
-          <button type="button" class="filter-tab" data-filter="Positive" id="filterPosBtn">Positive</button>
-          <button type="button" class="filter-tab" data-filter="Negative" id="filterNegBtn">Negative</button>
-        </div>
-
-        <div id="reviewsStack" class="reviews-stack"></div>
-
-        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
-          <h3 style="font-size:0.98rem; margin-bottom:10px;">Leave a Buyer Review (Available After Completed Order)</h3>
-          <div id="reviewEligibilityBox" class="muted">Sign in with the Google email used on your order once the seller marks it Completed to post a review.</div>
-          <form id="submitReviewForm" style="display:none; margin-top:10px;">
-            <div class="form-grid">
-              <select id="reviewRating" class="select-box">
-                <option value="Positive">Positive</option>
-                <option value="Negative">Negative</option>
-              </select>
-              <input id="reviewCategory" class="input" type="text" value="Accounts" placeholder="Category (e.g. Accounts)" required />
-            </div>
-            <input id="reviewComment" class="input" type="text" placeholder="Your feedback (e.g. Good communication, Fast delivery)" style="margin-bottom:12px;" required />
-            <button id="submitReviewBtn" class="btn" type="submit">Post Verified Review</button>
-            <div id="reviewMsg"></div>
-          </form>
-        </div>
-      </section>
-    </div>
-
-    <section id="adminPanel" class="panel" style="display:none;">
-      <h2>Admin Dashboard — Add &amp; Manage Games</h2>
+    <!-- Admin Panel -->
+    <section id="adminPanel" class="section-card" style="display:none;">
+      <h2>Admin — Add Game &amp; Manage Old / Active Chats</h2>
       <form id="addGameForm">
         <div class="form-grid">
-          <input id="gameTitle" class="input" type="text" placeholder="Game or Bundle Title" required />
+          <input id="gameTitle" class="input" type="text" placeholder="Game Title" required />
           <input id="gamePrice" class="input" type="text" placeholder="Price (e.g. $2.99)" required />
           <select id="gameMode" class="select-box">
             <option value="Offline">Offline</option>
             <option value="Online-Fix">Online-Fix</option>
             <option value="Bundle">Bundle</option>
           </select>
-          <input id="gameDelivery" class="input" type="text" value="1 Day (Direct Link / AnyDesk)" placeholder="Delivery method (e.g. 1 Day Direct Link / AnyDesk)" required />
+          <input id="gameImageUrl" class="input" type="url" placeholder="Cover Image URL (optional)" />
         </div>
-
-        <div class="form-grid">
-          <div class="upload-box">
-            <label class="upload-label" for="coverFileInput">Upload Cover Image from PC</label>
-            <input id="coverFileInput" class="file-input" type="file" accept="image/*" />
-            <div id="coverPreview" class="preview-strip"></div>
-          </div>
-          <div class="upload-box">
-            <label class="upload-label" for="shotsFileInput">Upload Screenshots from PC (1 or more)</label>
-            <input id="shotsFileInput" class="file-input" type="file" accept="image/*" multiple />
-            <div id="shotsPreview" class="preview-strip"></div>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <input id="gameImageUrl" class="input" type="url" placeholder="Or paste Cover Image URL (optional)" />
-          <input id="gameShots" class="input" type="text" placeholder="Or paste Screenshot URLs (comma separated, optional)" />
-        </div>
-
-        <input id="gameReqs" class="input" type="text" placeholder="System Requirements (e.g. OS: Windows 10 | Processor: Core i5 | Memory: 8 GB | Graphics: GTX 1060 | DirectX: 11)" style="margin-bottom:12px;" />
-        <textarea id="gameDesc" class="textarea" placeholder="Game Overview / description, edition notes, combo info..." required></textarea>
-        <button id="addGameBtn" class="btn" type="submit">Add Game to Store</button>
+        <textarea id="gameDesc" class="textarea" placeholder="Game details, mode info, combo notes..." required></textarea>
+        <button id="addGameBtn" class="btn" type="submit">Add Game</button>
         <div id="adminMsg"></div>
       </form>
 
-      <div style="margin-top:24px;">
-        <h2>Manage Listings</h2>
+      <div style="margin-top:18px;">
+        <h2 style="font-size:0.98rem;">Store Listings</h2>
         <div id="adminGamesList" class="list-stack"></div>
       </div>
 
-      <div style="margin-top:24px;">
-        <h2>Orders, 1-Day Delivery &amp; Pending Game Testing Window</h2>
-        <div id="ordersList" class="list-stack"><p class="muted">No orders yet.</p></div>
-      </div>
-
-      <div style="margin-top:24px;">
-        <h2>Customer Logs</h2>
-        <div id="logsList" class="list-stack"><p class="muted">No logs yet.</p></div>
+      <div style="margin-top:18px;">
+        <h2 style="font-size:0.98rem;">Customer Orders</h2>
+        <div id="ordersList" class="list-stack"></div>
       </div>
     </section>
   </main>
 
-  <button id="floatingChatBtn" class="chat-fab" type="button">Live Chat</button>
-
-  <aside id="chatDrawer" class="chat-drawer">
-    <div class="chat-head">
-      <div>
-        <div id="chatDrawerTitle" style="font-weight:700;font-size:0.92rem;">Live Chat</div>
-        <div style="font-size:0.75rem;color:#6ee7b7;">GameVault_PCc • Online • 24/7 Support</div>
-      </div>
-      <button id="closeChatBtn" class="close-x" type="button" aria-label="Close chat">&times;</button>
-    </div>
-
-    <div id="threadBar" class="thread-bar"></div>
-    <div id="chatLog" class="chat-log"></div>
-
-    <form id="chatSendForm" class="chat-send-form">
-      <input id="chatInput" class="input" type="text" placeholder="Type message, link, or AnyDesk info..." required />
-      <button class="btn" type="submit">Send</button>
-    </form>
-  </aside>
-
+  <!-- Admin Login Modal -->
   <div id="loginModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
       <div class="modal-head">
-        <h3 class="modal-title">Admin Sign In</h3>
-        <button id="closeLoginModal" class="close-x" type="button" aria-label="Close">&times;</button>
+        <h3 style="font-size:1rem;">Admin Sign In</h3>
+        <button id="closeLoginModal" class="close-x" type="button">&times;</button>
       </div>
       <form id="loginForm">
-        <input id="loginEmail" class="input" type="email" value="gameceo53@gmail.com" placeholder="Admin Email" required style="margin-bottom:10px;" />
-        <input id="loginPassword" class="input" type="password" placeholder="Password" required style="margin-bottom:12px;" />
+        <input id="loginEmail" class="input" type="email" value="gameceo53@gmail.com" required style="margin-bottom:10px;" />
+        <input id="loginPassword" class="input" type="password" placeholder="Password" required style="margin-bottom:10px;" />
         <button id="loginSubmitBtn" class="btn" type="submit">Sign In</button>
         <div id="loginErrorMsg" class="msg-err"></div>
       </form>
@@ -1326,77 +1005,93 @@
     };
 
     const ADMIN_EMAIL = "gameceo53@gmail.com";
+    const POLYGON_ADDR = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    const INITIAL_11_REVIEWS = [
-      { id: "r_1", rating: "Positive", category: "Accounts", buyerLabel: "Cur***", timeLabel: "about 22 hours ago", comment: "Good communication" },
-      { id: "r_2", rating: "Positive", category: "Accounts", buyerLabel: "Cle***", timeLabel: "2 days ago", comment: "Helpful and responsive" },
-      { id: "r_3", rating: "Positive", category: "Accounts", buyerLabel: "voi***", timeLabel: "2 days ago", comment: "Good communication" },
-      { id: "r_4", rating: "Positive", category: "Accounts", buyerLabel: "Per***", timeLabel: "3 days ago", comment: "Good price" },
-      { id: "r_5", rating: "Positive", category: "Accounts", buyerLabel: "Dre***", timeLabel: "5 days ago", comment: "GOAT" },
-      { id: "r_6", rating: "Positive", category: "Accounts", buyerLabel: "Saf***", timeLabel: "6 days ago", comment: "Fast delivery" },
-      { id: "r_7", rating: "Positive", category: "Accounts", buyerLabel: "Pin***", timeLabel: "9 days ago", comment: "Good communication" },
-      { id: "r_8", rating: "Positive", category: "Accounts", buyerLabel: "Lea***", timeLabel: "10 days ago", comment: "GOAT" },
-      { id: "r_9", rating: "Positive", category: "Accounts", buyerLabel: "Cut***", timeLabel: "11 days ago", comment: "GOAT" },
-      { id: "r_10", rating: "Positive", category: "Accounts", buyerLabel: "seb***", timeLabel: "13 days ago", comment: "As described" },
-      { id: "r_11", rating: "Positive", category: "Accounts", buyerLabel: "Cur***", timeLabel: "15 days ago", comment: "As described" }
+    // Old / seeded customer threads matching GameVault_PCc / Eldorado style
+    const SEED_THREADS = [
+      {
+        id: "thread_old_safeplush",
+        name: "SafePlush-22LK",
+        tag: "Order for Accounts • Direct Link",
+        category: "Direct Link",
+        isOld: true,
+        unread: false,
+        timeLabel: "Old chat",
+        messages: [
+          { senderRole: "buyer", senderName: "SafePlush-22LK", text: "hi bro", timeLabel: "Old chat" },
+          { senderRole: "seller", senderName: "GameVault_PCc", text: "Welcome to the GameVault_PCc family! Your order is getting ready right now, please wait just 2 minutes. Also, we have an A-to-Z game collection, so as part of our BUY 1 GET 1 FREE offer, you can choose any other game of your choice completely free! Let me know which free game you want, and I'll send you the links right away.", timeLabel: "Old chat" },
+          { senderRole: "seller", senderName: "GameVault_PCc", text: "Bro! Just copy the download link below and paste it into Free Download Manager (FDM) so your full game starts downloading smoothly without any errors!\nNote: Please turn off your Antivirus/Windows Defender while downloading and installing, because it can sometimes block game files.\nIf you face any trouble during setup, just message me here and I will help you right away or set it up for you via AnyDesk! Enjoy your game!", timeLabel: "Old chat" }
+        ]
+      },
+      {
+        id: "thread_old_dreamybow",
+        name: "DreamyBow-1YoL",
+        tag: "Order for Accounts • AnyDesk",
+        category: "AnyDesk",
+        isOld: true,
+        unread: false,
+        timeLabel: "Old chat",
+        messages: [
+          { senderRole: "buyer", senderName: "DreamyBow-1YoL", text: "Need quick help installing via AnyDesk", timeLabel: "Old chat" },
+          { senderRole: "seller", senderName: "GameVault_PCc", text: "Sure bro! Send your AnyDesk ID here or paste the direct link into FDM. I will set it up for you right away.", timeLabel: "Old chat" }
+        ]
+      },
+      {
+        id: "thread_old_pinkpip",
+        name: "PinkPip-sLRK",
+        tag: "Order for Accounts • Old Customer",
+        category: "Old Customers",
+        isOld: true,
+        unread: false,
+        timeLabel: "Old chat",
+        messages: [
+          { senderRole: "seller", senderName: "GameVault_PCc", text: "Your order has been fully delivered and confirmed! Thank you so much for choosing GameVault_PCc. Free AnyDesk support is always available if you need setup help.", timeLabel: "Old chat" }
+        ]
+      },
+      {
+        id: "thread_old_fondspree",
+        name: "FondSpree-sNjl",
+        tag: "Order for Accounts • Old Customer",
+        category: "Old Customers",
+        isOld: true,
+        unread: false,
+        timeLabel: "Old chat",
+        messages: [
+          { senderRole: "buyer", senderName: "FondSpree-sNjl", text: "Hey brother, delivered 100% working!", timeLabel: "Old chat" }
+        ]
+      }
     ];
+
+    const TEMPLATES = {
+      b1g1: "Welcome to the GameVault_PCc family! Your order is getting ready right now, please wait just 2 minutes. As part of our BUY 1 GET 1 FREE offer, pick any other game of your choice and I'll send the direct link right away!",
+      direct: "Just copy your Direct Download Link below and paste it into Free Download Manager (FDM) for smooth resume-supported downloading.\nAnyDesk / Direct Link support is ready here whenever you need it!",
+      anydesk: "Need setup help? Drop your AnyDesk ID here and I will install & configure the game directly on your PC right away!",
+      defender: "Note: Please pause/turn off Antivirus or Windows Defender while extracting/installing game files so clean files aren't blocked. Message here if you want AnyDesk setup!",
+      delivered: "Your order has been delivered with Direct Link / AnyDesk support! Enjoy your game and message anytime if you need help."
+    };
 
     let allGames = [];
     let allOrders = [];
-    let allMessages = [];
+    let liveMessages = [];
     let allNotifications = [];
-    let dbReviews = [];
     let selectedGame = null;
     let currentUser = null;
     let isAdmin = false;
-    let activeThreadId = null;
-    let accountsOnlyMode = false;
-    let activeReviewFilter = "ALL";
 
-    let unsubOrders = null;
-    let unsubLogs = null;
-
-    let uploadedCoverDataUrl = "";
-    let uploadedShotsDataUrls = [];
+    let activeThreadId = SEED_THREADS[0].id;
+    let activeCategory = "All";
+    let unreadOnly = false;
+    let threadSearch = "";
 
     const gamesGrid = document.getElementById("gamesGrid");
     const statusMsg = document.getElementById("statusMsg");
     const searchInput = document.getElementById("searchInput");
     const modeFilter = document.getElementById("modeFilter");
-
-    const storeSection = document.getElementById("storeSection");
-    const detailView = document.getElementById("detailView");
-    const deliveryInfoSection = document.getElementById("deliveryInfoSection");
-    const navStore = document.getElementById("navStore");
-    const navAccounts = document.getElementById("navAccounts");
-    const navHow = document.getElementById("navHow");
-
-    const adminPanel = document.getElementById("adminPanel");
-    const adminBadge = document.getElementById("adminBadge");
-    const openLoginBtn = document.getElementById("openLoginBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const loginModal = document.getElementById("loginModal");
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const googleBuyerStatus = document.getElementById("googleBuyerStatus");
-    const buyerProfileChip = document.getElementById("buyerProfileChip");
-    const buyerAvatarBox = document.getElementById("buyerAvatarBox");
-    const buyerProfileName = document.getElementById("buyerProfileName");
-
-    const chatDrawer = document.getElementById("chatDrawer");
-    const notifMenu = document.getElementById("notifMenu");
-
-    const DEFAULT_REQS = [
-      "OS: Windows 10 / 11 (64-bit)",
-      "Processor: Intel Core i5 / AMD equivalent",
-      "Memory: 8 GB RAM",
-      "Graphics: Dedicated GPU or DirectX 11 compatible",
-      "DirectX: Version 11"
-    ];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1419,770 +1114,217 @@
 
     function getClientKey() {
       if (currentUser && currentUser.email) return currentUser.email.toLowerCase();
-      let guestId = localStorage.getItem("gv_guest_key");
-      if (!guestId) {
-        guestId = "guest_" + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem("gv_guest_key", guestId);
+      let g = localStorage.getItem("gv_guest_key");
+      if (!g) {
+        g = "guest_" + Math.random().toString(36).slice(2, 9);
+        localStorage.setItem("gv_guest_key", g);
       }
-      return guestId;
+      return g;
     }
 
     function makeThreadId(key) {
       return `thread_${encodeURIComponent(String(key || "").toLowerCase())}`;
     }
 
-    function getViewerRecipientKey() {
-      return isAdmin ? "admin" : makeThreadId(getClientKey());
-    }
+    function getCombinedThreads() {
+      const map = new Map();
 
-    function getMyNotifications() {
-      const myKey = getViewerRecipientKey();
-      return allNotifications.filter((n) => n.recipientKey === myKey);
-    }
-
-    function formatCountdown(targetMs, expiredLabel) {
-      if (!targetMs) return expiredLabel;
-      const diff = Number(targetMs) - Date.now();
-      if (diff <= 0) return expiredLabel;
-      const totalHours = Math.floor(diff / (1000 * 60 * 60));
-      const days = Math.floor(totalHours / 24);
-      const hours = totalHours % 24;
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      return `${days}d ${hours}h ${mins}m left`;
-    }
-
-    function formatTestingLeft(expiresAtMs) {
-      return formatCountdown(expiresAtMs, "Testing window ended");
-    }
-
-    function formatDeliveryLeft(deadlineMs) {
-      return formatCountdown(deadlineMs, "1-Day window passed");
-    }
-
-    function formatRelativeTime(createdAt) {
-      if (!createdAt || !createdAt.toDate) return "just now";
-      const sec = Math.max(1, Math.floor((Date.now() - createdAt.toDate().getTime()) / 1000));
-      if (sec < 60) return `${sec}s ago`;
-      const min = Math.floor(sec / 60);
-      if (min < 60) return `${min}m ago`;
-      const hrs = Math.floor(min / 60);
-      if (hrs < 24) return `${hrs}h ago`;
-      const days = Math.floor(hrs / 24);
-      return `${days}d ago`;
-    }
-
-    function syncUserHeaderAndBuyerFields() {
-      const nameInput = document.getElementById("buyerName");
-      const contactInput = document.getElementById("buyerContact");
-
-      if (currentUser && !isAdmin) {
-        const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "Buyer");
-        const initial = displayName.charAt(0).toUpperCase() || "B";
-
-        buyerProfileChip.style.display = "inline-flex";
-        buyerProfileName.textContent = displayName;
-        buyerAvatarBox.innerHTML = "";
-
-        if (currentUser.photoURL) {
-          const img = document.createElement("img");
-          img.className = "user-avatar";
-          img.src = currentUser.photoURL;
-          img.alt = displayName;
-          img.referrerPolicy = "no-referrer";
-          img.onerror = () => {
-            buyerAvatarBox.innerHTML = `<span class="user-avatar-fallback">${escapeHtml(initial)}</span>`;
-          };
-          buyerAvatarBox.appendChild(img);
-        } else {
-          buyerAvatarBox.innerHTML = `<span class="user-avatar-fallback">${escapeHtml(initial)}</span>`;
-        }
-
-        googleBuyerStatus.textContent = `Verified Google: ${currentUser.email || displayName}`;
-        googleLoginBtn.textContent = "Google Verified";
-
-        if (currentUser.displayName && !nameInput.value.trim()) {
-          nameInput.value = currentUser.displayName;
-        }
-        if (currentUser.email && !contactInput.value.trim()) {
-          contactInput.value = currentUser.email;
-        }
-      } else {
-        buyerProfileChip.style.display = "none";
-        buyerAvatarBox.innerHTML = "";
-        googleBuyerStatus.textContent = "Sign in with Google for verified real buyer profile";
-        googleLoginBtn.textContent = "Continue with Google";
-      }
-
-      updateReviewEligibilityUI();
-    }
-
-    googleLoginBtn.addEventListener("click", async () => {
-      const msg = document.getElementById("orderStatusMsg");
-      msg.className = "muted";
-      msg.textContent = "Opening Google sign-in...";
-      try {
-        await signInWithPopup(auth, googleProvider);
-        msg.className = "msg-ok";
-        msg.textContent = "Google account verified. You can now confirm your order.";
-      } catch (err) {
-        msg.className = "msg-err";
-        msg.textContent = err.code || err.message || "Google login failed.";
-      }
-    });
-
-    function parseRequirementItems(rawText) {
-      const text = String(rawText || "").trim();
-      if (!text) return DEFAULT_REQS;
-
-      const normalized = text
-        .replace(/\r?\n+/g, " | ")
-        .replace(/\s+(OS|Processor|CPU|Memory|RAM|Graphics|GPU|DirectX|Storage)\s*:/gi, " | $1:");
-
-      const items = normalized
-        .split("|")
-        .map((part) => part.trim())
-        .filter(Boolean);
-
-      return items.length ? items : DEFAULT_REQS;
-    }
-
-    function renderReqCardContent(card, rawItem) {
-      const match = rawItem.match(/^([A-Za-z0-9\s\-/]+?):\s*(.+)$/);
-      if (match) {
-        const labelSpan = document.createElement("span");
-        labelSpan.className = "req-label";
-        labelSpan.textContent = `${match[1].trim()}: `;
-        card.appendChild(labelSpan);
-        card.appendChild(document.createTextNode(match[2].trim()));
-      } else {
-        card.textContent = rawItem;
-      }
-    }
-
-    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("coverFileInput").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      const preview = document.getElementById("coverPreview");
-      preview.innerHTML = "";
-      uploadedCoverDataUrl = "";
-      if (!file) return;
-      try {
-        uploadedCoverDataUrl = await compressImageFile(file, 850, 0.75);
-        const img = document.createElement("img");
-        img.className = "preview-thumb";
-        img.src = uploadedCoverDataUrl;
-        preview.appendChild(img);
-      } catch (_) {}
-    });
-
-    document.getElementById("shotsFileInput").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 4);
-      const preview = document.getElementById("shotsPreview");
-      preview.innerHTML = "";
-      uploadedShotsDataUrls = [];
-      for (const file of files) {
-        try {
-          const dataUrl = await compressImageFile(file, 750, 0.7);
-          uploadedShotsDataUrls.push(dataUrl);
-          const img = document.createElement("img");
-          img.className = "preview-thumb";
-          img.src = dataUrl;
-          preview.appendChild(img);
-        } catch (_) {}
-      }
-    });
-
-    function fillCoverBox(container, game) {
-      container.innerHTML = "";
-      if (game.imageUrl) {
-        const img = document.createElement("img");
-        img.className = "cover-img";
-        img.src = game.imageUrl;
-        img.alt = game.title || "Game cover";
-        img.loading = "lazy";
-        img.onerror = () => {
-          container.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
-        };
-        container.appendChild(img);
-      } else {
-        container.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
-      }
-    }
-
-    function renderDetailExtras(game) {
-      const shotsBox = document.getElementById("screenshotsBox");
-      const shotsGrid = document.getElementById("screenshotsGrid");
-      shotsGrid.innerHTML = "";
-
-      let shots = Array.isArray(game.screenshots)
-        ? game.screenshots
-        : String(game.screenshots || "")
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
-
-      if (!shots.length && game.imageUrl) {
-        shots = [game.imageUrl];
-      }
-
-      if (shots.length) {
-        shots.forEach((url) => {
-          const item = document.createElement("div");
-          item.className = "shot-item";
-          const img = document.createElement("img");
-          img.className = "cover-img";
-          img.src = url;
-          img.alt = `${game.title || "Game"} screenshot`;
-          img.loading = "lazy";
-          img.onerror = () => {
-            item.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
-          };
-          item.appendChild(img);
-          shotsGrid.appendChild(item);
+      // 1. Old / seeded customer threads first
+      SEED_THREADS.forEach((t) => {
+        map.set(t.id, {
+          ...t,
+          messages: [...t.messages]
         });
-        shotsBox.style.display = "block";
-      } else {
-        shotsBox.style.display = "none";
-      }
-
-      const reqsBox = document.getElementById("reqsBox");
-      const reqsGrid = document.getElementById("reqsGrid");
-      reqsGrid.innerHTML = "";
-
-      const reqList = parseRequirementItems(game.systemRequirements);
-      reqList.forEach((part) => {
-        const card = document.createElement("div");
-        card.className = "req-card";
-        renderReqCardContent(card, part);
-        reqsGrid.appendChild(card);
-      });
-      reqsBox.style.display = "block";
-    }
-
-    function openGameDetail(game) {
-      selectedGame = game;
-      deliveryInfoSection.style.display = "none";
-      navHow.classList.remove("active");
-      navAccounts.classList.remove("active");
-      navStore.classList.add("active");
-
-      document.getElementById("detailTitle").textContent = game.title || "";
-      document.getElementById("detailMode").textContent = game.mode || "Offline";
-      document.getElementById("detailDelivery").textContent = game.delivery || "1 Day (Direct Link / AnyDesk)";
-      const tb = document.getElementById("detailTestingBadge");
-      if (tb) tb.textContent = "Pending Game Testing: 2 Days (48h)";
-      document.getElementById("detailPrice").textContent = formatPrice(game.price);
-      document.getElementById("detailOverview").textContent = getGameDescription(game);
-      document.getElementById("orderStatusMsg").textContent = "";
-      document.getElementById("confirmOrderForm").reset();
-      syncUserHeaderAndBuyerFields();
-      fillCoverBox(document.getElementById("detailCover"), game);
-      renderDetailExtras(game);
-
-      storeSection.style.display = "none";
-      detailView.classList.add("open");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showStoreGrid(onlyAccounts = false) {
-      accountsOnlyMode = Boolean(onlyAccounts);
-      selectedGame = null;
-      detailView.classList.remove("open");
-      deliveryInfoSection.style.display = "none";
-      storeSection.style.display = "block";
-      navHow.classList.remove("active");
-      navStore.classList.toggle("active", !accountsOnlyMode);
-      navAccounts.classList.toggle("active", accountsOnlyMode);
-      document.getElementById("storeViewLabel").textContent = accountsOnlyMode
-        ? "Showing Game Accounts & Full Catalog"
-        : "Showing All Storefront Listings";
-      renderGames();
-    }
-
-    document.getElementById("backToStoreBtn").addEventListener("click", () => showStoreGrid(false));
-    document.getElementById("closeDeliveryInfoBtn").addEventListener("click", () => showStoreGrid(false));
-
-    function renderGames() {
-      const q = searchInput.value.trim().toLowerCase();
-      const mode = modeFilter.value;
-
-      const filtered = allGames.filter((g) => {
-        const matchesMode = mode === "ALL" || g.mode === mode;
-        const descText = getGameDescription(g).toLowerCase();
-        const titleText = (g.title || "").toLowerCase();
-        const matchesAccountFilter = !accountsOnlyMode || titleText.includes("account") || g.mode === "Bundle" || g.mode === "Offline";
-        const matchesQuery =
-          !q ||
-          titleText.includes(q) ||
-          (g.mode && g.mode.toLowerCase().includes(q)) ||
-          descText.includes(q);
-        return matchesMode && matchesAccountFilter && matchesQuery;
       });
 
-      gamesGrid.innerHTML = "";
-
-      if (!filtered.length) {
-        statusMsg.textContent = "No matching games found.";
-        return;
-      }
-
-      statusMsg.textContent = "";
-
-      filtered.forEach((game) => {
-        const card = document.createElement("article");
-        card.className = "game-card";
-        card.addEventListener("click", () => openGameDetail(game));
-
-        const coverWrap = document.createElement("div");
-        coverWrap.className = "cover-wrap";
-        fillCoverBox(coverWrap, game);
-
-        const body = document.createElement("div");
-        body.className = "card-body";
-        body.innerHTML = `
-          <div>
-            <div class="card-title">${escapeHtml(game.title)}</div>
-            <div class="card-sub">${escapeHtml(game.delivery || "Direct Link / AnyDesk")}</div>
-          </div>
-          <div class="card-foot">
-            <span>${escapeHtml(game.mode || "Offline")}</span>
-            <span>${escapeHtml(formatPrice(game.price))}</span>
-          </div>
-        `;
-
-        card.appendChild(coverWrap);
-        card.appendChild(body);
-        gamesGrid.appendChild(card);
-      });
-
-      if (isAdmin) {
-        renderAdminGamesList();
-      }
-    }
-
-    function hasCompletedOrderForCurrentUser() {
-      if (!currentUser || !currentUser.email) return false;
-      const emailLower = currentUser.email.toLowerCase();
-      return allOrders.some(
-        (o) =>
-          o.status === "Completed" &&
-          ((o.buyerGoogleEmail && o.buyerGoogleEmail.toLowerCase() === emailLower) ||
-            (o.buyerContact && o.buyerContact.toLowerCase() === emailLower))
-      );
-    }
-
-    function updateReviewEligibilityUI() {
-      const eligibilityBox = document.getElementById("reviewEligibilityBox");
-      const form = document.getElementById("submitReviewForm");
-      if (!eligibilityBox || !form) return;
-
-      if (isAdmin) {
-        eligibilityBox.textContent = "Admin preview mode: buyers with a Completed order can submit reviews here.";
-        form.style.display = "none";
-        return;
-      }
-
-      if (hasCompletedOrderForCurrentUser()) {
-        eligibilityBox.textContent = "Your order is Completed — you can submit a verified review below.";
-        form.style.display = "block";
-      } else {
-        eligibilityBox.textContent = "Sign in with the Google email used on your order once the seller marks it Completed to post a review.";
-        form.style.display = "none";
-      }
-    }
-
-    function getAllReviewsNormalized() {
-      const liveMapped = dbReviews.map((r) => ({
-        id: r.id,
-        rating: r.rating === "Negative" ? "Negative" : "Positive",
-        category: r.category || "Accounts",
-        buyerLabel: r.buyerLabel || "Buyer***",
-        timeLabel: r.timeLabel || formatRelativeTime(r.createdAt),
-        comment: r.comment || ""
-      }));
-      return [...liveMapped, ...INITIAL_11_REVIEWS];
-    }
-
-    function renderReviewsSection() {
-      const stack = document.getElementById("reviewsStack");
-      const badge = document.getElementById("reviewSummaryBadge");
-      const bannerBadge = document.getElementById("bannerTrustBadge");
-      const allBtn = document.getElementById("filterAllBtn");
-      if (!stack || !badge) return;
-
-      const combined = getAllReviewsNormalized();
-      const totalCount = combined.length;
-      const positiveCount = combined.filter((r) => r.rating !== "Negative").length;
-      const pct = totalCount ? Math.round((positiveCount / totalCount) * 100) : 100;
-
-      badge.textContent = `${pct}% • ${totalCount} reviews`;
-      if (bannerBadge) bannerBadge.textContent = `${pct}% Positive Seller Feedback (${totalCount} reviews)`;
-      if (allBtn) allBtn.textContent = `All (${totalCount})`;
-
-      const filtered = combined.filter((r) => {
-        if (activeReviewFilter === "ALL") return true;
-        return r.rating === activeReviewFilter;
-      });
-
-      if (!filtered.length) {
-        stack.innerHTML = `<div class="muted" style="padding:10px 2px;">No reviews under this filter.</div>`;
-        return;
-      }
-
-      stack.innerHTML = filtered
-        .map((r) => {
-          const isNeg = r.rating === "Negative";
-          const thumbHtml = isNeg
-            ? `<span class="thumb-icon-neg">&#128078;</span>`
-            : `<span class="thumb-icon-pos">&#128077;</span>`;
-
-          return `
-            <article class="review-row-card">
-              <div class="review-row-top">
-                <div class="review-author-group">
-                  ${thumbHtml}
-                  <span>${escapeHtml(r.category || "Accounts")} | ${escapeHtml(r.buyerLabel || "Buyer***")}</span>
-                </div>
-                <span class="review-time">${escapeHtml(r.timeLabel || "recently")}</span>
-              </div>
-              <div class="review-comment-line">${escapeHtml(r.comment || "")}</div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    document.querySelectorAll("#reviewFilterBar .filter-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeReviewFilter = btn.getAttribute("data-filter") || "ALL";
-        document.querySelectorAll("#reviewFilterBar .filter-tab").forEach((b) => {
-          b.classList.toggle("active", b === btn);
+      // 2. Ensure current user / guest thread exists
+      const myTid = makeThreadId(getClientKey());
+      if (!map.has(myTid)) {
+        map.set(myTid, {
+          id: myTid,
+          name: currentUser && currentUser.displayName ? currentUser.displayName : "Live Customer",
+          tag: "Direct Link / AnyDesk Chat",
+          category: "Direct Link",
+          isOld: false,
+          unread: false,
+          timeLabel: "Now",
+          messages: []
         });
-        renderReviewsSection();
-      });
-    });
-
-    document.getElementById("submitReviewForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("reviewMsg");
-      const btn = document.getElementById("submitReviewBtn");
-      if (!hasCompletedOrderForCurrentUser()) {
-        msg.className = "msg-err";
-        msg.textContent = "Review submission requires a Completed order.";
-        return;
       }
 
-      btn.disabled = true;
-      msg.className = "muted";
-      msg.textContent = "Publishing review...";
-
-      try {
-        const rating = document.getElementById("reviewRating").value;
-        const category = document.getElementById("reviewCategory").value.trim() || "Accounts";
-        const comment = document.getElementById("reviewComment").value.trim();
-        const rawName = currentUser.displayName || currentUser.email.split("@")[0];
-        const buyerLabel = rawName.length > 3 ? `${rawName.slice(0, 3)}***` : `${rawName}***`;
-
-        await addDoc(collection(db, "reviews"), {
-          rating,
-          category,
-          comment,
-          buyerLabel,
-          buyerEmail: currentUser.email.toLowerCase(),
-          verified: true,
-          createdAt: serverTimestamp()
-        });
-
-        msg.className = "msg-ok";
-        msg.textContent = "Thank you! Your review has been published.";
-        e.target.reset();
-        document.getElementById("reviewCategory").value = "Accounts";
-      } catch (err) {
-        msg.className = "msg-err";
-        msg.textContent = err.message || "Could not post review.";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    function renderAdminGamesList() {
-      const wrap = document.getElementById("adminGamesList");
-      wrap.innerHTML = "";
-      if (!allGames.length) {
-        wrap.innerHTML = `<p class="muted">No games in store yet.</p>`;
-        return;
-      }
-      allGames.forEach((g) => {
-        const row = document.createElement("div");
-        row.className = "list-item";
-        row.innerHTML = `
-          <div>
-            <strong>${escapeHtml(g.title)}</strong>
-            <div class="muted">${escapeHtml(g.mode)} • ${escapeHtml(formatPrice(g.price))} • ${escapeHtml(g.delivery || "Direct Link / AnyDesk")}</div>
-          </div>
-          <button class="btn btn-danger" type="button">Delete</button>
-        `;
-        row.querySelector("button").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "games", g.id));
-          if (selectedGame && selectedGame.id === g.id) {
-            showStoreGrid(false);
-          }
-        });
-        wrap.appendChild(row);
-      });
-    }
-
-    function renderOrdersList() {
-      const list = document.getElementById("ordersList");
-      if (!list) return;
-      list.innerHTML = "";
-
-      if (!allOrders.length) {
-        list.innerHTML = `<p class="muted">No orders yet.</p>`;
-        return;
-      }
-
+      // 3. Orders as order threads
       allOrders.forEach((o) => {
-        const verifiedTag = o.verifiedGoogle ? " • Google Verified" : " • Unverified";
-        const statusVal = o.status || "Pending Game Testing";
-        const pillClass =
-          statusVal === "Completed"
-            ? "status-completed"
-            : statusVal === "Disputed"
-            ? "status-disputed"
-            : "status-pending";
+        const tid = o.threadId || makeThreadId(o.buyerContact || o.buyerName || o.id);
+        if (!map.has(tid)) {
+          map.set(tid, {
+            id: tid,
+            name: o.buyerName || "Customer",
+            tag: `Order: ${o.gameTitle || "Game"} • Direct Link / AnyDesk`,
+            category: "Orders",
+            isOld: false,
+            unread: false,
+            timeLabel: "Order",
+            messages: []
+          });
+        } else {
+          const existing = map.get(tid);
+          existing.category = "Orders";
+          existing.tag = `Order: ${o.gameTitle || "Game"} • Direct Link / AnyDesk`;
+        }
+      });
 
-        const item = document.createElement("div");
-        item.className = "list-item";
-        item.innerHTML = `
-          <div>
-            <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
-            <div class="muted">Buyer: ${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)})${escapeHtml(verifiedTag)} • ${escapeHtml(o.deliveryMethod || "1 Day (Direct Link / AnyDesk)")}</div>
-            <div class="muted" style="color:#93c5fd;margin-top:3px;">1-Day Delivery Window: ${escapeHtml(formatDeliveryLeft(o.deliveryDeadlineMs))} • Pending Game Testing (${escapeHtml(String(o.testingDays || 2))}d): ${escapeHtml(formatTestingLeft(o.testingExpiresAtMs))}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="status-pill ${pillClass}">${escapeHtml(statusVal)}</span>
-            <button class="btn btn-ghost open-order-chat-btn" type="button">Order Chat</button>
-            <button class="btn btn-ghost complete-order-btn" type="button">Complete</button>
-            <button class="btn btn-danger dispute-order-btn" type="button">Dispute</button>
-          </div>
-        `;
-
-        item.querySelector(".open-order-chat-btn").addEventListener("click", () => {
-          openChatDrawer(o.threadId || makeThreadId(o.buyerGoogleEmail || o.buyerContact || o.buyerName), `${o.buyerName} — ${o.gameTitle}`);
+      // 4. Attach live Firestore messages
+      liveMessages.forEach((m) => {
+        const tid = m.threadId || myTid;
+        if (!map.has(tid)) {
+          const cleanName = decodeURIComponent(tid.replace(/^thread_/, ""));
+          map.set(tid, {
+            id: tid,
+            name: m.senderRole === "buyer" ? (m.senderName || cleanName) : cleanName,
+            tag: "Direct Link / AnyDesk Chat",
+            category: "Direct Link",
+            isOld: false,
+            unread: false,
+            timeLabel: "Live",
+            messages: []
+          });
+        }
+        map.get(tid).messages.push({
+          senderRole: m.senderRole || "buyer",
+          senderName: m.senderName || "User",
+          text: m.text || "",
+          timeLabel: "Live"
         });
+      });
 
-        item.querySelector(".complete-order-btn").addEventListener("click", async () => {
-          await updateOrderState(o.id, "Completed", o);
-        });
-
-        item.querySelector(".dispute-order-btn").addEventListener("click", async () => {
-          await updateOrderState(o.id, "Disputed", o);
-        });
-
-        list.appendChild(item);
+      return Array.from(map.values()).map((t) => {
+        const lastMsg = t.messages.length ? t.messages[t.messages.length - 1].text : "Direct Link / AnyDesk ready";
+        return { ...t, lastPreview: lastMsg };
       });
     }
 
-    async function updateOrderState(orderId, nextStatus, orderObj) {
-      await updateDoc(doc(db, "orders", orderId), { status: nextStatus });
-      const buyerRecipient = orderObj.threadId || makeThreadId(orderObj.buyerGoogleEmail || orderObj.buyerContact || orderObj.buyerName);
-      if (buyerRecipient) {
-        await addDoc(collection(db, "notifications"), {
-          recipientKey: buyerRecipient,
-          title: `Order ${nextStatus}: ${orderObj.gameTitle || "Game"}`,
-          detail: `Status updated to ${nextStatus}`,
-          targetType: "order",
-          threadId: buyerRecipient,
-          read: false,
-          createdAt: serverTimestamp()
-        });
-      }
-    }
+    function renderThreadsList() {
+      const listEl = document.getElementById("threadsList");
+      const countLabel = document.getElementById("threadsCountLabel");
+      const allThreads = getCombinedThreads();
 
-    document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!selectedGame) return;
-
-      const btn = document.getElementById("confirmOrderBtn");
-      const msg = document.getElementById("orderStatusMsg");
-      btn.disabled = true;
-      msg.className = "muted";
-      msg.textContent = "Confirming order & starting backend timers...";
-
-      try {
-        const buyerName = document.getElementById("buyerName").value.trim();
-        const buyerContact = document.getElementById("buyerContact").value.trim();
-        const testingDays = Number(document.getElementById("testingWindowSelect").value || 2);
-        const confirmedAtMs = Date.now();
-        const deliveryDays = 1;
-        const deliveryDeadlineMs = confirmedAtMs + deliveryDays * 24 * 60 * 60 * 1000;
-        const testingExpiresAtMs = confirmedAtMs + testingDays * 24 * 60 * 60 * 1000;
-        const priceFormatted = formatPrice(selectedGame.price);
-        const verifiedGoogle = Boolean(currentUser && !isAdmin);
-        const threadKey = currentUser && currentUser.email ? currentUser.email : buyerContact || buyerName;
-        const threadId = makeThreadId(threadKey);
-
-        const orderDoc = await addDoc(collection(db, "orders"), {
-          gameId: selectedGame.id,
-          gameTitle: selectedGame.title,
-          price: priceFormatted,
-          mode: selectedGame.mode,
-          buyerName,
-          buyerContact,
-          buyerUid: currentUser ? currentUser.uid : null,
-          buyerGoogleEmail: currentUser ? currentUser.email : null,
-          verifiedGoogle,
-          deliveryMethod: selectedGame.delivery || "1 Day (Direct Link / AnyDesk)",
-          deliveryDays,
-          confirmedAtMs,
-          deliveryDeadlineMs,
-          paymentNetwork: "Polygon (USDT / POL)",
-          paymentAddress: "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5",
-          status: "Pending Game Testing",
-          testingDays,
-          testingExpiresAtMs,
-          threadId,
-          createdAt: serverTimestamp()
-        });
-
-        await addDoc(collection(db, "chat_messages"), {
-          threadId,
-          orderId: orderDoc.id,
-          senderRole: "system",
-          senderName: "GameVault_PCc",
-          text: `Order confirmed for ${selectedGame.title}. Backend timers active: 1-Day delivery window (~20 mins typical) & Pending Game Testing (${testingDays} days / ${testingDays * 24}h). Test your game and message here if you need help or don't want the game. Payment via Polygon only (USDT/POL) to 0x594e3327717efECB8A96E747fC714bCAE4D71Dc5. Share Direct Link or AnyDesk details here.`,
-          createdAt: serverTimestamp()
-        });
-
-        await addDoc(collection(db, "notifications"), {
-          recipientKey: "admin",
-          title: `New Order (${testingDays}d Game Test): ${selectedGame.title}`,
-          detail: `${buyerName} (${buyerContact}) • ${priceFormatted} • 1d Delivery`,
-          targetType: "order",
-          threadId,
-          read: false,
-          createdAt: serverTimestamp()
-        });
-
-        await addDoc(collection(db, "customer_logs"), {
-          event: "order_pending_game_testing",
-          detail: `${selectedGame.title} (${buyerName} • 1d delivery • ${testingDays}d game test${verifiedGoogle ? " • Google Verified" : ""})`,
-          createdAt: serverTimestamp()
-        });
-
-        msg.className = "msg-ok";
-        msg.textContent = `Order confirmed: backend 1-Day delivery timer & ${testingDays}-Day Pending Game Testing timer are now active. Live Chat opened for Direct Link / AnyDesk & Polygon payment details.`;
-        e.target.reset();
-        syncUserHeaderAndBuyerFields();
-        openChatDrawer(threadId, `${buyerName} — ${selectedGame.title}`);
-      } catch (err) {
-        msg.className = "msg-err";
-        msg.textContent = err.message || "Could not confirm order.";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    function openChatDrawer(threadId = null, title = null) {
-      chatDrawer.classList.add("open");
-      notifMenu.classList.remove("open");
-
-      if (threadId) {
-        activeThreadId = threadId;
-      } else if (!activeThreadId) {
-        activeThreadId = isAdmin && allMessages.length
-          ? allMessages[0].threadId
-          : makeThreadId(getClientKey());
-      }
-
-      if (title) {
-        document.getElementById("chatDrawerTitle").textContent = title;
-      }
-
-      renderChatThreads();
-      renderChatMessages();
-    }
-
-    function renderChatThreads() {
-      const bar = document.getElementById("threadBar");
-      const ownThread = makeThreadId(getClientKey());
-      const ids = new Set();
-
-      if (isAdmin) {
-        allMessages.forEach((m) => m.threadId && ids.add(m.threadId));
-        allOrders.forEach((o) => o.threadId && ids.add(o.threadId));
-      } else {
-        ids.add(ownThread);
-        allMessages.forEach((m) => {
-          if (m.threadId === ownThread) ids.add(m.threadId);
-        });
-      }
-
-      const arr = Array.from(ids);
-      if (!activeThreadId && arr.length) activeThreadId = arr[0];
-
-      bar.innerHTML = arr
-        .map((tid) => {
-          const cleanLabel = decodeURIComponent(tid.replace(/^thread_/, ""));
-          const activeClass = tid === activeThreadId ? "active" : "";
-          return `<button type="button" class="thread-pill ${activeClass}" data-tid="${escapeHtml(tid)}">${escapeHtml(cleanLabel)}</button>`;
-        })
-        .join("");
-
-      bar.querySelectorAll(".thread-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeThreadId = btn.getAttribute("data-tid");
-          renderChatThreads();
-          renderChatMessages();
-        });
+      const filtered = allThreads.filter((t) => {
+        const catMatch =
+          activeCategory === "All" ||
+          (activeCategory === "Old Customers" && t.isOld) ||
+          t.category === activeCategory;
+        const unreadMatch = !unreadOnly || t.unread;
+        const q = threadSearch.trim().toLowerCase();
+        const searchMatch =
+          !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.tag.toLowerCase().includes(q) ||
+          t.lastPreview.toLowerCase().includes(q);
+        return catMatch && unreadMatch && searchMatch;
       });
-    }
 
-    function renderChatMessages() {
-      const log = document.getElementById("chatLog");
-      const msgs = allMessages.filter((m) => m.threadId === activeThreadId);
+      countLabel.textContent = `${filtered.length} threads (Old + Live)`;
 
-      if (!msgs.length) {
-        log.innerHTML = `<p class="muted" style="text-align:center;margin-top:20px;">Start chatting with GameVault_PCc (24/7 Support, Direct Link, or AnyDesk).</p>`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="muted" style="padding:14px;">No chat threads match filter.</div>`;
         return;
       }
 
-      log.innerHTML = msgs
-        .map((m) => {
-          const isSellerSide = m.senderRole === "seller" || m.senderRole === "system";
+      if (!filtered.some((t) => t.id === activeThreadId)) {
+        activeThreadId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered
+        .map((t) => {
+          const initial = (t.name || "C").charAt(0).toUpperCase();
+          const activeCls = t.id === activeThreadId ? "active" : "";
           return `
-            <div class="bubble ${isSellerSide ? "seller" : "buyer"}">
-              <div>${escapeHtml(m.text)}</div>
-              <div class="bubble-meta">${escapeHtml(m.senderName || m.senderRole || "User")}</div>
+            <div class="thread-item ${activeCls}" data-tid="${escapeHtml(t.id)}">
+              <div class="thread-avatar">${escapeHtml(initial)}</div>
+              <div class="thread-meta">
+                <div class="thread-top">
+                  <span>${escapeHtml(t.name)}</span>
+                  <span class="thread-time">${escapeHtml(t.timeLabel)}</span>
+                </div>
+                <div class="thread-tag">${escapeHtml(t.tag)}</div>
+                <div class="thread-preview">${escapeHtml(t.lastPreview)}</div>
+              </div>
             </div>
           `;
         })
         .join("");
 
-      log.scrollTop = log.scrollHeight;
+      listEl.querySelectorAll(".thread-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          activeThreadId = el.getAttribute("data-tid");
+          renderThreadsList();
+          renderActiveChat();
+        });
+      });
     }
+
+    function renderActiveChat() {
+      const threads = getCombinedThreads();
+      const current = threads.find((t) => t.id === activeThreadId) || threads[0];
+      if (!current) return;
+
+      activeThreadId = current.id;
+      document.getElementById("activePeerAvatar").textContent = (current.name || "G").charAt(0).toUpperCase();
+      document.getElementById("activePeerName").textContent = current.name;
+      document.getElementById("activePeerSub").textContent = current.tag;
+
+      const logEl = document.getElementById("chatLog");
+      if (!current.messages.length) {
+        logEl.innerHTML = `<div class="muted" style="text-align:center;margin-top:24px;">Send a message, Direct Link, or AnyDesk ID to start chatting.</div>`;
+        return;
+      }
+
+      logEl.innerHTML = current.messages
+        .map((m) => {
+          const cls = m.senderRole === "seller" ? "seller" : "buyer";
+          return `
+            <div class="bubble ${cls}">
+              <div>${escapeHtml(m.text)}</div>
+              <div class="bubble-meta">
+                <span>${escapeHtml(m.senderName)}</span>
+                <span>${escapeHtml(m.timeLabel)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // Quick templates for Direct Link / AnyDesk / BUY 1 GET 1 FREE
+    document.querySelectorAll("#quickTemplatesBar .tpl-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tpl");
+        const input = document.getElementById("chatInput");
+        if (TEMPLATES[key]) {
+          input.value = TEMPLATES[key];
+          input.focus();
+        }
+      });
+    });
+
+    document.getElementById("copyAddressQuickBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(POLYGON_ADDR);
+        e.target.textContent = "Copied!";
+        setTimeout(() => { e.target.textContent = "Copy Polygon Addr"; }, 1600);
+      } catch (_) {}
+    });
+
+    document.getElementById("newChatThreadBtn").addEventListener("click", () => {
+      const customName = prompt("Enter customer name or handle for chat thread:");
+      if (!customName || !customName.trim()) return;
+      activeThreadId = makeThreadId(customName.trim());
+      renderThreadsList();
+      renderActiveChat();
+      document.getElementById("chatInput").focus();
+    });
 
     document.getElementById("chatSendForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2196,15 +1338,14 @@
       await addDoc(collection(db, "chat_messages"), {
         threadId: tid,
         senderRole: isAdmin ? "seller" : "buyer",
-        senderName: currentUser ? (currentUser.displayName || currentUser.email) : "Buyer",
+        senderName: isAdmin ? "GameVault_PCc" : (currentUser ? (currentUser.displayName || currentUser.email) : "Buyer"),
         text,
         createdAt: serverTimestamp()
       });
 
-      const recipientKey = isAdmin ? tid : "admin";
       await addDoc(collection(db, "notifications"), {
-        recipientKey,
-        title: isAdmin ? "GameVault_PCc Replied in Live Chat" : "New Customer Message",
+        recipientKey: isAdmin ? tid : "admin",
+        title: isAdmin ? "GameVault_PCc Replied" : "New Customer Message",
         detail: text.slice(0, 80),
         targetType: "chat",
         threadId: tid,
@@ -2215,33 +1356,290 @@
       input.value = "";
     });
 
-    function renderNotificationsUI() {
+    // Category filter chips
+    document.querySelectorAll("#chatCategoryBar .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-cat") || "All";
+        document.querySelectorAll("#chatCategoryBar .chip-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderThreadsList();
+        renderActiveChat();
+      });
+    });
+
+    document.getElementById("unreadOnlyCheckbox").addEventListener("change", (e) => {
+      unreadOnly = e.target.checked;
+      renderThreadsList();
+    });
+
+    document.getElementById("threadSearchInput").addEventListener("input", (e) => {
+      threadSearch = e.target.value;
+      renderThreadsList();
+    });
+
+    // Games Catalog & Detail
+    function fillCover(el, game) {
+      el.innerHTML = "";
+      if (game.imageUrl) {
+        const img = document.createElement("img");
+        img.className = "cover-img";
+        img.src = game.imageUrl;
+        img.alt = game.title || "Game";
+        img.loading = "lazy";
+        img.onerror = () => {
+          el.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+        };
+        el.appendChild(img);
+      } else {
+        el.innerHTML = `<div class="cover-fallback">${escapeHtml(game.title)}</div>`;
+      }
+    }
+
+    function openGameDetail(game) {
+      selectedGame = game;
+      document.getElementById("detailTitle").textContent = game.title || "";
+      document.getElementById("detailMeta").textContent = `${game.mode || "Offline"} • Direct Link / AnyDesk via Chat`;
+      document.getElementById("detailPrice").textContent = formatPrice(game.price);
+      document.getElementById("detailDesc").textContent = getGameDescription(game);
+      document.getElementById("orderStatusMsg").textContent = "";
+      fillCover(document.getElementById("detailCover"), game);
+
+      document.getElementById("detailView").classList.add("open");
+      window.scrollTo({ top: document.getElementById("detailView").offsetTop - 70, behavior: "smooth" });
+    }
+
+    document.getElementById("backToCatalogBtn").addEventListener("click", () => {
+      selectedGame = null;
+      document.getElementById("detailView").classList.remove("open");
+    });
+
+    function renderGames() {
+      const q = searchInput.value.trim().toLowerCase();
+      const mode = modeFilter.value;
+
+      const filtered = allGames.filter((g) => {
+        const modeOk = mode === "ALL" || g.mode === mode;
+        const qOk =
+          !q ||
+          (g.title || "").toLowerCase().includes(q) ||
+          getGameDescription(g).toLowerCase().includes(q);
+        return modeOk && qOk;
+      });
+
+      gamesGrid.innerHTML = "";
+      if (!filtered.length) {
+        statusMsg.textContent = "No games listed yet.";
+        return;
+      }
+      statusMsg.textContent = "";
+
+      filtered.forEach((game) => {
+        const card = document.createElement("article");
+        card.className = "game-card";
+        card.addEventListener("click", () => openGameDetail(game));
+
+        const wrap = document.createElement("div");
+        wrap.className = "cover-wrap";
+        fillCover(wrap, game);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="card-title">${escapeHtml(game.title)}</div>
+          <div class="card-foot">
+            <span>${escapeHtml(game.mode || "Offline")}</span>
+            <span>${escapeHtml(formatPrice(game.price))}</span>
+          </div>
+        `;
+
+        card.appendChild(wrap);
+        card.appendChild(body);
+        gamesGrid.appendChild(card);
+      });
+
+      if (isAdmin) renderAdminGames();
+    }
+
+    document.getElementById("confirmOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedGame) return;
+
+      const btn = document.getElementById("confirmOrderBtn");
+      const msg = document.getElementById("orderStatusMsg");
+      btn.disabled = true;
+
+      try {
+        const buyerName = document.getElementById("buyerName").value.trim();
+        const buyerContact = document.getElementById("buyerContact").value.trim();
+        const tid = makeThreadId(buyerContact || buyerName || getClientKey());
+
+        await addDoc(collection(db, "orders"), {
+          gameId: selectedGame.id,
+          gameTitle: selectedGame.title,
+          price: formatPrice(selectedGame.price),
+          mode: selectedGame.mode || "Offline",
+          buyerName,
+          buyerContact,
+          status: "Open",
+          threadId: tid,
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "chat_messages"), {
+          threadId: tid,
+          senderRole: "seller",
+          senderName: "GameVault_PCc",
+          text: `Welcome ${buyerName}! Order started for ${selectedGame.title} (${formatPrice(selectedGame.price)}). Send your Direct Link preference or AnyDesk ID here and I'll set it up right away.`,
+          createdAt: serverTimestamp()
+        });
+
+        activeThreadId = tid;
+        renderThreadsList();
+        renderActiveChat();
+        e.target.reset();
+        msg.className = "msg-ok";
+        msg.textContent = "Chat thread opened above for Direct Link / AnyDesk!";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.message || "Error creating order.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Auth & Admin
+    const loginModal = document.getElementById("loginModal");
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginErrorMsg").textContent = "";
+      loginModal.classList.add("open");
+    });
+    document.getElementById("closeLoginModal").addEventListener("click", () => loginModal.classList.remove("open"));
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) loginModal.classList.remove("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPassword").value
+        );
+        loginModal.classList.remove("open");
+      } catch (err) {
+        document.getElementById("loginErrorMsg").textContent = err.message || "Login failed.";
+      }
+    });
+
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (_) {}
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    document.getElementById("addGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("adminMsg");
+      try {
+        await addDoc(collection(db, "games"), {
+          title: document.getElementById("gameTitle").value.trim(),
+          price: formatPrice(document.getElementById("gamePrice").value.trim()),
+          mode: document.getElementById("gameMode").value,
+          imageUrl: document.getElementById("gameImageUrl").value.trim(),
+          description: document.getElementById("gameDesc").value.trim(),
+          createdAt: serverTimestamp()
+        });
+        msg.className = "msg-ok";
+        msg.textContent = "Game added.";
+        e.target.reset();
+      } catch (err) {
+        msg.className = "msg-err";
+        msg.textContent = err.message || "Failed to add game.";
+      }
+    });
+
+    function renderAdminGames() {
+      const wrap = document.getElementById("adminGamesList");
+      wrap.innerHTML = "";
+      allGames.forEach((g) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div><strong>${escapeHtml(g.title)}</strong> <span class="muted">(${escapeHtml(g.mode)} • ${escapeHtml(formatPrice(g.price))})</span></div>
+          <button class="btn btn-danger" type="button">Delete</button>
+        `;
+        row.querySelector("button").addEventListener("click", async () => {
+          await deleteDoc(doc(db, "games", g.id));
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderAdminOrders() {
+      const wrap = document.getElementById("ordersList");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      if (!allOrders.length) {
+        wrap.innerHTML = `<p class="muted">No orders yet.</p>`;
+        return;
+      }
+      allOrders.forEach((o) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(o.gameTitle)}</strong> — ${escapeHtml(formatPrice(o.price))}
+            <div class="muted">${escapeHtml(o.buyerName)} (${escapeHtml(o.buyerContact)})</div>
+          </div>
+          <button class="btn btn-ghost" type="button">Open Chat</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          activeThreadId = o.threadId || makeThreadId(o.buyerContact || o.buyerName);
+          renderThreadsList();
+          renderActiveChat();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    // Notifications
+    const notifMenu = document.getElementById("notifMenu");
+    document.getElementById("notifBellBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifMenu.classList.toggle("open");
+    });
+    document.addEventListener("click", () => notifMenu.classList.remove("open"));
+
+    function renderNotifications() {
       const scroll = document.getElementById("notifScroll");
-      const notifDot = document.getElementById("notifCountDot");
-      const chatDot = document.getElementById("chatCountDot");
-      const mine = getMyNotifications();
+      const dot = document.getElementById("notifCountDot");
+      const viewerKey = isAdmin ? "admin" : makeThreadId(getClientKey());
+      const mine = allNotifications.filter((n) => n.recipientKey === viewerKey);
+      const unread = mine.filter((n) => !n.read).length;
 
-      const unreadAll = mine.filter((n) => !n.read).length;
-      const unreadChat = mine.filter((n) => !n.read && n.targetType === "chat").length;
-
-      notifDot.textContent = unreadAll > 9 ? "9+" : String(unreadAll);
-      notifDot.classList.toggle("show", unreadAll > 0);
-
-      chatDot.textContent = unreadChat > 9 ? "9+" : String(unreadChat);
-      chatDot.classList.toggle("show", unreadChat > 0);
+      dot.textContent = unread > 9 ? "9+" : String(unread);
+      dot.classList.toggle("show", unread > 0);
 
       if (!mine.length) {
-        scroll.innerHTML = `<div class="notif-row muted">No notifications yet.</div>`;
+        scroll.innerHTML = `<div class="notif-row muted">No notifications.</div>`;
         return;
       }
 
       scroll.innerHTML = mine
-        .slice(0, 20)
+        .slice(0, 15)
         .map(
           (n) => `
           <div class="notif-row ${n.read ? "" : "unread"}" data-nid="${escapeHtml(n.id)}" data-tid="${escapeHtml(n.threadId || "")}">
             <div style="font-weight:700;">${escapeHtml(n.title || "Update")}</div>
-            <div class="muted" style="margin-top:2px;">${escapeHtml(n.detail || "")}</div>
+            <div class="muted">${escapeHtml(n.detail || "")}</div>
           </div>
         `
         )
@@ -2252,136 +1650,22 @@
           const nid = row.getAttribute("data-nid");
           const tid = row.getAttribute("data-tid");
           if (nid) {
-            try {
-              await updateDoc(doc(db, "notifications", nid), { read: true });
-            } catch (_) {}
+            try { await updateDoc(doc(db, "notifications", nid), { read: true }); } catch (_) {}
           }
           if (tid) {
-            openChatDrawer(tid);
+            activeThreadId = tid;
+            renderThreadsList();
+            renderActiveChat();
           }
         });
       });
     }
 
-    document.getElementById("notifBellBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      notifMenu.classList.toggle("open");
-    });
-
-    document.addEventListener("click", () => {
-      notifMenu.classList.remove("open");
-    });
-
     document.getElementById("markAllNotifBtn").addEventListener("click", async (e) => {
       e.stopPropagation();
-      const unread = getMyNotifications().filter((n) => !n.read);
-      for (const n of unread) {
-        try {
-          await updateDoc(doc(db, "notifications", n.id), { read: true });
-        } catch (_) {}
-      }
-    });
-
-    document.getElementById("openChatTopBtn").addEventListener("click", () => openChatDrawer());
-    document.getElementById("floatingChatBtn").addEventListener("click", () => openChatDrawer());
-    document.getElementById("topSupportBtn").addEventListener("click", () => openChatDrawer(makeThreadId("support_24_7"), "24/7 Live Support"));
-    document.getElementById("chatBeforeOrderBtn").addEventListener("click", () => {
-      const title = selectedGame ? `Chat — ${selectedGame.title}` : "24/7 Live Support";
-      openChatDrawer(makeThreadId(getClientKey()), title);
-    });
-    document.getElementById("closeChatBtn").addEventListener("click", () => {
-      chatDrawer.classList.remove("open");
-    });
-
-    openLoginBtn.addEventListener("click", () => {
-      document.getElementById("loginErrorMsg").textContent = "";
-      loginModal.classList.add("open");
-    });
-
-    document.getElementById("closeLoginModal").addEventListener("click", () => {
-      loginModal.classList.remove("open");
-    });
-
-    loginModal.addEventListener("click", (e) => {
-      if (e.target === loginModal) loginModal.classList.remove("open");
-    });
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const pass = document.getElementById("loginPassword").value;
-      const errBox = document.getElementById("loginErrorMsg");
-      const submitBtn = document.getElementById("loginSubmitBtn");
-
-      submitBtn.disabled = true;
-      errBox.textContent = "";
-
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        loginModal.classList.remove("open");
-      } catch (err) {
-        errBox.textContent = err.code || err.message || "Login failed.";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    document.getElementById("addGameForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("addGameBtn");
-      const msg = document.getElementById("adminMsg");
-      btn.disabled = true;
-      msg.className = "muted";
-      msg.textContent = "Saving game...";
-
-      try {
-        const title = document.getElementById("gameTitle").value.trim();
-        const price = formatPrice(document.getElementById("gamePrice").value.trim());
-        const mode = document.getElementById("gameMode").value;
-        const delivery = document.getElementById("gameDelivery").value.trim() || "1 Day (Direct Link / AnyDesk)";
-
-        const urlCover = document.getElementById("gameImageUrl").value.trim();
-        const imageUrl = uploadedCoverDataUrl || urlCover;
-
-        const urlShots = document
-          .getElementById("gameShots")
-          .value.split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const screenshots = [...uploadedShotsDataUrls, ...urlShots];
-
-        const systemRequirements = document.getElementById("gameReqs").value.trim();
-        const description = document.getElementById("gameDesc").value.trim();
-
-        await addDoc(collection(db, "games"), {
-          title,
-          price,
-          mode,
-          delivery,
-          imageUrl,
-          screenshots,
-          systemRequirements,
-          description,
-          createdAt: serverTimestamp()
-        });
-
-        msg.className = "msg-ok";
-        msg.textContent = "Game added to store.";
-        e.target.reset();
-        uploadedCoverDataUrl = "";
-        uploadedShotsDataUrls = [];
-        document.getElementById("coverPreview").innerHTML = "";
-        document.getElementById("shotsPreview").innerHTML = "";
-        document.getElementById("gameDelivery").value = "1 Day (Direct Link / AnyDesk)";
-      } catch (err) {
-        msg.className = "msg-err";
-        msg.textContent = err.message || "Failed to add game.";
-      } finally {
-        btn.disabled = false;
+      const viewerKey = isAdmin ? "admin" : makeThreadId(getClientKey());
+      for (const n of allNotifications.filter((x) => x.recipientKey === viewerKey && !x.read)) {
+        try { await updateDoc(doc(db, "notifications", n.id), { read: true }); } catch (_) {}
       }
     });
 
@@ -2389,151 +1673,78 @@
       currentUser = user;
       isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
 
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubLogs) { unsubLogs(); unsubLogs = null; }
+      const chip = document.getElementById("buyerChip");
+      const badge = document.getElementById("adminBadge");
+      const loginBtn = document.getElementById("openLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const adminPanel = document.getElementById("adminPanel");
 
-      syncUserHeaderAndBuyerFields();
-      renderChatThreads();
-      renderChatMessages();
-      renderNotificationsUI();
+      if (user && !isAdmin) {
+        chip.textContent = user.displayName || user.email;
+        chip.style.display = "inline";
+      } else {
+        chip.style.display = "none";
+      }
 
       if (isAdmin) {
-        adminBadge.textContent = `Admin: ${user.email}`;
-        adminBadge.style.display = "inline-block";
-        openLoginBtn.style.display = "none";
+        badge.textContent = `Admin: ${user.email}`;
+        badge.style.display = "inline";
+        loginBtn.style.display = "none";
         logoutBtn.style.display = "inline-block";
         adminPanel.style.display = "block";
-        renderAdminGamesList();
-
-        unsubOrders = onSnapshot(
-          query(collection(db, "orders"), orderBy("createdAt", "desc")),
-          (snap) => {
-            allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderOrdersList();
-            renderChatThreads();
-            updateReviewEligibilityUI();
-          }
-        );
-
-        unsubLogs = onSnapshot(
-          query(collection(db, "customer_logs"), orderBy("createdAt", "desc")),
-          (snap) => {
-            const list = document.getElementById("logsList");
-            list.innerHTML = "";
-            if (snap.empty) {
-              list.innerHTML = `<p class="muted">No logs yet.</p>`;
-              return;
-            }
-            snap.forEach((d) => {
-              const l = d.data();
-              const item = document.createElement("div");
-              item.className = "list-item";
-              item.innerHTML = `<div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>`;
-              list.appendChild(item);
-            });
-          }
-        );
+        renderAdminGames();
+        renderAdminOrders();
       } else {
-        adminBadge.style.display = "none";
-        openLoginBtn.style.display = "inline-block";
+        badge.style.display = "none";
+        loginBtn.style.display = "inline-block";
         logoutBtn.style.display = user ? "inline-block" : "none";
         adminPanel.style.display = "none";
       }
+
+      renderThreadsList();
+      renderActiveChat();
+      renderNotifications();
     });
 
-    onSnapshot(
-      query(collection(db, "games"), orderBy("createdAt", "desc")),
-      (snap) => {
-        allGames = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderGames();
-      },
-      (err) => {
-        statusMsg.textContent = err.message || "Error loading games.";
-      }
-    );
-
-    onSnapshot(
-      query(collection(db, "chat_messages"), orderBy("createdAt", "asc")),
-      (snap) => {
-        allMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderChatThreads();
-        renderChatMessages();
-      }
-    );
-
-    onSnapshot(
-      query(collection(db, "notifications"), orderBy("createdAt", "desc")),
-      (snap) => {
-        allNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderNotificationsUI();
-      }
-    );
-
-    onSnapshot(
-      query(collection(db, "reviews"), orderBy("createdAt", "desc")),
-      (snap) => {
-        dbReviews = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderReviewsSection();
-      },
-      () => {
-        renderReviewsSection();
-      }
-    );
-
-    addDoc(collection(db, "customer_logs"), {
-      event: "page_view",
-      detail: "GameVault_PCc storefront",
-      createdAt: serverTimestamp()
-    }).catch(() => {});
-
-    setInterval(() => {
-      if (isAdmin) renderOrdersList();
-    }, 1000);
-
-    const copyPolygonAddrBtn = document.getElementById("copyPolygonAddrBtn");
-    if (copyPolygonAddrBtn) {
-      copyPolygonAddrBtn.addEventListener("click", async () => {
-        const addr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
-        try {
-          await navigator.clipboard.writeText(addr);
-          copyPolygonAddrBtn.textContent = "Copied";
-          setTimeout(() => { copyPolygonAddrBtn.textContent = "Copy Address"; }, 1800);
-        } catch (_) {
-          copyPolygonAddrBtn.textContent = "Copy manually";
-        }
-      });
-    }
-
-    searchInput.addEventListener("input", () => {
-      showStoreGrid(accountsOnlyMode);
+    onSnapshot(query(collection(db, "games"), orderBy("createdAt", "desc")), (snap) => {
+      allGames = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderGames();
     });
 
-    modeFilter.addEventListener("change", () => {
-      showStoreGrid(accountsOnlyMode);
+    onSnapshot(query(collection(db, "chat_messages"), orderBy("createdAt", "asc")), (snap) => {
+      liveMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderThreadsList();
+      renderActiveChat();
     });
 
-    navStore.addEventListener("click", () => {
-      showStoreGrid(false);
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+      allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderThreadsList();
+      if (isAdmin) renderAdminOrders();
+    });
+
+    onSnapshot(query(collection(db, "notifications"), orderBy("createdAt", "desc")), (snap) => {
+      allNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderNotifications();
+    });
+
+    searchInput.addEventListener("input", renderGames);
+    modeFilter.addEventListener("change", renderGames);
+
+    document.getElementById("navMessages").addEventListener("click", () => {
+      document.getElementById("navMessages").classList.add("active");
+      document.getElementById("navCatalog").classList.remove("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    navAccounts.addEventListener("click", () => {
-      showStoreGrid(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("navCatalog").addEventListener("click", () => {
+      document.getElementById("navCatalog").classList.add("active");
+      document.getElementById("navMessages").classList.remove("active");
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
 
-    navHow.addEventListener("click", () => {
-      selectedGame = null;
-      detailView.classList.remove("open");
-      storeSection.style.display = "none";
-      deliveryInfoSection.style.display = "block";
-      navStore.classList.remove("active");
-      navAccounts.classList.remove("active");
-      navHow.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    renderReviewsSection();
+    renderThreadsList();
+    renderActiveChat();
   </script>
 </body>
 </html>
