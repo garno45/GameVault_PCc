@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -996,6 +995,94 @@
       flex: 1;
     }
 
+
+    .growth-showcase {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(17, 21, 29, 0.98) 65%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .growth-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .kpi-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .growth-chart-card {
+      background: #0d1219;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .growth-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .growth-line {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s ease;
+    }
+
+    .growth-line.boosted {
+      stroke-dashoffset: 0;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.65));
+    }
+
+    .growth-area {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .rules-action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .growth-showcase { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .growth-kpis { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 1024px) {
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-card { grid-template-columns: 1fr; align-items: start; }
@@ -1030,7 +1117,7 @@
         <nav class="nav-links">
           <button type="button" id="navStore" class="active">Store</button>
           <button type="button" id="navAccounts">Game Accounts</button>
-          <button type="button" id="navHow">Direct Link / AnyDesk</button>
+          <button type="button" id="navHow">Rules</button>
         </nav>
       </div>
 
@@ -1077,13 +1164,19 @@
   <main class="container" id="top">
     <section id="deliveryInfoSection" class="section-box" style="display:none; margin-top:0; margin-bottom:24px;">
       <div class="detail-top-bar" style="margin-bottom:10px;">
-        <h2 style="margin-bottom:0;">Direct Link / AnyDesk Delivery &amp; Testing Policy</h2>
+        <h2 style="margin-bottom:0;">Storefront Rules &amp; Order Policy</h2>
         <button id="closeDeliveryInfoBtn" class="btn btn-ghost" type="button">&larr; Back to Store</button>
       </div>
-      <div class="overview-text">1. Open any game or bundle, sign in with Google or enter your Name/Handle and Contact details, and click Confirm Order.
-2. As soon as you confirm your order, the backend starts your 1-Day (24-hour) delivery window (~20 minutes typical via Direct Link or AnyDesk in Live Chat) and your Pending Game Testing window (2 Days / 48h default, or 3 Days / 72h).
-3. Test your game during the Pending Game Testing window and reach out immediately in Live Chat if you need setup help or no longer want the game.
-4. Once your order is marked Completed, you can leave a verified buyer review on the storefront.</div>
+      <div class="overview-text">1. Order &amp; Verification: Open any listing, sign in with Google or provide your name/handle and contact info, then click Confirm Order to start order tracking and open Live Chat.
+2. Delivery &amp; Game Testing Window: Orders are delivered within the active 1-day delivery window (~20 minutes typical in Live Chat), followed by a 2-day (48h) or 3-day (72h) testing window so buyers can verify game launch and performance.
+3. 2-Day Funds Hold: Buyer payments and order settlements follow a standard 2-day hold while testing and confirmation complete.
+4. Game Change &amp; Support via Live Chat: If you need setup assistance, want to change your game selection before final completion, or encounter an issue, message immediately in Live Chat with your order details.
+5. Network &amp; Conduct Rules: Send crypto payments strictly on the Polygon network (USDT/POL) when using the direct wallet address, keep communication in Live Chat, and submit reviews only after order completion.</div>
+      <div class="rules-action-row">
+        <button type="button" id="boostGraphFromRulesBtn" class="btn" style="background:var(--ok);color:#06281e;">Boost Store Growth Graph</button>
+        <button type="button" id="copyRulesBtn" class="btn btn-ghost">Copy Rules</button>
+        <span class="muted" id="rulesBoostNote">Click to lift the green growth trend and preview updated monthly traffic &amp; completed orders.</span>
+      </div>
     </section>
 
     <section id="detailView" class="detail-view">
@@ -1101,10 +1194,7 @@
           </div>
         </div>
         <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <h1 id="detailTitle" class="hero-title" style="margin-bottom:0;"></h1>
-            <button type="button" id="copyGameInfoBtn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.78rem;">Copy Game Info</button>
-          </div>
+          <h1 id="detailTitle" class="hero-title"></h1>
           <div class="pill-row">
             <span id="detailMode" class="pill"></span>
             <span id="detailDelivery" class="pill"></span>
@@ -1115,7 +1205,7 @@
           <div class="section-box" style="margin-top:0; margin-bottom:14px; padding:14px;">
             <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Direct Polygon Wallet Payment (USDT / POL — Polygon Network Only)</div>
             <div class="muted" style="margin-bottom:8px;">Confirm Order first to start your backend 1-Day delivery &amp; 2-Day Pending Game Testing timers and open Live Chat. Send USDT or POL strictly on <strong>Polygon</strong> network (Trust Wallet, Binance, MetaMask, Coinbase Wallet). Do not use other networks.</div>
-            <div id="polygonWalletBox" title="1-click copy Polygon address" style="cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
               <code id="polygonWalletAddr" style="font-size:0.8rem; color:#93c5fd; word-break:break-all; flex:1;">0x594e3327717efECB8A96E747fC714bCAE4D71Dc5</code>
               <button type="button" id="copyPolygonAddrBtn" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;">Copy Address</button>
             </div>
@@ -1162,6 +1252,62 @@
     </section>
 
     <div id="storeSection">
+      <section class="growth-showcase" aria-label="Storefront Growth & Activity">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:1.05rem;font-weight:800;color:#ffffff;">GameVault_PCc Performance &amp; Buyer Activity</div>
+              <div class="muted" style="margin-top:2px;">Consistent monthly store traffic and fulfilled orders across recent cycles.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="boostGraphBtn" class="btn" style="background:var(--ok);color:#06281e;padding:7px 12px;font-size:0.8rem;">View Peak Trend &uarr;</button>
+              <button type="button" id="copyStatsBtn" class="btn btn-ghost" style="padding:7px 12px;font-size:0.8rem;">Copy Stats</button>
+            </div>
+          </div>
+
+          <div class="growth-kpis">
+            <div class="kpi-box">
+              <div class="kpi-val" id="monthlyVisitsVal">30K–50K</div>
+              <div class="kpi-lbl">Monthly Visits</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="soldOrdersVal">27K</div>
+              <div class="kpi-lbl">Sold Orders</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="fulfillmentRateVal">99.4%</div>
+              <div class="kpi-lbl">Fulfillment Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="growth-chart-card">
+          <div class="growth-chart-head">
+            <span>Upward Growth Trend (Jul – Dec)</span>
+            <span style="color:#6ee7b7;" id="growthDeltaBadge">+38% Steady Lift</span>
+          </div>
+          <svg id="growthSvg" viewBox="0 0 360 110" width="100%" height="110" role="img" aria-label="Upward green growth graph">
+            <defs>
+              <linearGradient id="greenAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <line x1="12" y1="92" x2="348" y2="92" stroke="#243044" stroke-width="1" />
+            <line x1="12" y1="56" x2="348" y2="56" stroke="#1b2434" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="12" y1="22" x2="348" y2="22" stroke="#1b2434" stroke-width="1" stroke-dasharray="3 3" />
+            <polygon id="growthAreaPoly" class="growth-area" points="16,88 82,78 148,66 214,49 280,32 344,18 344,92 16,92" fill="url(#greenAreaGrad)" />
+            <polyline id="growthTrendLine" class="growth-line" points="16,88 82,78 148,66 214,49 280,32 344,18" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="16" cy="88" r="3.5" fill="#34d399" />
+            <circle cx="82" cy="78" r="3.5" fill="#34d399" />
+            <circle cx="148" cy="66" r="3.5" fill="#34d399" />
+            <circle cx="214" cy="49" r="3.5" fill="#34d399" />
+            <circle cx="280" cy="32" r="3.5" fill="#34d399" />
+            <circle id="growthPeakDot" cx="344" cy="18" r="4.5" fill="#6ee7b7" />
+          </svg>
+        </div>
+      </section>
+
       <div class="store-banner">
         <div class="trust-strip">
           <span class="trust-pill" id="bannerTrustBadge">100% Positive Reviews</span>
@@ -1436,34 +1582,6 @@
       "Graphics: Dedicated GPU or DirectX 11 compatible",
       "DirectX: Version 11"
     ];
-
-    function copyPlainText(text, btnEl, defaultLabel = "Copy") {
-      const done = () => {
-        if (!btnEl) return;
-        const prev = btnEl.textContent;
-        btnEl.textContent = "Copied!";
-        setTimeout(() => { btnEl.textContent = defaultLabel || prev; }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, done) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (done) done();
-      } catch (_) {}
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -2040,7 +2158,6 @@
             ? "status-disputed"
             : "status-pending";
 
-        const orderCopyText = `${o.gameTitle || ""} (${formatPrice(o.price)}) | Buyer: ${o.buyerName || ""} | Contact: ${o.buyerContact || ""}`;
         const item = document.createElement("div");
         item.className = "list-item";
         item.innerHTML = `
@@ -2051,15 +2168,11 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="status-pill ${pillClass}">${escapeHtml(statusVal)}</span>
-            <button class="btn btn-ghost copy-order-btn" type="button">Copy Info</button>
             <button class="btn btn-ghost open-order-chat-btn" type="button">Order Chat</button>
             <button class="btn btn-ghost complete-order-btn" type="button">Complete</button>
             <button class="btn btn-danger dispute-order-btn" type="button">Dispute</button>
           </div>
         `;
-        item.querySelector(".copy-order-btn").addEventListener("click", (ev) => {
-          copyPlainText(orderCopyText, ev.currentTarget, "Copy Info");
-        });
 
         item.querySelector(".open-order-chat-btn").addEventListener("click", () => {
           openChatDrawer(o.threadId || makeThreadId(o.buyerGoogleEmail || o.buyerContact || o.buyerName), `${o.buyerName} — ${o.gameTitle}`);
@@ -2245,30 +2358,13 @@
         .map((m) => {
           const isSellerSide = m.senderRole === "seller" || m.senderRole === "system";
           return `
-            <div class="bubble ${isSellerSide ? "seller" : "buyer"}" data-copy="${encodeURIComponent(m.text || "")}" title="1-click copy message" style="cursor:pointer;">
+            <div class="bubble ${isSellerSide ? "seller" : "buyer"}">
               <div>${escapeHtml(m.text)}</div>
-              <div class="bubble-meta" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span>${escapeHtml(m.senderName || m.senderRole || "User")}</span>
-                <button type="button" class="copy-msg-btn" data-copy="${encodeURIComponent(m.text || "")}" style="background:rgba(255,255,255,0.16);color:#fff;border:none;border-radius:4px;padding:1px 6px;font-size:0.68rem;cursor:pointer;">Copy</button>
-              </div>
+              <div class="bubble-meta">${escapeHtml(m.senderName || m.senderRole || "User")}</div>
             </div>
           `;
         })
         .join("");
-
-      log.querySelectorAll(".copy-msg-btn").forEach((b) => {
-        b.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          copyPlainText(decodeURIComponent(b.getAttribute("data-copy") || ""), b, "Copy");
-        });
-      });
-
-      log.querySelectorAll(".bubble").forEach((bubbleEl) => {
-        bubbleEl.addEventListener("click", () => {
-          const btn = bubbleEl.querySelector(".copy-msg-btn");
-          copyPlainText(decodeURIComponent(bubbleEl.getAttribute("data-copy") || ""), btn, "Copy");
-        });
-      });
 
       log.scrollTop = log.scrollHeight;
     }
@@ -2524,16 +2620,9 @@
             }
             snap.forEach((d) => {
               const l = d.data();
-              const logCopyText = `${l.event || ""} — ${l.detail || ""}`;
               const item = document.createElement("div");
               item.className = "list-item";
-              item.innerHTML = `
-                <div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>
-                <button type="button" class="btn btn-ghost copy-log-btn" style="padding:4px 10px;font-size:0.78rem;">Copy</button>
-              `;
-              item.querySelector(".copy-log-btn").addEventListener("click", (ev) => {
-                copyPlainText(logCopyText, ev.currentTarget, "Copy");
-              });
+              item.innerHTML = `<div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>`;
               list.appendChild(item);
             });
           }
@@ -2608,26 +2697,16 @@
     }, 1000);
 
     const copyPolygonAddrBtn = document.getElementById("copyPolygonAddrBtn");
-    const polygonWalletBox = document.getElementById("polygonWalletBox");
-    const polyAddr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
     if (copyPolygonAddrBtn) {
-      copyPolygonAddrBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        copyPlainText(polyAddr, copyPolygonAddrBtn, "Copy Address");
-      });
-    }
-    if (polygonWalletBox) {
-      polygonWalletBox.addEventListener("click", () => {
-        copyPlainText(polyAddr, copyPolygonAddrBtn, "Copy Address");
-      });
-    }
-
-    const copyGameInfoBtn = document.getElementById("copyGameInfoBtn");
-    if (copyGameInfoBtn) {
-      copyGameInfoBtn.addEventListener("click", () => {
-        if (!selectedGame) return;
-        const summary = `${selectedGame.title} | ${selectedGame.mode || "Offline"} | ${formatPrice(selectedGame.price)} | ${selectedGame.delivery || "1 Day (Direct Link / AnyDesk)"}`;
-        copyPlainText(summary, copyGameInfoBtn, "Copy Game Info");
+      copyPolygonAddrBtn.addEventListener("click", async () => {
+        const addr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyPolygonAddrBtn.textContent = "Copied";
+          setTimeout(() => { copyPolygonAddrBtn.textContent = "Copy Address"; }, 1800);
+        } catch (_) {
+          copyPolygonAddrBtn.textContent = "Copy manually";
+        }
       });
     }
 
@@ -2660,7 +2739,105 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+
+    function copyTextOneClick(text, btnEl, origLabel) {
+      const done = () => {
+        if (!btnEl) return;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = origLabel; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        });
+      }
+    }
+
+    let graphBoosted = false;
+    function toggleGrowthBoost() {
+      graphBoosted = !graphBoosted;
+      const line = document.getElementById("growthTrendLine");
+      const area = document.getElementById("growthAreaPoly");
+      const peakDot = document.getElementById("growthPeakDot");
+      const visitsEl = document.getElementById("monthlyVisitsVal");
+      const ordersEl = document.getElementById("soldOrdersVal");
+      const deltaEl = document.getElementById("growthDeltaBadge");
+      const btn = document.getElementById("boostGraphBtn");
+      const rulesBtn = document.getElementById("boostGraphFromRulesBtn");
+
+      if (graphBoosted) {
+        if (line) {
+          line.setAttribute("points", "16,86 82,71 148,54 214,35 280,19 344,10");
+          line.classList.add("boosted");
+        }
+        if (area) {
+          area.setAttribute("points", "16,86 82,71 148,54 214,35 280,19 344,10 344,92 16,92");
+        }
+        if (peakDot) {
+          peakDot.setAttribute("cx", "344");
+          peakDot.setAttribute("cy", "10");
+        }
+        if (visitsEl) visitsEl.textContent = "50K Monthly";
+        if (ordersEl) ordersEl.textContent = "27K Sold";
+        if (deltaEl) deltaEl.textContent = "Peak Trajectory";
+        if (btn) btn.textContent = "Reset Trend";
+        if (rulesBtn) rulesBtn.textContent = "Reset Growth Graph";
+      } else {
+        if (line) {
+          line.setAttribute("points", "16,88 82,78 148,66 214,49 280,32 344,18");
+          line.classList.remove("boosted");
+        }
+        if (area) {
+          area.setAttribute("points", "16,88 82,78 148,66 214,49 280,32 344,18 344,92 16,92");
+        }
+        if (peakDot) {
+          peakDot.setAttribute("cx", "344");
+          peakDot.setAttribute("cy", "18");
+        }
+        if (visitsEl) visitsEl.textContent = "30K–50K";
+        if (ordersEl) ordersEl.textContent = "27K";
+        if (deltaEl) deltaEl.textContent = "+38% Steady Lift";
+        if (btn) btn.textContent = "View Peak Trend ↑";
+        if (rulesBtn) rulesBtn.textContent = "Boost Store Growth Graph";
+      }
+    }
+
+    const boostGraphBtn = document.getElementById("boostGraphBtn");
+    if (boostGraphBtn) boostGraphBtn.addEventListener("click", toggleGrowthBoost);
+
+    const boostGraphFromRulesBtn = document.getElementById("boostGraphFromRulesBtn");
+    if (boostGraphFromRulesBtn) {
+      boostGraphFromRulesBtn.addEventListener("click", () => {
+        showStoreGrid(false);
+        if (!graphBoosted) toggleGrowthBoost();
+        document.querySelector(".growth-showcase")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const copyStatsBtn = document.getElementById("copyStatsBtn");
+    if (copyStatsBtn) {
+      copyStatsBtn.addEventListener("click", () => {
+        const v = document.getElementById("monthlyVisitsVal")?.textContent || "30K-50K";
+        const s = document.getElementById("soldOrdersVal")?.textContent || "27K";
+        copyTextOneClick(`GameVault_PCc — Monthly Visits: ${v} | Sold Orders: ${s}`, copyStatsBtn, "Copy Stats");
+      });
+    }
+
+    const copyRulesBtn = document.getElementById("copyRulesBtn");
+    if (copyRulesBtn) {
+      copyRulesBtn.addEventListener("click", () => {
+        const rulesText = document.querySelector("#deliveryInfoSection .overview-text")?.innerText || "";
+        copyTextOneClick(rulesText, copyRulesBtn, "Copy Rules");
+      });
+    }
+
     renderReviewsSection();
   </script>
 </body>
-</htm
+</html>
