@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1100,7 +1101,10 @@
           </div>
         </div>
         <div>
-          <h1 id="detailTitle" class="hero-title"></h1>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h1 id="detailTitle" class="hero-title" style="margin-bottom:0;"></h1>
+            <button type="button" id="copyGameInfoBtn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.78rem;">Copy Game Info</button>
+          </div>
           <div class="pill-row">
             <span id="detailMode" class="pill"></span>
             <span id="detailDelivery" class="pill"></span>
@@ -1111,7 +1115,7 @@
           <div class="section-box" style="margin-top:0; margin-bottom:14px; padding:14px;">
             <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Direct Polygon Wallet Payment (USDT / POL — Polygon Network Only)</div>
             <div class="muted" style="margin-bottom:8px;">Confirm Order first to start your backend 1-Day delivery &amp; 2-Day Pending Game Testing timers and open Live Chat. Send USDT or POL strictly on <strong>Polygon</strong> network (Trust Wallet, Binance, MetaMask, Coinbase Wallet). Do not use other networks.</div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
+            <div id="polygonWalletBox" title="1-click copy Polygon address" style="cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:8px 10px;">
               <code id="polygonWalletAddr" style="font-size:0.8rem; color:#93c5fd; word-break:break-all; flex:1;">0x594e3327717efECB8A96E747fC714bCAE4D71Dc5</code>
               <button type="button" id="copyPolygonAddrBtn" class="btn btn-ghost" style="padding:5px 10px; font-size:0.78rem;">Copy Address</button>
             </div>
@@ -1432,6 +1436,34 @@
       "Graphics: Dedicated GPU or DirectX 11 compatible",
       "DirectX: Version 11"
     ];
+
+    function copyPlainText(text, btnEl, defaultLabel = "Copy") {
+      const done = () => {
+        if (!btnEl) return;
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = defaultLabel || prev; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (done) done();
+      } catch (_) {}
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -2008,6 +2040,7 @@
             ? "status-disputed"
             : "status-pending";
 
+        const orderCopyText = `${o.gameTitle || ""} (${formatPrice(o.price)}) | Buyer: ${o.buyerName || ""} | Contact: ${o.buyerContact || ""}`;
         const item = document.createElement("div");
         item.className = "list-item";
         item.innerHTML = `
@@ -2018,11 +2051,15 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="status-pill ${pillClass}">${escapeHtml(statusVal)}</span>
+            <button class="btn btn-ghost copy-order-btn" type="button">Copy Info</button>
             <button class="btn btn-ghost open-order-chat-btn" type="button">Order Chat</button>
             <button class="btn btn-ghost complete-order-btn" type="button">Complete</button>
             <button class="btn btn-danger dispute-order-btn" type="button">Dispute</button>
           </div>
         `;
+        item.querySelector(".copy-order-btn").addEventListener("click", (ev) => {
+          copyPlainText(orderCopyText, ev.currentTarget, "Copy Info");
+        });
 
         item.querySelector(".open-order-chat-btn").addEventListener("click", () => {
           openChatDrawer(o.threadId || makeThreadId(o.buyerGoogleEmail || o.buyerContact || o.buyerName), `${o.buyerName} — ${o.gameTitle}`);
@@ -2208,13 +2245,30 @@
         .map((m) => {
           const isSellerSide = m.senderRole === "seller" || m.senderRole === "system";
           return `
-            <div class="bubble ${isSellerSide ? "seller" : "buyer"}">
+            <div class="bubble ${isSellerSide ? "seller" : "buyer"}" data-copy="${encodeURIComponent(m.text || "")}" title="1-click copy message" style="cursor:pointer;">
               <div>${escapeHtml(m.text)}</div>
-              <div class="bubble-meta">${escapeHtml(m.senderName || m.senderRole || "User")}</div>
+              <div class="bubble-meta" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span>${escapeHtml(m.senderName || m.senderRole || "User")}</span>
+                <button type="button" class="copy-msg-btn" data-copy="${encodeURIComponent(m.text || "")}" style="background:rgba(255,255,255,0.16);color:#fff;border:none;border-radius:4px;padding:1px 6px;font-size:0.68rem;cursor:pointer;">Copy</button>
+              </div>
             </div>
           `;
         })
         .join("");
+
+      log.querySelectorAll(".copy-msg-btn").forEach((b) => {
+        b.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          copyPlainText(decodeURIComponent(b.getAttribute("data-copy") || ""), b, "Copy");
+        });
+      });
+
+      log.querySelectorAll(".bubble").forEach((bubbleEl) => {
+        bubbleEl.addEventListener("click", () => {
+          const btn = bubbleEl.querySelector(".copy-msg-btn");
+          copyPlainText(decodeURIComponent(bubbleEl.getAttribute("data-copy") || ""), btn, "Copy");
+        });
+      });
 
       log.scrollTop = log.scrollHeight;
     }
@@ -2470,9 +2524,16 @@
             }
             snap.forEach((d) => {
               const l = d.data();
+              const logCopyText = `${l.event || ""} — ${l.detail || ""}`;
               const item = document.createElement("div");
               item.className = "list-item";
-              item.innerHTML = `<div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>`;
+              item.innerHTML = `
+                <div><strong>${escapeHtml(l.event)}</strong> — <span class="muted">${escapeHtml(l.detail || "")}</span></div>
+                <button type="button" class="btn btn-ghost copy-log-btn" style="padding:4px 10px;font-size:0.78rem;">Copy</button>
+              `;
+              item.querySelector(".copy-log-btn").addEventListener("click", (ev) => {
+                copyPlainText(logCopyText, ev.currentTarget, "Copy");
+              });
               list.appendChild(item);
             });
           }
@@ -2547,16 +2608,26 @@
     }, 1000);
 
     const copyPolygonAddrBtn = document.getElementById("copyPolygonAddrBtn");
+    const polygonWalletBox = document.getElementById("polygonWalletBox");
+    const polyAddr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
     if (copyPolygonAddrBtn) {
-      copyPolygonAddrBtn.addEventListener("click", async () => {
-        const addr = "0x594e3327717efECB8A96E747fC714bCAE4D71Dc5";
-        try {
-          await navigator.clipboard.writeText(addr);
-          copyPolygonAddrBtn.textContent = "Copied";
-          setTimeout(() => { copyPolygonAddrBtn.textContent = "Copy Address"; }, 1800);
-        } catch (_) {
-          copyPolygonAddrBtn.textContent = "Copy manually";
-        }
+      copyPolygonAddrBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyPlainText(polyAddr, copyPolygonAddrBtn, "Copy Address");
+      });
+    }
+    if (polygonWalletBox) {
+      polygonWalletBox.addEventListener("click", () => {
+        copyPlainText(polyAddr, copyPolygonAddrBtn, "Copy Address");
+      });
+    }
+
+    const copyGameInfoBtn = document.getElementById("copyGameInfoBtn");
+    if (copyGameInfoBtn) {
+      copyGameInfoBtn.addEventListener("click", () => {
+        if (!selectedGame) return;
+        const summary = `${selectedGame.title} | ${selectedGame.mode || "Offline"} | ${formatPrice(selectedGame.price)} | ${selectedGame.delivery || "1 Day (Direct Link / AnyDesk)"}`;
+        copyPlainText(summary, copyGameInfoBtn, "Copy Game Info");
       });
     }
 
@@ -2592,4 +2663,4 @@
     renderReviewsSection();
   </script>
 </body>
-</html>
+</htm
