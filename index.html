@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GameVault_PCc | Direct PC &amp; Steam Games</title>
-  <!-- Upload your blue Steam-style logo as logo.jpg next to index.html on GitHub -->
   <link id="siteFavicon" rel="icon" type="image/jpeg" href="logo.jpg" />
   <style>
     :root {
@@ -634,6 +633,7 @@
       background: #0c0f16;
     }
 
+    /* Clean two-column System Requirements layout matching your reference screenshots */
     .req-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -643,10 +643,19 @@
     .req-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 12px 15px;
       font-size: 0.88rem;
       color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .req-check {
+      color: #34d399;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
     .req-label {
@@ -760,16 +769,21 @@
       background: var(--surface-2);
       border: 1px dashed #334155;
       border-radius: 6px;
-      padding: 10px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .upload-label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    .upload-sub {
+      font-size: 0.75rem;
       color: var(--muted);
-      font-weight: 600;
     }
 
     .file-input {
@@ -994,7 +1008,6 @@
       margin: 0;
       flex: 1;
     }
-
 
     .growth-showcase {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.09) 0%, rgba(17, 21, 29, 0.98) 65%);
@@ -1241,7 +1254,7 @@
       </div>
 
       <div id="screenshotsBox" class="section-box">
-        <h2>Screenshots</h2>
+        <h2>Gameplay Screenshots (2)</h2>
         <div id="screenshotsGrid" class="shots-grid"></div>
       </div>
 
@@ -1354,7 +1367,7 @@
     </div>
 
     <section id="adminPanel" class="panel" style="display:none;">
-      <h2>Admin Dashboard — Add &amp; Manage Games</h2>
+      <h2>Admin Dashboard — Fast Game Listing</h2>
       <form id="addGameForm">
         <div class="form-grid">
           <input id="gameTitle" class="input" type="text" placeholder="Game or Bundle Title" required />
@@ -1369,23 +1382,27 @@
 
         <div class="form-grid">
           <div class="upload-box">
-            <label class="upload-label" for="coverFileInput">Upload Cover Image from PC</label>
+            <label class="upload-label" for="coverFileInput">1. Thumbnail / Cover Image (1 Image)</label>
+            <span class="upload-sub">Shown on store card &amp; main game cover</span>
             <input id="coverFileInput" class="file-input" type="file" accept="image/*" />
+            <input id="gameImageUrl" class="input" type="url" placeholder="Or paste Thumbnail URL (optional)" style="margin-top:4px;" />
             <div id="coverPreview" class="preview-strip"></div>
           </div>
           <div class="upload-box">
-            <label class="upload-label" for="shotsFileInput">Upload Screenshots from PC (1 or more)</label>
+            <label class="upload-label" for="shotsFileInput">2. Gameplay Screenshots (Up to 2 Images)</label>
+            <span class="upload-sub">Shown below overview right above System Requirements</span>
             <input id="shotsFileInput" class="file-input" type="file" accept="image/*" multiple />
+            <input id="gameShots" class="input" type="text" placeholder="Or paste up to 2 Screenshot URLs (comma separated)" style="margin-top:4px;" />
             <div id="shotsPreview" class="preview-strip"></div>
           </div>
         </div>
 
-        <div class="form-grid">
-          <input id="gameImageUrl" class="input" type="url" placeholder="Or paste Cover Image URL (optional)" />
-          <input id="gameShots" class="input" type="text" placeholder="Or paste Screenshot URLs (comma separated, optional)" />
+        <div class="upload-box" style="margin-bottom:12px;">
+          <label class="upload-label" for="gameReqs">3. System Requirements</label>
+          <span class="upload-sub">Separate specs with | (e.g. OS: Windows 10/11 | Processor: Core i5 | Memory: 8 GB RAM | Graphics: GTX 1060 | Storage: 12 GB | DirectX: Version 11)</span>
+          <input id="gameReqs" class="input" type="text" value="OS: Windows 10 / 11 (64-bit) | Processor: Intel Core i5 / AMD Ryzen 5 | Memory: 8 GB RAM | Graphics: Dedicated GPU (DirectX 11) | Storage: 15 GB available space | DirectX: Version 11" placeholder="System Requirements" />
         </div>
 
-        <input id="gameReqs" class="input" type="text" placeholder="System Requirements (e.g. OS: Windows 10 | Processor: Core i5 | Memory: 8 GB | Graphics: GTX 1060 | DirectX: 11)" style="margin-bottom:12px;" />
         <textarea id="gameDesc" class="textarea" placeholder="Game Overview / description, edition notes, combo info..." required></textarea>
         <button id="addGameBtn" class="btn" type="submit">Add Game to Store</button>
         <div id="adminMsg"></div>
@@ -1577,9 +1594,10 @@
 
     const DEFAULT_REQS = [
       "OS: Windows 10 / 11 (64-bit)",
-      "Processor: Intel Core i5 / AMD equivalent",
+      "Processor: Intel Core i5 / AMD Ryzen 5",
       "Memory: 8 GB RAM",
-      "Graphics: Dedicated GPU or DirectX 11 compatible",
+      "Graphics: Dedicated GPU (DirectX 11)",
+      "Storage: 15 GB available space",
       "DirectX: Version 11"
     ];
 
@@ -1721,7 +1739,7 @@
 
       const normalized = text
         .replace(/\r?\n+/g, " | ")
-        .replace(/\s+(OS|Processor|CPU|Memory|RAM|Graphics|GPU|DirectX|Storage)\s*:/gi, " | $1:");
+        .replace(/\s+(OS|Processor|CPU|Memory|RAM|Graphics|GPU|DirectX|Storage|Hard Disk Space|Sound Card|Peripherals|Other Requirements)\s*:/gi, " | $1:");
 
       const items = normalized
         .split("|")
@@ -1732,16 +1750,23 @@
     }
 
     function renderReqCardContent(card, rawItem) {
-      const match = rawItem.match(/^([A-Za-z0-9\s\-/]+?):\s*(.+)$/);
+      const checkSpan = document.createElement("span");
+      checkSpan.className = "req-check";
+      checkSpan.textContent = "✓";
+      card.appendChild(checkSpan);
+
+      const textWrap = document.createElement("div");
+      const match = rawItem.match(/^([A-Za-z0-9\s\-/*]+?):\s*(.+)$/);
       if (match) {
         const labelSpan = document.createElement("span");
         labelSpan.className = "req-label";
         labelSpan.textContent = `${match[1].trim()}: `;
-        card.appendChild(labelSpan);
-        card.appendChild(document.createTextNode(match[2].trim()));
+        textWrap.appendChild(labelSpan);
+        textWrap.appendChild(document.createTextNode(match[2].trim()));
       } else {
-        card.textContent = rawItem;
+        textWrap.textContent = rawItem;
       }
+      card.appendChild(textWrap);
     }
 
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
@@ -1782,7 +1807,7 @@
     });
 
     document.getElementById("shotsFileInput").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 4);
+      const files = Array.from(e.target.files || []).slice(0, 2);
       const preview = document.getElementById("shotsPreview");
       preview.innerHTML = "";
       uploadedShotsDataUrls = [];
@@ -1826,6 +1851,8 @@
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean);
+
+      shots = shots.slice(0, 2);
 
       if (!shots.length && game.imageUrl) {
         shots = [game.imageUrl];
@@ -2192,7 +2219,7 @@
 
     async function updateOrderState(orderId, nextStatus, orderObj) {
       await updateDoc(doc(db, "orders", orderId), { status: nextStatus });
-      const buyerRecipient = orderObj.threadId || makeThreadId(orderObj.buyerGoogleEmail || orderObj.buyerContact || orderObj.buyerName);
+      const buyerRecipient = orderObj.threadId || makeThreadId(orderObj.buyerGoogleEmail || o.buyerContact || orderObj.buyerName);
       if (buyerRecipient) {
         await addDoc(collection(db, "notifications"), {
           recipientKey: buyerRecipient,
@@ -2536,8 +2563,9 @@
           .getElementById("gameShots")
           .value.split(",")
           .map((s) => s.trim())
-          .filter(Boolean);
-        const screenshots = [...uploadedShotsDataUrls, ...urlShots];
+          .filter(Boolean)
+          .slice(0, 2);
+        const screenshots = [...uploadedShotsDataUrls, ...urlShots].slice(0, 2);
 
         const systemRequirements = document.getElementById("gameReqs").value.trim();
         const description = document.getElementById("gameDesc").value.trim();
@@ -2562,6 +2590,7 @@
         document.getElementById("coverPreview").innerHTML = "";
         document.getElementById("shotsPreview").innerHTML = "";
         document.getElementById("gameDelivery").value = "1 Day (Direct Link / AnyDesk)";
+        document.getElementById("gameReqs").value = DEFAULT_REQS.join(" | ");
       } catch (err) {
         msg.className = "msg-err";
         msg.textContent = err.message || "Failed to add game.";
@@ -2738,7 +2767,6 @@
       navHow.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
 
     function copyTextOneClick(text, btnEl, origLabel) {
       const done = () => {
